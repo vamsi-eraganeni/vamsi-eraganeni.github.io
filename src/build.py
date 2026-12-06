@@ -28,7 +28,7 @@ def minidie(active, size=44):
          '<rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/>']
     for b in BLOCKS:
         fill = b["c"] if b["id"] == active else None
-        cls = "" if fill else ' class="moff"'
+        cls = ' class="mon"' if fill else ' class="moff"'
         st = f' fill="{fill}"' if fill else ""
         r.append(f'<rect x="{b["x"]+0.15}" y="{b["y"]+0.15}" width="{b["w"]-0.3}" height="{b["h"]-0.3}"{cls}{st}/>')
     r.append("</svg>")
@@ -39,8 +39,10 @@ def diagram(title, color, tcol, boxes, arrows, w=760, h=330):
     s = [f'<svg viewBox="0 0 {w} {h}" role="img" aria-label="{e(title)}">',
          '<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">'
          '<path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>']
-    for x1, y1, x2, y2, lab in arrows:
+    for i, (x1, y1, x2, y2, lab) in enumerate(arrows):
         s.append(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" class="ar" marker-end="url(#ah)"/>')
+        dur = max(0.9, ((x2 - x1) ** 2 + (y2 - y1) ** 2) ** 0.5 / 90)
+        s.append(f'<circle r="4.5" class="pkt2" style="fill:{color}"><animateMotion dur="{dur:.2f}s" begin="{i*0.35:.2f}s" repeatCount="indefinite" path="M{x1} {y1} L{x2} {y2}"/></circle>')
         if lab:
             s.append(f'<text x="{(x1+x2)/2}" y="{(y1+y2)/2-8}" class="al">{e(lab)}</text>')
     for x, y, bw, bh, lab, kind in boxes:
@@ -280,8 +282,9 @@ def index():
         return f'<div class="srow"><h3>{e(k)}</h3><ul class="chips">{"".join(f"<li>{e(x)}</li>" for x in items)}</ul>{seen}</div>'
     skills = "".join(srow(*s) for s in SKILLS)
     certs = "".join(f"<li>{e(c)}</li>" for c in CERTS)
-    blocks = json.dumps([dict(b, title=(FBY[b['id']]['title'] if b['id'] in FBY else 'Silicon Validation Engineer at Tata Elxsi'),
-                              short=(FBY[b['id']]['short'] if b['id'] in FBY else 'A year validating the DDR3/DDR4 memory subsystem of an SoC on real silicon.'),
+    DDR = dict(title="Silicon Validation Engineer at Tata Elxsi", kick="Where I started",
+               plain="A year testing DDR3/DDR4 memory on real chips. The failures I could reproduce went to the pre-silicon DV team as new tests.")
+    blocks = json.dumps([dict(b, **({k: FBY[b['id']][k] for k in ("title", "kick", "plain")} if b['id'] in FBY else DDR),
                               href=(f"projects/{b['id']}.html" if b['id'] in FBY else '#experience')) for b in BLOCKS])
     return head("Vamsidhar Reddy Eraganeni | Design Verification", "Design verification engineer with an M.S. ECE from Portland State (December 2026). UVM, SVA, formal and emulation projects, and a year of DDR silicon validation at Tata Elxsi.", "", "") + f"""
 <main>
@@ -300,7 +303,7 @@ def index():
 </dl>
 </div>
 <figure class="chip"><div class="die" id="die"></div>
-<figcaption id="cap"><strong>Pick a block on the die.</strong><span>Each color opens a project. The gray block is my DDR work at Tata Elxsi.</span></figcaption></figure>
+<figcaption id="cap"><em>How to read this chip</em><strong>Each colored block is one of my projects.</strong><span>The gray block is where I started, testing DDR memory on real silicon. The gold line runs from there to the work it led to. Pick a block to open it.</span></figcaption></figure>
 </section>
 
 <section class="band grey about" id="about">
@@ -353,41 +356,98 @@ DIE_JS = r"""
 {
 const box=document.getElementById('die'),cap=document.getElementById('cap');
 const capDefault=cap.innerHTML;
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TOUR=['pcie','fifo','arbiter','router','emulation','llc','ddr'];
+let G=null, active=null, touched=false, booted=false, tour=null, visible=false;
+// routes run in the gaps between blocks (grid units), from the DDR block (silicon) to each project
+const R={
+  pcie:[[9.5,9],[4,9],[4,5],[3.5,5]],
+  llc:[[9.5,9],[8,9],[8,5],[9.5,5]],
+  fifo:[[9.5,9],[2,9]],
+  arbiter:[[9.5,9],[6,9]],
+  router:[[9.5,9],[10,9]],
+  emulation:[[9.5,9],[7,9],[7,10.5]],
+  ddr:[[9.5,12],[9.5,12.6]]
+};
 function draw(){
   const S=box.clientWidth; if(!S)return;
   const ring=S*0.075, core=S-2*ring-S*0.05, o=ring+S*0.025, u=core/12, g=Math.max(5,u*0.14);
+  G={o,u,S};
   let seed=11; const rnd=()=>((seed=seed*16807%2147483647)/2147483647);
   let s=`<svg width="${S}" height="${S}" viewBox="0 0 ${S} ${S}">`;
-  s+=`<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="rgba(255,255,255,.22)" stroke-width="2"/></pattern></defs>`;
+  s+=`<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="rgba(255,255,255,.22)" stroke-width="2"/></pattern>`;
+  s+=`<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
   s+=`<rect x="1" y="1" width="${S-2}" height="${S-2}" rx="${S*0.02}" class="pkg"/>`;
   const n=12, pw=Math.max(6,S*0.024), ph=Math.max(9,S*0.04), step=(S-2*ring)/n;
+  s+='<g class="pads">';
   for(let i=0;i<n;i++){
     const p=ring+step*(i+0.5);
     s+=`<rect x="${p-pw/2}" y="${S*0.018}" width="${pw}" height="${ph}" class="pad"/><rect x="${p-pw/2}" y="${S-S*0.018-ph}" width="${pw}" height="${ph}" class="pad"/>`;
     s+=`<rect y="${p-pw/2}" x="${S*0.018}" height="${pw}" width="${ph}" class="pad"/><rect y="${p-pw/2}" x="${S-S*0.018-ph}" height="${pw}" width="${ph}" class="pad"/>`;
   }
+  s+='</g>';
   s+=`<rect x="${o-g}" y="${o-g}" width="${core+2*g}" height="${core+2*g}" class="core"/>`;
-  BLOCKS.forEach(b=>{
+  BLOCKS.forEach((b,i)=>{
     const x=o+b.x*u+g/2,y=o+b.y*u+g/2,w=b.w*u-g,h=b.h*u-g;
     const k=Math.round(2+rnd()*3);
-    for(let i=0;i<k;i++){const tx=x+w*(0.15+0.7*rnd());s+=`<line x1="${tx}" y1="${y-g/2}" x2="${tx}" y2="${y}" class="wire"/>`;}
+    for(let j=0;j<k;j++){const tx=x+w*(0.15+0.7*rnd());s+=`<line x1="${tx}" y1="${y-g/2}" x2="${tx}" y2="${y}" class="wire"/>`;}
     const fs=w<95?13:15, small=w<95||h<60;
-    s+=`<a href="${b.href}" class="blk" data-id="${b.id}" aria-label="${esc(b.title)}"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${b.c}" class="bk"/>`;
-    s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#hatch)" opacity="${b.t==='#ffffff'?1:.6}"/>`;
+    s+=`<a href="${b.href}" class="blk" data-id="${b.id}" aria-label="${esc(b.title)}" style="--d:${250+i*110}ms"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${b.c}" class="bk"/>`;
+    s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#hatch)" opacity="${b.t==='#ffffff'?1:.6}" class="hk"/>`;
     s+=`<text x="${x+10}" y="${y+fs+8}" fill="${b.t}" class="bl" style="font-size:${fs}px">${esc(b.label)}</text>`;
     if(!small||h>=60)s+=`<text x="${x+10}" y="${y+fs+26}" fill="${b.t}" class="bsub">${esc(b.sub)}</text>`;
     s+=`</a>`;
   });
+  s+='<g id="sig" aria-hidden="true"></g>';
   box.innerHTML=s+'</svg>';
+  if(!booted){booted=true; if(!calm){box.classList.add('boot'); setTimeout(()=>box.classList.remove('boot'),1400);}}
   box.querySelectorAll('.blk').forEach(a=>{
-    const b=BLOCKS.find(z=>z.id===a.dataset.id);
-    const on=()=>{cap.innerHTML=`<strong>${esc(b.title)}</strong><span>${esc(b.short)}</span>`;box.classList.add('hov');a.classList.add('on');};
-    const off=()=>{cap.innerHTML=capDefault;box.classList.remove('hov');a.classList.remove('on');};
+    const id=a.dataset.id;
+    const on=()=>{touched=true;stopTour();show(id);};
+    const off=()=>{show(null);};
     a.addEventListener('mouseenter',on);a.addEventListener('focus',on);a.addEventListener('mouseleave',off);a.addEventListener('blur',off);
   });
+  if(active)show(active,true);
 }
-const ro=new ResizeObserver(draw);ro.observe(box);
+function route(id){
+  const sig=box.querySelector('#sig'); if(!sig)return;
+  if(!id||!R[id]){sig.innerHTML='';return;}
+  const {o,u}=G, P=R[id].map(([x,y])=>[o+x*u,o+y*u]);
+  const d='M'+P.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join(' L');
+  const [sx,sy]=P[0],[ex,ey]=P[P.length-1];
+  let s=`<path d="${d}" class="trace"/><path d="${d}" class="flow" filter="url(#glow)"/>`;
+  s+=`<circle cx="${sx}" cy="${sy}" r="4.5" class="node"/><circle cx="${ex}" cy="${ey}" r="5.5" class="node end"/>`;
+  if(!calm)s+=`<circle r="4" class="pkt" filter="url(#glow)"><animateMotion dur="1.1s" repeatCount="indefinite" path="${d}"/></circle>`;
+  sig.innerHTML=s;
+}
+function show(id,quiet){
+  active=id;
+  box.querySelectorAll('.blk').forEach(a=>a.classList.toggle('on',a.dataset.id===id));
+  box.classList.toggle('hov',!!id);
+  route(id);
+  if(quiet)return;
+  if(!id){cap.innerHTML=capDefault;return;}
+  const b=BLOCKS.find(z=>z.id===id);
+  cap.innerHTML=`<em>${esc(b.kick)}</em><strong>${esc(b.title)}</strong><span>${esc(b.plain)}</span>`;
+}
+let ti=0;
+function startTour(){ if(calm||touched||tour||!visible)return; tour=setInterval(()=>{ if(touched||!visible){stopTour();return;} show(TOUR[ti%TOUR.length]); ti++; },3200); }
+function stopTour(){ if(tour){clearInterval(tour);tour=null;} }
+['pointerdown','touchstart'].forEach(ev=>box.addEventListener(ev,()=>{touched=true;stopTour();},{passive:true}));
+new IntersectionObserver(es=>{visible=es[0].isIntersecting; if(visible)setTimeout(startTour,1800); else stopTour();},{threshold:.5}).observe(box);
+new ResizeObserver(draw).observe(box);
+}
+// cards and project pages: reveal on scroll
+{
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const items=document.querySelectorAll('.card');
+if(!calm&&'IntersectionObserver' in window){
+  document.documentElement.classList.add('reveal');
+  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}}),{threshold:.15});
+  items.forEach((c,i)=>{c.style.setProperty('--d',(i%3)*90+'ms');io.observe(c);});
+  setTimeout(()=>items.forEach(c=>c.classList.add('in')),4000);
+}
 }
 """
 

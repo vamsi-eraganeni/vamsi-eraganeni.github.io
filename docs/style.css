@@ -65,8 +65,28 @@ a:focus-visible{outline:3px solid #0a5cff;outline-offset:3px;border-radius:4px}
 .blk.on .bk{stroke:#fff;stroke-width:3}
 .bl{font-family:Figtree,sans-serif;font-weight:800}
 .bsub{font:600 13px Figtree,sans-serif}
-.chip figcaption{text-align:center;min-height:3.4em;display:grid;gap:2px;max-width:30em;line-height:1.4}
+.chip figcaption{text-align:center;min-height:7.2em;display:grid;gap:4px;align-content:start;max-width:30em;line-height:1.4}
+.chip figcaption em{font-style:normal;font-size:13px;font-weight:700;letter-spacing:.04em;color:#a8842f}
 .chip figcaption span{color:var(--mute);font-size:15px}
+/* signal route on the die: from the DDR block (silicon) to the chosen project */
+.trace{fill:none;stroke:rgba(255,211,107,.4);stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+.flow{fill:none;stroke:#ffd36b;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:3 7;animation:flow .7s linear infinite}
+.node{fill:#ffd36b}
+.node.end{stroke:#111318;stroke-width:2}
+.pkt{fill:#fff}
+@keyframes flow{to{stroke-dashoffset:-10}}
+/* power-on: pads first, then each block flashes on in turn */
+.die.boot .pads{animation:fadein .35s ease both}
+.die.boot .blk{animation:pwr .6s ease both;animation-delay:var(--d)}
+@keyframes fadein{from{opacity:0}}
+@keyframes pwr{0%{opacity:0}55%{opacity:1;filter:brightness(1.9)}100%{opacity:1;filter:none}}
+/* cards rise in as they scroll into view; the block on each mini die blinks */
+.reveal .card:not(.in){opacity:0}
+.reveal .card.in{animation:rise .6s ease var(--d,0ms) backwards}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}}
+.card.in .mon{animation:blink 1s ease .6s 2}
+@keyframes blink{50%{opacity:.25}}
+.pkt2{opacity:.9}
 
 /* about */
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 64px;align-items:start}
@@ -227,4 +247,4 @@ a:focus-visible{outline:3px solid #0a5cff;outline-offset:3px;border-radius:4px}
   .axis>div:first-child{display:none}
   .photo{width:88px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.btn,.blk .bk{transition:none}.card:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.pkt,.pkt2{display:none}.flow{animation:none}html{scroll-behavior:auto}.card,.btn,.blk .bk{transition:none}.card:hover{transform:none}}
