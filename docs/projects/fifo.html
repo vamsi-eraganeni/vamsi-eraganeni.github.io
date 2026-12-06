@@ -16,25 +16,15 @@
 </head>
 <body>
 <header class="top band"><a class="me" href="../index.html"><svg class="mini" width="26" height="26" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" fill="#0a5cff" stroke="white" stroke-width=".15"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg><span>Vamsidhar Reddy Eraganeni</span></a>
-<nav><a href="../index.html#about">About</a><a href="../index.html#projects">Projects</a><a href="../index.html#experience">Experience</a><a href="../Vamsidhar_Reddy_Eraganeni_Resume.pdf">Resume</a><a href="https://www.linkedin.com/in/vamsireddysup/">LinkedIn</a><a href="https://github.com/vamsireddysup">GitHub</a><a href="#contact">Contact</a></nav></header>
+<nav><a href="../index.html#experience">Experience</a><a href="../index.html#projects">Projects</a><a href="../Vamsidhar_Reddy_Eraganeni_Resume.pdf">Resume</a><a href="https://github.com/vamsireddysup">GitHub</a><a href="#contact">Contact</a></nav></header>
 
 <main style="--c:#006944;--t:#ffffff">
 <section class="band phero">
 <div><p class="kick">Clock domain crossing</p>
 <h1>Asynchronous FIFO</h1><p class="lede">I used simulation and formal checks to study a FIFO with independent read and write clocks.</p><ul class="tags"><li>UVM</li><li>SVA</li><li>VC Formal</li></ul></div>
-<a class="map-return" href="../index.html#chip-map"><svg class="mini" width="80" height="80" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" class="moff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" fill="#006944" stroke="white" stroke-width=".15"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg>
-<span>You’re viewing Async FIFO<strong>Back to chip map &rarr;</strong></span></a>
+<a class="section-return" href="../index.html#projects">&larr; Verification projects</a>
 </section>
-<section class="band lab-section" id="clock-lab" aria-labelledby="clock-title">
-<div class="lab-layout"><div class="lab-intro"><p class="eyebrow">Clock domain crossing</p><h2 id="clock-title">One word, two clocks.</h2>
-<p>A word can be in memory while the reader still sees an empty FIFO. Step through the clock edges to see why.</p><small>Illustrative timing model · read request held high</small></div>
-<div class="instrument" hidden data-lab="fifo"><div class="scope-header"><strong>Read-side timing</strong><code data-event>Reset</code></div>
-<div class="screen"><div class="wave-board" aria-label="Signal history"></div><p class="readout" data-note aria-live="polite">Both pointers start at zero. The registered empty flag is high.</p>
-<div class="lab-actions"><button class="action" type="button" data-forward>Write 0xA5</button><button type="button" data-back disabled>Previous edge</button></div></div></div></div>
-<noscript><p>After a write, two read-clock edges move the pointer through the synchronizer. In this model a third edge updates the registered empty flag, and the fourth accepts the pending read.</p></noscript>
-</section>
-<script defer src="../labs/fifo.js"></script>
-<section class="band walkthrough" aria-labelledby="route"><h2 id="route">Across two clocks</h2>
+<section class="band walkthrough" id="clock-lab" aria-labelledby="route"><h2 id="route">Across two clocks</h2>
 <ol class="stages domains" style="--count:2"><li><h3>Write clock · wclk</h3><p>Write data into the FIFO and advance the write pointer when a write is accepted.</p></li><li><h3>Read clock · rclk</h3><p>Read the oldest entry and advance the read pointer when a read is accepted.</p></li></ol><p class="bridge"><strong>Clock crossing</strong>The data stays in shared FIFO storage. Each Gray-coded pointer passes through a two-flop synchronizer into the other clock domain, where it helps determine full or empty.</p></section>
 <section class="band cols3"><div><h2>What I checked</h2><p>I checked data order and the full and empty flags when the two sides ran at different rates.</p></div><div><h2>What I built</h2><p>I designed a 32-bit, 64-entry FIFO and built separate UVM agents for reads and writes.</p></div><div><h2>How I checked it</h2><p>I varied the clocks and burst lengths, checked reads against a reference queue, and used SVA and VC Formal to examine pointer changes, ordering and flag behavior.</p></div></section>
 </main>

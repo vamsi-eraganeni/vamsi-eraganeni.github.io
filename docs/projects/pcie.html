@@ -16,16 +16,15 @@
 </head>
 <body>
 <header class="top band"><a class="me" href="../index.html"><svg class="mini" width="26" height="26" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" fill="#0a5cff" stroke="white" stroke-width=".15"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg><span>Vamsidhar Reddy Eraganeni</span></a>
-<nav><a href="../index.html#about">About</a><a href="../index.html#projects">Projects</a><a href="../index.html#experience">Experience</a><a href="../Vamsidhar_Reddy_Eraganeni_Resume.pdf">Resume</a><a href="https://www.linkedin.com/in/vamsireddysup/">LinkedIn</a><a href="https://github.com/vamsireddysup">GitHub</a><a href="#contact">Contact</a></nav></header>
+<nav><a href="../index.html#experience">Experience</a><a href="../index.html#projects">Projects</a><a href="../Vamsidhar_Reddy_Eraganeni_Resume.pdf">Resume</a><a href="https://github.com/vamsireddysup">GitHub</a><a href="#contact">Contact</a></nav></header>
 
 <main style="--c:#0a5cff;--t:#ffffff">
 <section class="band phero">
 <div><p class="kick">UVM verification</p>
 <h1>PCIe Transaction Layer</h1><p class="lede">I built a UVM testbench to follow memory transactions across the AXI4 and PCIe interfaces.</p><ul class="tags"><li>UVM</li><li>AXI4</li><li>QuestaSim</li></ul></div>
-<a class="map-return" href="../index.html#chip-map"><svg class="mini" width="80" height="80" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" fill="#0a5cff" stroke="white" stroke-width=".15"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg>
-<span>You’re viewing PCIe TL<strong>Back to chip map &rarr;</strong></span></a>
+<a class="section-return" href="../index.html#projects">&larr; Verification projects</a>
 </section>
-<section class="band walkthrough" aria-labelledby="route"><h2 id="route">Follow a memory read</h2>
+<section class="band walkthrough"  aria-labelledby="route"><h2 id="route">Follow a memory read</h2>
 <ol class="stages" style="--count:4"><li><h3>Processor AXI4 agent</h3><p>Program the PCIe registers and issue a memory read descriptor.</p></li><li><h3>Transaction Layer</h3><p>Turn the descriptor into a Memory Read Request TLP.</p></li><li><h3>Data link agent</h3><p>Observe the outgoing request and drive completion traffic back to the design.</p></li><li><h3>Scoreboard</h3><p>Compare the completion payload with the bytes observed at the memory interface.</p></li></ol></section>
 <section class="band cols3"><div><h2>What I checked</h2><p>I checked how requests and completions moved between the processor, the Transaction Layer and system memory.</p></div><div><h2>What I built</h2><p>I connected processor AXI4, memory AXI4 and data link agents in one UVM environment. I wrote sequences for enumeration, BAR programming and memory traffic.</p></div><div><h2>How I checked it</h2><p>I compared payloads byte by byte and varied the TLP type and request size in the sequences.</p></div></section>
 </main>

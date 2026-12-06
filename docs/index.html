@@ -16,93 +16,51 @@
 </head>
 <body>
 <header class="top band"><a class="me" href="index.html"><svg class="mini" width="26" height="26" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" fill="#0a5cff" stroke="white" stroke-width=".15"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg><span>Vamsidhar Reddy Eraganeni</span></a>
-<nav><a href="index.html#about">About</a><a href="index.html#projects">Projects</a><a href="index.html#experience">Experience</a><a href="Vamsidhar_Reddy_Eraganeni_Resume.pdf">Resume</a><a href="https://www.linkedin.com/in/vamsireddysup/">LinkedIn</a><a href="https://github.com/vamsireddysup">GitHub</a><a href="#contact">Contact</a></nav></header>
+<nav><a href="index.html#experience">Experience</a><a href="index.html#projects">Projects</a><a href="Vamsidhar_Reddy_Eraganeni_Resume.pdf">Resume</a><a href="https://github.com/vamsireddysup">GitHub</a><a href="#contact">Contact</a></nav></header>
 
 <main>
-<section class="hero band">
+<section class="hero band" id="about">
 <div class="who">
 <div class="idrow"><img class="photo" src="img/headshot.jpg" alt="Photo of Vamsidhar Reddy Eraganeni" width="900" height="1350">
-<div><p class="kicker">M.S. ECE, Portland State University<br>December 2026</p><h1><span>Vamsidhar Reddy</span> <span>Eraganeni</span></h1></div></div>
+<div><p class="kicker">M.S. ECE · Portland State University</p><h1><span>Vamsidhar Reddy</span> <span>Eraganeni</span></h1></div></div>
 <p class="role">ASIC/SoC Design Verification and Silicon Validation</p>
-<p class="lede">I built UVM testbenches at Portland State and validated DDR3/DDR4 memory at Tata Elxsi.</p>
-<div class="links"><a class="btn dark" href="Vamsidhar_Reddy_Eraganeni_Resume.pdf" download>Download resume</a><a class="btn line" href="mailto:vamsi.eraganeni@gmail.com">Email me</a><a class="lab-link" href="#handoff">Try the DDR lab <span aria-hidden="true">↓</span></a></div>
+<p class="lede">I build SystemVerilog testbenches and write assertions for digital designs. My background includes DDR3/DDR4 validation on silicon.</p>
+<p class="location">Portland, OR · Open to relocation · Available full-time</p>
+<div class="links"><a class="btn dark" href="Vamsidhar_Reddy_Eraganeni_Resume.pdf" download>Download resume</a><a class="btn line" href="mailto:vamsi.eraganeni@gmail.com">Email me</a></div>
 </div>
-<figure class="chip"><nav class="die" id="chip-map" tabindex="-1" aria-label="Chip map"><div class="core"><a class="blk" href="projects/pcie.html" aria-label="PCIe Transaction Layer"
-            data-preview="I built a UVM testbench to follow memory transactions across the AXI4 and PCIe interfaces." style="grid-column:1/span 7;grid-row:1/span 5;--c:#0a5cff;--t:#ffffff">
-            <strong>PCIe TL</strong><span>UVM</span></a><a class="blk" href="projects/llc.html" aria-label="Last-level cache coherence"
-            data-preview="I modeled a shared cache and checked how snoops affected its tags and coherence state." style="grid-column:8/span 5;grid-row:1/span 5;--c:#ffb400;--t:#111318">
-            <strong>LLC</strong><span>MESI</span></a><a class="blk" href="projects/fifo.html" aria-label="Asynchronous FIFO"
-            data-preview="I used simulation and formal checks to study a FIFO with independent read and write clocks." style="grid-column:1/span 4;grid-row:6/span 4;--c:#006944;--t:#ffffff">
-            <strong>Async FIFO</strong><span>UVM, formal</span></a><a class="blk" href="projects/arbiter.html" aria-label="Round-robin arbiter"
-            data-preview="I wrote properties for an eight-requester arbiter to check grants, priority and fairness." style="grid-column:5/span 4;grid-row:6/span 4;--c:#b82e27;--t:#ffffff">
-            <strong>Arbiter</strong><span>formal</span></a><a class="blk" href="projects/router.html" aria-label="16 × 16 packet router"
-            data-preview="I attached assertions to a packet router to check its outputs and arbitration behavior." style="grid-column:9/span 4;grid-row:6/span 4;--c:#14161a;--t:#ffffff">
-            <strong>Router</strong><span>SVA</span></a><a class="blk" href="projects/emulation.html" aria-label="Hardware emulation on Veloce2"
-            data-preview="I connected a host-side UVM testbench to an emulated ALU and brought up a Rocket SoC on Veloce2." style="grid-column:1/span 7;grid-row:10/span 3;--c:#9cbcff;--t:#111318">
-            <strong>Veloce2</strong><span>emulation</span></a><a class="blk" href="experience/ddr.html" aria-label="DDR3/DDR4 silicon validation"
-            data-preview="At Tata Elxsi, I tested an SoC’s DDR memory subsystem on silicon and automated daily checks." style="grid-column:8/span 5;grid-row:10/span 3;--c:#d6dae0;--t:#111318">
-            <strong>DDR3/DDR4</strong><span>Tata Elxsi</span></a></div></nav>
-<figcaption id="cap">Select a block to explore my work.</figcaption></figure>
+<aside class="industry" id="handoff" aria-labelledby="industry-title">
+<p class="when">Industry experience · Jun 2023 to Jul 2024</p>
+<h2 id="industry-title">Silicon Validation Engineer</h2>
+<p class="employer">Tata Elxsi · Bangalore</p>
+<p>I tested the DDR3/DDR4 memory subsystem on Linux, automated daily checks with Python and Jenkins, and shared reproducible failures with the RTL and verification teams.</p>
+<a href="experience/ddr.html">Read about my DDR work <span aria-hidden="true">&rarr;</span></a>
+</aside>
 </section>
 
-<section class="band lab-section" id="handoff" aria-labelledby="handoff-title">
-<div class="lab-layout">
-<div class="lab-intro"><p class="eyebrow">DDR lab / Design verification</p>
-<h2 id="handoff-title">A word came back wrong.</h2>
-<p>The test wrote <code>0xA5</code> and read back <code>0xA1</code>. Where would you look first?</p>
-<small>Illustrative test case</small></div>
-<div class="instrument" hidden data-lab="handoff">
-<div class="rail"><button type="button" data-side="bench" aria-pressed="true">At the bench</button><button type="button" data-side="sim" aria-pressed="false">In simulation</button></div>
-<div class="screen"><div class="selectors"><label>Test address <select data-address><option>0x1000</option><option>0x1004</option></select></label>
-<label>Write pattern <select data-pattern><option value="165">0xA5</option><option value="90">0x5A</option><option value="255">0xFF</option><option value="4">0x04</option></select></label></div>
-<div data-bench><div class="bytes"><div><small>Expected</small><b data-expected>0xA5</b></div><div><small>Read back</small><b data-observed>0xA1</b></div></div>
-<p class="prompt">Pick a bit to compare the write and read.</p><div class="bits" aria-label="Select a data bit"></div><p class="readout" data-bitnote aria-live="polite"></p>
-<button type="button" class="action" data-transfer>Carry case into simulation →</button></div>
-<div data-sim hidden><div class="case-line"><small>Directed test</small><code data-case></code></div>
-<p class="prompt">Move the probe along the transaction.</p>
-<div class="probes" aria-label="Probe position"><button type="button" data-probe="0">Write input</button><button type="button" data-probe="1">Memory return</button><button type="button" data-probe="2">Scoreboard</button></div>
-<p class="readout" data-probenote aria-live="polite"></p>
-<button type="button" class="action" data-return>← Change bench stimulus</button></div></div></div></div>
-<noscript><p>At address 0x1000 the example reads back bit 2 low. Carrying the address, pattern and observed value into a directed test lets the checker compare the same transaction.</p></noscript>
-</section>
-<script defer src="labs/handoff.js"></script>
 <section class="band work-index" id="projects">
-<h2>Explore my work</h2>
+<h2 id="chip-map">Verification projects</h2>
 <ul class="entries"><li><a href="projects/pcie.html" class="entry" style="--c:#0a5cff">
         <span class="swatch" aria-hidden="true"></span><span><strong>PCIe Transaction Layer</strong>
         <span class="summary">I built a UVM testbench to follow memory transactions across the AXI4 and PCIe interfaces.</span><small>UVM · AXI4 · QuestaSim</small></span>
-        <span class="arrow" aria-hidden="true">&nearr;</span></a></li><li><a href="projects/llc.html" class="entry" style="--c:#ffb400">
-        <span class="swatch" aria-hidden="true"></span><span><strong>Last-level cache coherence</strong>
-        <span class="summary">I modeled a shared cache and checked how snoops affected its tags and coherence state.</span><small>SystemVerilog · MESI · Python</small></span>
         <span class="arrow" aria-hidden="true">&nearr;</span></a></li><li><a href="projects/fifo.html" class="entry" style="--c:#006944">
         <span class="swatch" aria-hidden="true"></span><span><strong>Asynchronous FIFO</strong>
         <span class="summary">I used simulation and formal checks to study a FIFO with independent read and write clocks.</span><small>UVM · SVA · VC Formal</small></span>
+        <span class="arrow" aria-hidden="true">&nearr;</span></a></li><li><a href="projects/emulation.html" class="entry" style="--c:#9cbcff">
+        <span class="swatch" aria-hidden="true"></span><span><strong>Hardware emulation on Veloce2</strong>
+        <span class="summary">I connected a host-side UVM testbench to an emulated ALU and brought up a Rocket SoC on Veloce2.</span><small>Veloce2 · SCE-MI · DPI-C</small></span>
         <span class="arrow" aria-hidden="true">&nearr;</span></a></li><li><a href="projects/arbiter.html" class="entry" style="--c:#b82e27">
         <span class="swatch" aria-hidden="true"></span><span><strong>Round-robin arbiter</strong>
         <span class="summary">I wrote properties for an eight-requester arbiter to check grants, priority and fairness.</span><small>SystemVerilog · SVA · k-induction</small></span>
         <span class="arrow" aria-hidden="true">&nearr;</span></a></li><li><a href="projects/router.html" class="entry" style="--c:#14161a">
         <span class="swatch" aria-hidden="true"></span><span><strong>16 × 16 packet router</strong>
         <span class="summary">I attached assertions to a packet router to check its outputs and arbitration behavior.</span><small>SystemVerilog · SVA · VCS</small></span>
-        <span class="arrow" aria-hidden="true">&nearr;</span></a></li><li><a href="projects/emulation.html" class="entry" style="--c:#9cbcff">
-        <span class="swatch" aria-hidden="true"></span><span><strong>Hardware emulation on Veloce2</strong>
-        <span class="summary">I connected a host-side UVM testbench to an emulated ALU and brought up a Rocket SoC on Veloce2.</span><small>Veloce2 · SCE-MI · DPI-C</small></span>
-        <span class="arrow" aria-hidden="true">&nearr;</span></a></li><li><a href="experience/ddr.html" class="entry" style="--c:#d6dae0">
-        <span class="swatch" aria-hidden="true"></span><span><strong>DDR3/DDR4 silicon validation</strong>
-        <span class="summary">At Tata Elxsi, I tested an SoC’s DDR memory subsystem on silicon and automated daily checks.</span><small>Linux · Python · Jenkins</small></span>
+        <span class="arrow" aria-hidden="true">&nearr;</span></a></li><li><a href="projects/llc.html" class="entry" style="--c:#ffb400">
+        <span class="swatch" aria-hidden="true"></span><span><strong>Last-level cache coherence</strong>
+        <span class="summary">I modeled a shared cache and checked how snoops affected its tags and coherence state.</span><small>SystemVerilog · MESI · Python</small></span>
         <span class="arrow" aria-hidden="true">&nearr;</span></a></li></ul>
 </section>
 
-<section class="band grey about" id="about">
-<h2>About me</h2>
-<div class="prose"><p>I got into verification through silicon. At Tata Elxsi, I passed memory failures I could reproduce to the RTL and verification teams. I wanted to learn how to catch those bugs in simulation, so I studied verification at Portland State.</p></div>
-</section>
-
-<section class="band" id="more">
-<div class="sechead"><h2>More projects</h2><p>Design, DFT and computer architecture work.</p></div>
-<div class="groups"><div class="group"><h3>Design</h3><ul class="mlist"><li><strong>FP4 Systolic Array AI Accelerator</strong><span>4x4 FP4 E2M1 array with FP32 accumulation and AXI4-Lite and AXI4-Stream ports. Checked against a Python model in Verilator and taken through layout in OpenLane on Sky130.</span></li><li><strong>Five-Stage Pipelined RISC-V Processor</strong><span>RV32I core with forwarding, hazard detection and 2-bit branch prediction.</span></li><li><strong>AXI4 DMA Controller</strong><span>Memory-to-memory DMA with 4 KB boundary splitting, verified with random bursts and injected AXI errors.</span></li></ul></div><div class="group"><h3>DFT and test</h3><ul class="mlist"><li><strong>Hierarchical DFT with Siemens Tessent</strong><span>MBIST over IJTAG, EDT, OCCs and wrapper chains, with block patterns retargeted to the top level.</span></li><li><strong>Scan ATPG Coverage Closure</strong><span>Studied stuck-at coverage using a second EDT channel and observe points.</span></li><li><strong>JTAG TAP Controller on Raspberry Pi</strong><span>Python model of the IEEE 1149.1 TAP driven from GPIO, with chain lengths measured up to 1,000 bits.</span></li></ul></div><div class="group"><h3>Verification and architecture</h3><ul class="mlist"><li><strong>I2C Protocol Verification</strong><span>Class-based SystemVerilog testbench with a scoreboard, SVA and coverage at 100 kHz, 400 kHz and 1 MHz.</span></li><li><strong>Perceptron Branch Predictor</strong><span>Added a perceptron predictor to SimpleScalar in C and compared it with the bimodal, 2-level and combined predictors on SPEC benchmarks.</span></li><li><strong>MIPS-Lite Pipeline Simulator</strong><span>Cycle-accurate C model of a 5-stage pipeline with forwarding and load-use stalls.</span></li></ul></div></div>
-</section>
-
-<section class="band" id="experience">
+<section class="band grey" id="experience">
 <div class="sechead"><h2>Experience</h2></div>
 <div class="timeline" aria-hidden="true"><div class="trow"><div class="tlabel"><strong>Portland State University</strong><span>M.S. ECE</span></div>
 <div class="ttrack"><i class="school" style="left:47.06%;width:52.94%"></i></div></div><div class="trow"><div class="tlabel"><strong>Tata Elxsi</strong><span>Silicon Validation Engineer</span></div>
@@ -110,6 +68,11 @@
 <div class="ttrack"><i class="work" style="left:7.84%;width:9.80%"></i></div></div><div class="trow"><div class="tlabel"><strong>Vyorius</strong><span>Design Verification Engineering Intern</span></div>
 <div class="ttrack"><i class="work" style="left:0.00%;width:7.84%"></i></div></div><div class="trow axis"><div></div><div class="ttrack"><span class="tick" style="left:7.84%">2023</span><span class="tick" style="left:31.37%">2024</span><span class="tick" style="left:54.90%">2025</span><span class="tick" style="left:78.43%">2026</span></div></div></div>
 <div class="jobs"><article class="job"><p class="when">Jun 2023 to Jul 2024</p><h3>Silicon Validation Engineer</h3><p class="org">Tata Elxsi, Bangalore</p><ul><li>Validated the DDR3/DDR4 memory subsystem of an SoC, covering the memory controller and AXI traffic paths, against JEDEC specs on Linux and tracked every failure in JIRA.</li><li>Passed failing silicon scenarios to the pre-silicon DV team so they could be added as directed tests in simulation.</li><li>Automated daily sanity, initialization and regression checks in Python and Jenkins.</li><li>Ran walking-ones, checkerboard and PRBS patterns plus memtester and stressapptest, checking read-back data for mismatches.</li></ul></article><article class="job"><p class="when">Jan 2023 to Jun 2023</p><h3>ASIC Verification Trainee</h3><p class="org">Maven Silicon, Bangalore</p><ul><li>Wrote constrained-random UVM sequences and drivers for a CPU ALU and a multi-master, multi-slave AXI4 interconnect.</li><li>Tracked functional coverage with SVA, covergroups and cross-coverage, and debugged regressions in VCS and Verdi.</li></ul></article><article class="job"><p class="when">Sep 2022 to Jan 2023</p><h3>Design Verification Engineering Intern</h3><p class="org">Vyorius, Delhi</p><ul><li>Wrote the UART verification plan and integrated the UVM sequencer, driver and monitor for TX, RX and register tests.</li><li>Closed the remaining code coverage holes with directed sequences and SVA checks.</li></ul></article></div>
+</section>
+
+<section class="band" id="more">
+<div class="sechead"><h2>More projects</h2><p>Design, DFT and computer architecture work.</p></div>
+<div class="groups"><div class="group"><h3>Design</h3><ul class="mlist"><li><strong>FP4 Systolic Array AI Accelerator</strong><span>4x4 FP4 E2M1 array with FP32 accumulation and AXI4-Lite and AXI4-Stream ports. Checked against a Python model in Verilator and taken through layout in OpenLane on Sky130.</span></li><li><strong>Five-Stage Pipelined RISC-V Processor</strong><span>RV32I core with forwarding, hazard detection and 2-bit branch prediction.</span></li><li><strong>AXI4 DMA Controller</strong><span>Memory-to-memory DMA with 4 KB boundary splitting, verified with random bursts and injected AXI errors.</span></li></ul></div><div class="group"><h3>DFT and test</h3><ul class="mlist"><li><strong>Hierarchical DFT with Siemens Tessent</strong><span>MBIST over IJTAG, EDT, OCCs and wrapper chains, with block patterns retargeted to the top level.</span></li><li><strong>Scan ATPG Coverage Closure</strong><span>Studied stuck-at coverage using a second EDT channel and observe points.</span></li><li><strong>JTAG TAP Controller on Raspberry Pi</strong><span>Python model of the IEEE 1149.1 TAP driven from GPIO, with chain lengths measured up to 1,000 bits.</span></li></ul></div><div class="group"><h3>Verification and architecture</h3><ul class="mlist"><li><strong>I2C Protocol Verification</strong><span>Class-based SystemVerilog testbench with a scoreboard, SVA and coverage at 100 kHz, 400 kHz and 1 MHz.</span></li><li><strong>Perceptron Branch Predictor</strong><span>Added a perceptron predictor to SimpleScalar in C and compared it with the bimodal, 2-level and combined predictors on SPEC benchmarks.</span></li><li><strong>MIPS-Lite Pipeline Simulator</strong><span>Cycle-accurate C model of a 5-stage pipeline with forwarding and load-use stalls.</span></li></ul></div></div>
 </section>
 
 <section class="band grey" id="skills">
@@ -126,18 +89,7 @@
 <div><h2>Certifications and honors</h2><ul class="plain"><li>Synopsys: SystemVerilog for RTL Design, SystemVerilog Testbench, SystemVerilog Assertions, SV Verification using UVM, VCS, Verdi I and II, VC Formal FRV exam</li><li>Cadence: Essential SystemVerilog for UVM</li><li>ELSA Merit Scholarship, Portland State University, 2025</li></ul></div>
 </section>
 </main>
-<script>
-const map = document.querySelector(".die");
-const caption = document.querySelector("#cap");
-const initialCaption = caption.textContent;
-function preview() {
-    const block = map.querySelector(".blk:focus-visible") || map.querySelector(".blk:hover");
-    caption.textContent = block ? block.dataset.preview : initialCaption;
-}
-for (const event of ["pointerover", "pointerout", "focusin", "focusout"]) {
-    map.addEventListener(event, () => requestAnimationFrame(preview));
-}
-</script>
+
 <footer class="band foot" id="contact">
 <div><h2>Get in touch</h2><p>I’m in Portland, Oregon, and available for full-time work. I’m open to relocating anywhere in the US.</p><p class="updated">Last updated December 2026</p></div>
 <div class="links"><a class="btn acc" href="mailto:vamsi.eraganeni@gmail.com">vamsi.eraganeni@gmail.com</a><a class="btn ghost" href="Vamsidhar_Reddy_Eraganeni_Resume.pdf">Resume</a><a class="btn ghost" href="https://www.linkedin.com/in/vamsireddysup/">LinkedIn</a></div>

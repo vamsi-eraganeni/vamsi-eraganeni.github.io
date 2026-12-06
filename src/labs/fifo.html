@@ -1,8 +1,0 @@
-<section class="band lab-section" id="clock-lab" aria-labelledby="clock-title">
-<div class="lab-layout"><div class="lab-intro"><p class="eyebrow">Clock domain crossing</p><h2 id="clock-title">One word, two clocks.</h2>
-<p>A word can be in memory while the reader still sees an empty FIFO. Step through the clock edges to see why.</p><small>Illustrative timing model · read request held high</small></div>
-<div class="instrument" hidden data-lab="fifo"><div class="scope-header"><strong>Read-side timing</strong><code data-event>Reset</code></div>
-<div class="screen"><div class="wave-board" aria-label="Signal history"></div><p class="readout" data-note aria-live="polite">Both pointers start at zero. The registered empty flag is high.</p>
-<div class="lab-actions"><button class="action" type="button" data-forward>Write 0xA5</button><button type="button" data-back disabled>Previous edge</button></div></div></div></div>
-<noscript><p>After a write, two read-clock edges move the pointer through the synchronizer. In this model a third edge updates the registered empty flag, and the fourth accepts the pending read.</p></noscript>
-</section>
