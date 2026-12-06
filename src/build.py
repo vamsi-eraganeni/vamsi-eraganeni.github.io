@@ -99,7 +99,7 @@ DIAG = {
 # ---------- projects (all complete; text from the approved resume lines) ----------
 FEATURED = [
   dict(slug="pcie", kick="UVM testbench", foundl="Found and fixed", found="A requester ID error in the TLP header and a completion byte count mismatch that left memory reads hanging.", title="PCIe Transaction Layer Verification with UVM", short="Checks every TLP type byte by byte, driving the Transaction Layer from both AXI4 sides and the data link side.",
-       fig="7 of 7", figl="TLP types covered", tags=["UVM", "PCIe", "AXI4", "QuestaSim"], repo=None,
+       tags=["UVM", "PCIe", "AXI4", "QuestaSim"],
        glance="Two AXI4 agents and a data link agent surround the Transaction Layer. A byte-level scoreboard compares the AXI4 memory data with the TLP payloads.",
        built=["Built a UVM testbench for a PCIe Transaction Layer, with agents for the processor AXI4, memory AXI4 and data link interfaces.",
               "Wrote constrained-random sequences for enumeration, BAR programming and memory read and write TLPs of different sizes."],
@@ -108,14 +108,14 @@ FEATURED = [
        result=["Fixed a requester ID error in the TLP header.",
                "Fixed a completion byte count mismatch that left memory reads hanging."]),
   dict(slug="llc", kick="Cache model", foundl="Result", found="Checked against a Python reference model, with the hit ratio reported for each trace.", title="Last-Level Cache Coherence Model", short="A last-level cache model with MESI coherence, pseudo-LRU replacement and snoops from 3 other processors.",
-       fig="16 MB", figl="16-way set associative", tags=["SystemVerilog", "MESI", "Python"], repo="last-level-cache-simulation",
+       tags=["SystemVerilog", "MESI", "Python"],
        glance="The model keeps tags and MESI state, since hits, misses and state changes do not depend on the data itself.",
        built=["Modeled a 16 MB, 16-way last-level cache in SystemVerilog with MESI coherence and pseudo-LRU replacement.",
               "Handled snoops from the other 3 processors, including RWIM, INVALIDATE and HITM cases, and kept the L1 inclusive."],
        checked=["Checked it against a Python reference model on directed traces."],
        result=["Reported hits, misses and hit ratio for each trace."]),
   dict(slug="fifo", kick="UVM and formal", foundl="Found and fixed", found="A full-flag bug from a formal counterexample.", title="Asynchronous FIFO: UVM and Formal", short="A clock domain crossing FIFO checked two ways, in UVM simulation and with VC Formal proofs.",
-       fig="2 clocks", figl="independent domains, proved in VC Formal", tags=["UVM", "SVA", "VC Formal", "CDC"], repo=None,
+       tags=["UVM", "SVA", "VC Formal", "CDC"],
        glance="Write and read sides run on separate clocks. The same RTL went through UVM simulation and formal proofs.",
        built=["Designed a 32-bit, 64-entry asynchronous FIFO with Gray-code pointers and two-flop synchronizers for clock domain crossing."],
        checked=["Built a UVM testbench with read and write agents, constrained-random sequences and a reference model to check data order.",
@@ -124,20 +124,20 @@ FEATURED = [
        result=["Found a full-flag bug from a counterexample and fixed it.",
                "Used cover properties to confirm full and empty were reachable."]),
   dict(slug="arbiter", kick="Formal proof", foundl="Found and fixed", found="Grant and priority-update bugs from counterexamples, then closed every proof.", title="Formal Verification of a Round-Robin Arbiter", short="A round-robin arbiter proved one-hot, fair and free of starvation with BMC and k-induction.",
-       fig="8", figl="requesters, every proof closed", tags=["SVA", "Formal", "k-induction"], repo=None,
+       tags=["SVA", "Formal", "k-induction"],
        glance="Requests are left free, so the formal tool tries every request pattern instead of only the ones a test would pick.",
        built=["Designed an 8-requester round-robin arbiter in SystemVerilog that rotates priority with a request mask after each grant."],
        checked=["Wrote SVA for valid one-hot grants, fairness and no starvation.",
                 "Proved them with bounded model checking and k-induction."],
        result=["Traced counterexamples back to bugs in the grant and priority-update logic and fixed them, then closed all the proofs."]),
   dict(slug="router", kick="Assertions", foundl="Caught", found="An X on an output port and a fairness violation in the arbiter.", title="Assertion-Based Verification of a 16x16 Router", short="SVA checkers bound into a 16x16 packet router without touching its RTL.",
-       fig="2,000", figl="packets in regression", tags=["SVA", "bind", "VCS"], repo=None,
+       tags=["SVA", "bind", "VCS"],
        glance="The checkers are attached with bind, so the router RTL stayed untouched.",
        built=["Wrote SVA checkers for X-propagation and arbitration fairness and bound them into a 16x16 packet router."],
        checked=["Ran a 2,000-packet regression in VCS with the checkers attached."],
        result=["The checkers caught an X on an output port and a fairness violation in the arbiter."]),
   dict(slug="emulation", kick="Emulation", foundl="Result", found="Swept the host buffer from 1 KB to 64 KB. 8 KB kept the emulator running 93% of the time.", title="Emulation on Siemens Veloce2", short="A RISC-V SoC boot, a SCE-MI ALU testbench and DPI-C buffer tuning on a real emulator.",
-       fig="1M", figl="ALU transactions, no mismatches", tags=["Veloce2", "SCE-MI", "DPI-C", "RISC-V"], repo=None,
+       tags=["Veloce2", "SCE-MI", "DPI-C", "RISC-V"],
        glance="The testbench and models stay on the host, the design runs on the emulator, and the two talk through SCE-MI pipes.",
        built=["Brought up a RISC-V Rocket core SoC on Veloce2, with a DPI-C UART on the host side for console output.",
               "Wrote SCE-MI pipe transactors connecting a host-side UVM testbench to a multi-cycle ALU running on the emulator."],
@@ -159,9 +159,9 @@ MORE = [
     ("JTAG TAP Controller on Raspberry Pi", "Python model of the IEEE 1149.1 TAP driven from GPIO, with chain lengths measured up to 1,000 bits.", None),
   ]),
   ("Verification and architecture", [
-    ("I2C Protocol Verification", "Class-based SystemVerilog testbench with a scoreboard, SVA and coverage at 100 kHz, 400 kHz and 1 MHz.", "I2C-Protocol-Verification"),
+    ("I2C Protocol Verification", "Class-based SystemVerilog testbench with a scoreboard, SVA and coverage at 100 kHz, 400 kHz and 1 MHz.", None),
     ("Perceptron Branch Predictor", "Added to SimpleScalar in C. It had the lowest misprediction rate on most SPEC benchmarks.", None),
-    ("MIPS-Lite Pipeline Simulator", "Cycle-accurate C model of a 5-stage pipeline with forwarding and load-use stalls, CPI 1.01.", "Simulation-of-MIPS-Lite-5-Stage-Pipeline"),
+    ("MIPS-Lite Pipeline Simulator", "Cycle-accurate C model of a 5-stage pipeline with forwarding and load-use stalls, CPI 1.01.", None),
   ]),
 ]
 
@@ -228,7 +228,7 @@ def head(title, desc, path, root):
 def foot(root):
     return f"""<footer class="band foot" id="contact">
 <div><h2>Let's talk</h2><p>I graduate in December 2026 and I'm looking for full-time design verification and silicon validation roles in the US.</p></div>
-<div class="links"><a class="btn acc" href="mailto:{EMAIL}">{EMAIL}</a><a class="btn ghost" href="{root}{RESUME}">Resume</a><a class="btn ghost" href="{LI}">LinkedIn</a><a class="btn ghost" href="{GH}">GitHub</a></div>
+<div class="links"><a class="btn acc" href="mailto:{EMAIL}">{EMAIL}</a><a class="btn ghost" href="{root}{RESUME}">Resume</a><a class="btn ghost" href="{LI}">LinkedIn</a></div>
 </footer>
 </body>
 </html>
@@ -242,8 +242,7 @@ def card(p):
     b = BY[p["slug"]]
     return f"""<a class="card" href="projects/{p['slug']}.html" style="--c:{b['c']};--t:{b['t']}">
 <div class="cband"><div class="crow"><span class="kick">{e(p['kick'])}</span>{minidie(p['slug'], 34)}</div>
-<div class="num"><strong>{e(p['fig'])}</strong><span>{e(p['figl'])}</span></div></div>
-<h3>{e(p['title'])}</h3><p class="short">{e(p['short'])}</p>
+<h3>{e(p['title'])}</h3></div><p class="short">{e(p['short'])}</p>
 <p class="found"><b>{e(p['foundl'])}</b> {e(p['found'])}</p>
 <div class="cfoot">{tags(p['tags'])}<span class="go">Read the project <span aria-hidden="true">&rarr;</span></span></div></a>"""
 
@@ -256,8 +255,7 @@ def timeline():
 def index():
     cards = "".join(card(FBY[s]) for s in ORDER)
     def item(t, d, r):
-        code = f' <a class="code" href="{GH}/{r}">Code</a>' if r else ""
-        return f"<li><strong>{e(t)}</strong>{code}<span>{e(d)}</span></li>"
+        return f"<li><strong>{e(t)}</strong><span>{e(d)}</span></li>"
     more = "".join(f'<div class="group"><h3>{e(g)}</h3><ul class="mlist">{"".join(item(*x) for x in items)}</ul></div>' for g, items in MORE)
     exp = "".join(f"""<article class="job"><p class="when">{e(d)}</p><h3>{e(t)}</h3><p class="org">{e(o)}</p><ul>{''.join(f'<li>{e(x)}</li>' for x in bl)}</ul></article>""" for t, o, d, bl in EXP)
     skills = "".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in SKILLS)
@@ -289,7 +287,7 @@ def index():
 </section>
 
 <section class="band grey">
-<div class="sechead"><h2>More projects</h2><p>Design, DFT and computer architecture work. Code links go to GitHub.</p></div>
+<div class="sechead"><h2>More projects</h2><p>Design, DFT and computer architecture work.</p></div>
 <div class="groups">{more}</div>
 </section>
 
@@ -360,7 +358,6 @@ const ro=new ResizeObserver(draw);ro.observe(box);
 def project(p, nxt):
     root = "../"
     b = BY[p["slug"]]
-    repo = f'<a class="btn dark" href="{GH}/{p["repo"]}">See the code on GitHub</a>' if p["repo"] else ""
     sec = lambda h, items: f'<div><h2>{h}</h2><ul>{"".join(f"<li>{e(x)}</li>" for x in items)}</ul></div>'
     boxes, arrows = DIAG[p["slug"]]
     return head(p["title"] + " | Vamsidhar Reddy Eraganeni", p["short"], f"projects/{p['slug']}.html", root) + f"""
@@ -369,10 +366,10 @@ def project(p, nxt):
 <div><a class="back" href="{root}index.html#projects"><span aria-hidden="true">&larr;</span> All projects</a>
 <p class="kick">{e(p['kick'])} <span>&middot;</span> Project {ORDER.index(p['slug'])+1} of {len(ORDER)}</p>
 <h1>{e(p['title'])}</h1><p class="lede">{e(p['short'])}</p>{tags(p['tags'])}</div>
-<div class="pfig">{minidie(p['slug'], 120)}<div class="big"><strong>{e(p['fig'])}</strong><span>{e(p['figl'])}</span></div></div>
+<div class="pfig">{minidie(p['slug'], 120)}</div>
 </section>
 <section class="band pmain"><div class="scroll diagram">{diagram(p['title'], b['c'], b['t'], boxes, arrows)}</div>
-<aside><h2>How it fits together</h2><p>{e(p['glance'])}</p>{repo}</aside></section>
+<aside><h2>How it fits together</h2><p>{e(p['glance'])}</p></aside></section>
 <section class="band cols3">{sec("What I built", p['built'])}{sec("How I checked it", p['checked'])}{sec("What I found and fixed" if p['slug'] in ('pcie','fifo','arbiter','router') else "Results", p['result'])}</section>
 <section class="band nextp"><a href="{nxt['slug']}.html" style="--c:{BY[nxt['slug']]['c']}">{minidie(nxt['slug'], 56)}<span>Next project<strong>{e(nxt['title'])}</strong></span></a></section>
 </main>

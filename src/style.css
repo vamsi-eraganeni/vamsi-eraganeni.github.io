@@ -74,17 +74,14 @@ a:focus-visible{outline:3px solid #0a5cff;outline-offset:3px;border-radius:4px}
 
 /* project cards: one structure for all six, equal heights, 3 x 2 */
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:24px}
-.card{grid-row:span 5;display:grid;grid-template-rows:subgrid;row-gap:0;margin-bottom:24px;border-radius:18px;overflow:hidden;background:var(--card);border:1px solid var(--line);text-decoration:none;transition:transform .15s,box-shadow .15s}
+.card{grid-row:span 4;display:grid;grid-template-rows:subgrid;row-gap:0;margin-bottom:24px;border-radius:18px;overflow:hidden;background:var(--card);border:1px solid var(--line);text-decoration:none;transition:transform .15s,box-shadow .15s}
 .card:hover{transform:translateY(-3px);box-shadow:0 12px 28px -14px rgba(17,19,24,.35)}
 .card>*{padding-inline:24px}
-.cband{background:var(--c);color:var(--t);border-bottom:1px solid var(--line);padding-block:20px 22px;display:grid;gap:18px;align-content:start}
+.cband{background:var(--c);color:var(--t);border-bottom:1px solid var(--line);padding-block:20px 24px;display:grid;gap:16px;align-content:start}
 .crow{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .kick{font-size:14px;font-weight:700;letter-spacing:.01em}
-.num{display:grid;gap:2px}
-.num strong{font-size:clamp(40px,4vw,52px);font-weight:800;letter-spacing:-.03em;line-height:1}
-.num span{font-size:15px;font-weight:600;opacity:.92}
-.card h3{padding-top:22px}
-.card .short{padding-top:10px;font-size:16px;color:var(--mute)}
+.cband h3{font-size:22px;color:var(--t)}
+.card .short{padding-top:20px;font-size:16px;color:var(--mute)}
 .card .found{padding-top:16px;font-size:16px}
 .card .found b{display:block;font-size:14px;font-weight:700;color:var(--mute)}
 .cfoot{padding-block:18px 24px;display:grid;gap:16px;align-content:end}
@@ -105,8 +102,6 @@ a:focus-visible{outline:3px solid #0a5cff;outline-offset:3px;border-radius:4px}
 .mlist li{padding:16px 0;border-bottom:1px solid var(--off)}
 .mlist strong{font-weight:700}
 .mlist span{display:block;margin-top:4px;font-size:15px;color:var(--mute);line-height:1.5}
-.code{font-size:13px;font-weight:700;margin-left:6px;padding:2px 8px;border-radius:99px;border:1.5px solid currentColor;text-decoration:none;white-space:nowrap}
-.code:hover{background:var(--ink);color:var(--bg)}
 
 /* experience */
 .timeline{display:grid;gap:8px;margin-bottom:48px}
@@ -144,15 +139,12 @@ a:focus-visible{outline:3px solid #0a5cff;outline-offset:3px;border-radius:4px}
 .foot .btn.ghost:hover{background:#262a31}
 
 /* project pages */
-.phero{background:var(--c);color:var(--t);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px 64px;align-items:end}
+.phero{background:var(--c);color:var(--t);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px 64px;align-items:center}
 .phero h1{max-width:16em;margin-top:8px}
 .phero .kick span{opacity:.6;margin-inline:4px}
 .phero .lede{margin:16px 0 24px;color:inherit;opacity:.92}
 .phero .tags li{background:color-mix(in srgb,var(--t) 18%,transparent)}
 .pfig{display:grid;justify-items:end;gap:16px}
-.pfig .big{display:grid;text-align:right}
-.big strong{font-size:clamp(44px,5vw,72px);font-weight:800;letter-spacing:-.03em;line-height:1}
-.big span{font-size:15px;font-weight:600;opacity:.92}
 .back{display:inline-block;font-weight:700;margin-bottom:16px;text-decoration:none}
 .back:hover{text-decoration:underline;text-underline-offset:4px}
 .scroll{overflow-x:auto}
@@ -195,8 +187,7 @@ a:focus-visible{outline:3px solid #0a5cff;outline-offset:3px;border-radius:4px}
   .facts{order:6;margin:0}
   .split,.foot{grid-template-columns:minmax(0,1fr)}
   .phero{grid-template-columns:minmax(0,1fr)}
-  .pfig{justify-items:start;grid-template-columns:auto auto;align-items:end}
-  .pfig .big{text-align:left}
+  .pfig{justify-items:start}
   .job ul{columns:1}
 }
 @media(max-width:600px){
@@ -207,9 +198,9 @@ a:focus-visible{outline:3px solid #0a5cff;outline-offset:3px;border-radius:4px}
   .cards,.groups{grid-template-columns:minmax(0,1fr)}
   .top{position:static;padding-block:12px 4px}
   .top .me span{font-size:16px}
-  .top nav{flex-wrap:nowrap;overflow-x:auto;gap:18px;width:100%;scrollbar-width:none}
+  .top nav{gap:2px 18px;width:100%}
   .top nav a{font-size:15px;white-space:nowrap;flex:none}
-  .top nav a:nth-child(n+5){display:none}
+  .top nav a:last-child{display:none}
   .idrow{grid-template-columns:88px minmax(0,1fr);align-items:center;gap:16px}
   .idrow>div{display:contents}
   .idrow .kicker{margin:0}
