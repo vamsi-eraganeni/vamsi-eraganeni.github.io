@@ -242,13 +242,13 @@ MORE = [
   ]),
   ("DFT and test", [
     ("Hierarchical DFT with Siemens Tessent", "MBIST over IJTAG, EDT, OCCs and wrapper chains, with block patterns retargeted to the top level.", None),
-    ("Scan ATPG Coverage Closure", "Raised stuck-at coverage from 96.62% to 99.79% with a second EDT channel and observe points.", None),
+    ("Scan ATPG Coverage Closure", "A second EDT channel took stuck-at coverage from 96.62% to 99.79%, and observe points behind a test-mode mux reached faults that were untestable before.", None),
     ("JTAG TAP Controller on Raspberry Pi", "Python model of the IEEE 1149.1 TAP driven from GPIO, with chain lengths measured up to 1,000 bits.", None),
   ]),
   ("Verification and architecture", [
-    ("I2C Protocol Verification", "Class-based SystemVerilog testbench with a scoreboard, SVA and coverage at 100 kHz, 400 kHz and 1 MHz.", None),
+    ("I2C Master Verification", "Layered SystemVerilog testbench for an FSM-based I2C master, run at 100 kHz, 400 kHz and 1 MHz, with SVA for ACK errors and full FSM state coverage.", None),
     ("Perceptron Branch Predictor", "Added a perceptron predictor to SimpleScalar in C and compared it with the bimodal, 2-level and combined predictors on SPEC benchmarks. It had the lowest misprediction rate on most of them.", None),
-    ("MIPS-Lite Pipeline Simulator", "Cycle-accurate C model of a 5-stage pipeline with forwarding and load-use stalls, CPI 1.01.", None),
+    ("MIPS-Lite Pipeline Simulator", "Cycle-accurate C simulator of an 18-instruction, 5-stage pipeline with forwarding and load-use stalls. Forwarding brought CPI down to 1.01.", None),
   ]),
 ]
 
@@ -270,11 +270,12 @@ EXP = [
     "Automated daily sanity, initialization and regression checks in Python and Jenkins, cutting manual test time by 20%.",
     "Ran walking-ones, checkerboard and PRBS patterns plus memtester and stressapptest, checking read-back data for mismatches."]),
   ("ASIC Verification Trainee", "Maven Silicon, Bangalore", "Jan 2023 to Jun 2023",
-   ["Wrote constrained-random UVM sequences and drivers for a CPU ALU and a multi-master, multi-slave AXI4 interconnect.",
+   ["Wrote constrained-random UVM sequences and drivers for a CPU ALU's integer and floating-point operations, checking results against a reference model in the scoreboard.",
+    "Built UVM sequences for a multi-master, multi-slave AXI4 interconnect covering arbitration, routing and out-of-order responses.",
     "Raised functional coverage from 75% to 95% with SVA, covergroups and cross-coverage, and debugged regressions in VCS and Verdi."]),
   ("Design Verification Engineering Intern", "Vyorius, Delhi", "Sep 2022 to Jan 2023",
-   ["Wrote the UART verification plan and integrated the UVM sequencer, driver and monitor for TX, RX and register tests.",
-    "Closed the remaining code coverage holes with directed sequences and SVA checks."]),
+   ["Wrote the UART verification plan from the spec, then integrated the UVM sequencer, driver and monitor for transmit, receive and register-access tests.",
+    "Debugged FIFO status-flag and interface-timing failures in ModelSim and took code coverage from 95% to 98.5% with directed sequences and SVA."]),
 ]
 
 # Skills: every item is shown somewhere on this site (row links say where). Ordered by what DV postings ask for first.
@@ -379,7 +380,7 @@ def index():
 <div class="idrow"><img class="photo" src="img/headshot.jpg" alt="Photo of Vamsidhar Reddy Eraganeni" width="900" height="1350">
 <div><p class="kicker">M.S. ECE, Portland State University<br>December 2026</p><h1><span>Vamsidhar Reddy</span> <span>Eraganeni</span></h1></div></div>
 <p class="role">Design verification engineer, new M.S. grad</p>
-<p class="lede">I write UVM testbenches, assertions and formal proofs. Before my M.S. I spent a year at Tata Elxsi validating DDR memory on silicon.</p>
+<p class="lede">I verify chip designs with UVM, SVA and formal tools. I came to it from a year of DDR validation on silicon at Tata Elxsi.</p>
 <div class="links"><a class="btn dark" href="{RESUME}">Download resume</a><a class="btn line" href="mailto:{EMAIL}">Email me</a></div>
 <dl class="facts">
 <div><dt>Focus</dt><dd>UVM, SVA, formal, emulation, DDR validation</dd></div>
@@ -395,8 +396,9 @@ def index():
 <section class="band grey about" id="about">
 <h2>About me</h2>
 <div class="prose">
-<p>For a year I worked at Tata Elxsi in Bangalore on post-silicon validation of an SoC's DDR3/DDR4 memory subsystem. When I could reproduce a failure, I wrote it up for the RTL team, and the same case went to the pre-silicon DV team as a directed test. I wanted to be on that side, catching the bug in simulation instead of on silicon, so I came to Portland State for my M.S. in ECE.</p>
-<p>At PSU I took SystemVerilog for Verification, Pre-Silicon Validation, Formal Verification of HW/SW Systems and Emulation. Before Tata Elxsi I did a DV internship at Vyorius and verification training at Maven Silicon.</p>
+<p>I started in verification with an internship at Vyorius and training at Maven Silicon.</p>
+<p>Then I spent a year at Tata Elxsi validating DDR memory on silicon, where reproducible failures went back to the pre-silicon team as directed tests.</p>
+<p>I wanted to work on that side, so I did my M.S. at Portland State, with courses in verification, formal and emulation.</p>
 </div>
 </section>
 
