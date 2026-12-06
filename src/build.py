@@ -378,13 +378,13 @@ def index():
 <section class="hero band">
 <div class="who">
 <div class="idrow"><img class="photo" src="img/headshot.jpg" alt="Photo of Vamsidhar Reddy Eraganeni" width="900" height="1350">
-<div><p class="kicker">M.S. ECE, Portland State University<br>December 2026</p><h1><span>Vamsidhar Reddy</span> <span>Eraganeni</span></h1></div></div>
-<p class="role">Design verification engineer, new M.S. grad</p>
-<p class="lede">I verify chip designs with UVM, SVA and formal tools. I came to it from a year of DDR validation on silicon at Tata Elxsi.</p>
+<div><p class="kicker">M.S. ECE @ Portland State University, Dec 2026<br>Ex-Tata Elxsi</p><h1><span>Vamsidhar Reddy</span> <span>Eraganeni</span></h1></div></div>
+<p class="role">Seeking Full-Time ASIC/SoC Design Verification and Silicon Validation Roles</p>
+<div class="lede htags"><ul class="tags"><li>SystemVerilog</li><li>UVM</li><li>SVA</li><li>Formal</li><li>PCIe</li><li>AXI4</li><li>DDR4</li></ul></div>
 <div class="links"><a class="btn dark" href="{RESUME}">Download resume</a><a class="btn line" href="mailto:{EMAIL}">Email me</a></div>
 <dl class="facts">
-<div><dt>Focus</dt><dd>UVM, SVA, formal, emulation, DDR validation</dd></div>
-<div><dt>Looking for</dt><dd>Full-time DV or silicon validation roles in the US</dd></div>
+<div><dt>Experience</dt><dd>1 year of post-silicon DDR3/DDR4 validation at Tata Elxsi</dd></div>
+<div><dt>Looking for</dt><dd>Full-time design verification, silicon validation or RTL roles in the US</dd></div>
 <div><dt>Based in</dt><dd>Portland, OR. Open to relocating.</dd></div>
 <div><dt>Available</dt><dd>Now</dd></div>
 </dl>
@@ -396,9 +396,9 @@ def index():
 <section class="band grey about" id="about">
 <h2>About me</h2>
 <div class="prose">
-<p>I started in verification with an internship at Vyorius and training at Maven Silicon.</p>
-<p>Then I spent a year at Tata Elxsi validating DDR memory on silicon, where reproducible failures went back to the pre-silicon team as directed tests.</p>
-<p>I wanted to work on that side, so I did my M.S. at Portland State, with courses in verification, formal and emulation.</p>
+<p>M.S. ECE from Portland State, December 2026. Looking for full-time roles in design verification, silicon validation and RTL.</p>
+<p>Spent a year at Tata Elxsi doing post-silicon validation on DDR3/DDR4. Before that, UVM work at Maven Silicon and Vyorius.</p>
+<p>Most of my projects are in verification and computer architecture: PCIe UVM, formal on FIFOs and arbiters, an FP4 systolic array and RISC-V on Veloce2.</p>
 </div>
 </section>
 
