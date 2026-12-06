@@ -44,7 +44,7 @@ def diagram(title, color, tcol, boxes, arrows, w=760, h=330):
     for i, (x1, y1, x2, y2, lab) in enumerate(arrows):
         s.append(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" class="ar" marker-end="url(#ah)"/>')
         dur = max(0.9, ((x2 - x1) ** 2 + (y2 - y1) ** 2) ** 0.5 / 90)
-        s.append(f'<circle r="4.5" class="pkt2" style="fill:{color}"><animateMotion dur="{dur:.2f}s" begin="{i*0.35:.2f}s" repeatCount="indefinite" path="M{x1} {y1} L{x2} {y2}"/></circle>')
+        s.append(f'<circle r="4.5" class="pkt2" style="fill:{color}"><animateMotion dur="{dur:.2f}s" begin="-{i*0.35:.2f}s" repeatCount="indefinite" path="M{x1} {y1} L{x2} {y2}"/></circle>')
         if lab:
             s.append(f'<text x="{(x1+x2)/2}" y="{(y1+y2)/2-8}" class="al">{e(lab)}</text>')
     for x, y, bw, bh, lab, kind in boxes:
@@ -115,12 +115,12 @@ FEATURED = [
        glance="The model keeps tags and MESI state, since hits, misses and state changes do not depend on the data itself.",
        built=["Modeled a 16 MB, 16-way last-level cache in SystemVerilog with MESI coherence and pseudo-LRU replacement.",
               "Handled snoops from the other 3 processors, including RWIM, INVALIDATE and HITM cases, and kept the L1 inclusive."],
-       checked=["Checked it against a Python reference model on directed traces."],
-       result=["Hits, misses and the hit ratio for each directed trace."]),
+       checked=["I checked it against a Python reference model on directed traces."],
+       result=["For each directed trace it reports hits, misses and the hit ratio."]),
   dict(slug="fifo", kick="UVM and formal", foundl="Found and fixed", found="A full-flag bug from a formal counterexample.", title="Asynchronous FIFO: UVM and Formal", short="A clock domain crossing FIFO checked two ways, in UVM simulation and with VC Formal proofs.", plain="An asynchronous FIFO passes data between two parts of a chip that run on different clocks. Clock crossings are a common place for bugs that are hard to hit in simulation.", resh="What I found and fixed",
        tags=["UVM", "SVA", "VC Formal", "CDC"],
        glance="Write and read sides run on separate clocks. The same RTL went through UVM simulation and formal proofs.",
-       built=["Designed a 32-bit, 64-entry asynchronous FIFO with Gray-code pointers and two-flop synchronizers for clock domain crossing."],
+       built=["I designed a 32-bit, 64-entry asynchronous FIFO with Gray-code pointers and two-flop synchronizers for clock domain crossing."],
        checked=["Built a UVM testbench with read and write agents, constrained-random sequences and a reference model to check data order.",
                 "Added SVA and coverage for full, empty, overflow, underflow and pointer wraparound across different clock ratios.",
                 "Proved the Gray-code pointer, full/empty flag and data-ordering properties across 2 independent clocks in VC Formal.",
@@ -135,18 +135,18 @@ FEATURED = [
        result=["The counterexamples pointed to bugs in the grant logic and the priority update. I fixed them, and all the proofs pass."]),
   dict(slug="router", kick="Assertions", foundl="Caught", found="An X on an output port and a fairness violation in the arbiter.", title="Assertion-Based Verification of a 16x16 Router", short="SVA checkers bound into a 16x16 packet router without touching its RTL.", plain="A router moves packets between 16 inputs and 16 outputs, with an arbiter deciding which packet goes next.", resh="What the checkers caught",
        tags=["SVA", "bind", "VCS"],
-       glance="The checkers are attached with bind, so the router RTL stayed untouched.",
-       built=["I wrote SVA checkers for X-propagation and arbitration fairness and bound them into a 16x16 packet router, so its RTL stayed untouched."],
+       glance="Every output port gets an X-propagation checker and the arbiter gets a fairness checker. They attach with bind from outside the design.",
+       built=["I wrote SVA checkers for X-propagation and arbitration fairness and attached them to a 16x16 packet router with bind."],
        checked=["I ran a 2,000-packet regression in VCS with the checkers attached."],
        result=["An X on an output port and a fairness violation in the arbiter."]),
-  dict(slug="emulation", kick="Emulation", foundl="Result", found="Swept the host buffer from 1 KB to 64 KB. 8 KB kept the emulator running 93% of the time.", title="Emulation on Siemens Veloce2", short="I booted a RISC-V Rocket core SoC on Veloce2, ran a host-side UVM testbench against an ALU on the emulator through SCE-MI, and tuned the DPI-C buffer between them.", plain="An emulator runs a chip design on special hardware, much faster than simulation, so you can boot real software on it.", resh="Results",
+  dict(slug="emulation", kick="Emulation", foundl="Result", found="Swept the host buffer from 1 KB to 64 KB. 8 KB kept the emulator running 93% of the time.", title="Emulation on Siemens Veloce2", short="A RISC-V SoC booted on Veloce2, and a host-side UVM testbench that drives an ALU on the emulator through SCE-MI.", plain="An emulator runs a chip design on special hardware, much faster than simulation, so you can boot real software on it.", resh="Results",
        tags=["Veloce2", "SCE-MI", "DPI-C", "RISC-V"],
        glance="The testbench and models stay on the host, the design runs on the emulator, and the two talk through SCE-MI pipes.",
        built=["Brought up a RISC-V Rocket core SoC on Veloce2, with a DPI-C UART on the host side for console output.",
               "Fixed partitioning, SRAM initialization and memory download errors, then booted the core and read its UART output.",
               "Wrote SCE-MI pipe transactors connecting a host-side UVM testbench to a multi-cycle ALU running on the emulator."],
-       checked=["Ran 1 million ALU transactions against a C reference model with no mismatches, then repeated the run in QuestaSim."],
-       result=["Swept the host-to-emulator buffer from 1 KB to 64 KB and found 8 KB best, keeping the emulator running 93% of the time."]),
+       checked=["I ran 1 million ALU transactions against a C reference model with no mismatches, then repeated the run in QuestaSim."],
+       result=["I swept the host-to-emulator buffer from 1 KB to 64 KB. 8 KB worked best and kept the emulator running 93% of the time."]),
 ]
 FBY = {p["slug"]: p for p in FEATURED}
 
@@ -311,7 +311,7 @@ def index():
 <section class="band grey about" id="about">
 <h2>About me</h2>
 <div class="prose">
-<p>I got into verification through silicon. At Tata Elxsi I spent a year validating the DDR3/DDR4 memory subsystem of an SoC. When I found a failure I could reproduce, I sent it to the RTL team with logs and steps, and I passed it to the pre-silicon DV team so they could add it as a directed test in simulation. I wanted to be on that side and catch the bug before the chip is made. That is why I did my M.S. at Portland State.</p>
+<p>I got into verification through silicon. At Tata Elxsi I spent a year validating the DDR3/DDR4 memory subsystem of an SoC. When I found a failure I could reproduce, I sent it to the RTL team with logs and steps. I also passed it to the pre-silicon DV team so they could add it as a directed test in simulation. I wanted to be on that side and catch the bug before the chip is made. That is why I did my M.S. at Portland State.</p>
 <p>There I took SystemVerilog for Verification, Formal Verification of HW/SW Systems, Pre-Silicon Validation, Post-Silicon Validation and Emulation, and I finished in December 2026.</p>
 <p>The part I like most is debug: reading a waveform or a counterexample until I know why a check failed. I'm looking for a full-time DV or silicon validation job. I'm in Portland, OR, open to relocating, and I can start now.</p>
 </div>
@@ -364,13 +364,13 @@ const TOUR=['pcie','fifo','arbiter','router','emulation','llc','ddr'];
 let G=null, active=null, touched=false, booted=false, tour=null, visible=false;
 // routes run in the gaps between blocks (grid units), from the DDR block (silicon) to each project
 const R={
-  pcie:[[9.5,9],[4,9],[4,5],[3.5,5]],
-  llc:[[9.5,9],[8,9],[8,5],[9.5,5]],
-  fifo:[[9.5,9],[2,9]],
-  arbiter:[[9.5,9],[6,9]],
-  router:[[9.5,9],[10,9]],
-  emulation:[[9.5,9],[7,9],[7,10.5]],
-  ddr:[[9.5,12],[9.5,12.6]]
+  pcie:[[7,10.5],[7,9],[4,9],[4,5],[3.5,5]],
+  llc:[[7,10.5],[7,9],[8,9],[8,5],[9.5,5]],
+  fifo:[[7,10.5],[7,9],[2,9]],
+  arbiter:[[7,10.5],[7,9],[6,9]],
+  router:[[7,10.5],[7,9],[8,9],[8,7]],
+  emulation:[[7,10.5],[7,12],[3.5,12]],
+  ddr:[[9.5,12],[9.5,12.7]]
 };
 function draw(){
   const S=box.clientWidth; if(!S)return;
