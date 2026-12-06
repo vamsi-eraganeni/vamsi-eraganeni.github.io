@@ -260,6 +260,11 @@ def timeline():
 <div class="ttrack"><i class="{'school' if s else 'work'}" style="left:{a/TEND*100:.2f}%;width:{(b-a)/TEND*100:.2f}%"></i></div></div>""" for r, o, a, b, s in TIMELINE)
     return f'<div class="timeline" aria-hidden="true">{rows}<div class="trow axis"><div></div><div class="ttrack">{ticks}</div></div></div>'
 
+def lab(name, root=""):
+    markup = (HERE / "labs" / f"{name}.html").read_text()
+    return markup + f'<script defer src="{root}labs/{name}.js"></script>'
+
+
 def index():
     entries = "".join(index_entry(b) for b in BLOCKS)
     def item(t, d, r):
@@ -279,12 +284,13 @@ def index():
 <div><p class="kicker">M.S. ECE, Portland State University<br>December 2026</p><h1><span>Vamsidhar Reddy</span> <span>Eraganeni</span></h1></div></div>
 <p class="role">ASIC/SoC Design Verification and Silicon Validation</p>
 <p class="lede">I built UVM testbenches at Portland State and validated DDR3/DDR4 memory at Tata Elxsi.</p>
-<div class="links"><a class="btn dark" href="{RESUME}" download>Download resume</a><a class="btn line" href="mailto:{EMAIL}">Email me</a></div>
+<div class="links"><a class="btn dark" href="{RESUME}" download>Download resume</a><a class="btn line" href="mailto:{EMAIL}">Email me</a><a class="lab-link" href="#handoff">Try the DDR lab <span aria-hidden="true">↓</span></a></div>
 </div>
 <figure class="chip">{chip_map()}
 <figcaption id="cap">Select a block to explore my work.</figcaption></figure>
 </section>
 
+{lab("handoff")}
 <section class="band work-index" id="projects">
 <h2>Explore my work</h2>
 <ul class="entries">{entries}</ul>
@@ -350,6 +356,7 @@ def project(slug):
 <a class="map-return" href="../index.html#chip-map">{minidie(slug, 80)}
 <span>You’re viewing {e(block['label'])}<strong>Back to chip map &rarr;</strong></span></a>
 </section>
+{lab("fifo", "../") if slug == "fifo" else ""}
 <section class="band walkthrough" aria-labelledby="route"><h2 id="route">{e(work['route'])}</h2>
 <ol class="stages{' domains' if slug == 'fifo' else ''}" style="--count:{len(work['stages'])}">{stages}</ol>{bridge}</section>
 <section class="band cols3">{notes}</section>
@@ -370,6 +377,9 @@ def main():
     for block in BLOCKS:
         slug = block["id"]
         (OUT / detail_path(slug)).write_text(project(slug))
+    (OUT / "labs").mkdir()
+    for name in ("handoff", "fifo"):
+        shutil.copy(HERE / "labs" / f"{name}.js", OUT / "labs")
     shutil.copy(HERE / "style.css", OUT / "style.css")
     shutil.copy(HERE / "img" / "headshot.jpg", OUT / "img" / "headshot.jpg")
     shutil.copy(HERE / "Vamsidhar Reddy Eraganeni_ASIC_SoC_Verification.pdf", OUT / RESUME)
