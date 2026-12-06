@@ -16,13 +16,13 @@
 </head>
 <body>
 <header class="top band"><a class="me" href="../index.html"><svg class="mini" width="26" height="26" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" fill="#0a5cff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg><span>Vamsidhar Reddy Eraganeni</span></a>
-<nav><a href="../index.html#projects">Projects</a><a href="../index.html#experience">Experience</a><a href="../Vamsidhar_Reddy_Eraganeni_Resume.pdf">Resume</a><a href="https://www.linkedin.com/in/vamsireddysup/">LinkedIn</a><a href="https://github.com/vamsireddysup">GitHub</a><a href="#contact">Contact</a></nav></header>
+<nav><a href="../index.html#about">About</a><a href="../index.html#projects">Projects</a><a href="../index.html#experience">Experience</a><a href="../Vamsidhar_Reddy_Eraganeni_Resume.pdf">Resume</a><a href="https://www.linkedin.com/in/vamsireddysup/">LinkedIn</a><a href="https://github.com/vamsireddysup">GitHub</a><a href="#contact">Contact</a></nav></header>
 
 <main>
 <section class="phero band" style="--c:#ffb400;--t:#111318">
 <div><a class="back" href="../index.html#projects"><span aria-hidden="true">&larr;</span> All projects</a>
 <p class="kick">Cache model <span>&middot;</span> Project 6 of 6</p>
-<h1>Last-Level Cache Coherence Model</h1><p class="lede">A last-level cache model with MESI coherence, pseudo-LRU replacement and snoops from 3 other processors.</p><ul class="tags"><li>SystemVerilog</li><li>MESI</li><li>Python</li></ul></div>
+<h1>Last-Level Cache Coherence Model</h1><p class="lede">The last-level cache is the big shared cache between the CPU cores and main memory. MESI is the set of rules that keeps each core&#x27;s copy of the data in agreement.</p><p class="lede2">A last-level cache model with MESI coherence, pseudo-LRU replacement and snoops from 3 other processors.</p><ul class="tags"><li>SystemVerilog</li><li>MESI</li><li>Python</li></ul></div>
 <div class="pfig"><svg class="mini" width="120" height="120" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" class="moff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" fill="#ffb400"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg></div>
 </section>
 <section class="band pmain"><div class="scroll diagram"><svg viewBox="0 0 760 330" role="img" aria-label="Last-Level Cache Coherence Model">
@@ -55,11 +55,11 @@
 <text x="670.0" y="285.0" class="bt">Processor 4</text>
 </svg></div>
 <aside><h2>How it fits together</h2><p>The model keeps tags and MESI state, since hits, misses and state changes do not depend on the data itself.</p></aside></section>
-<section class="band cols3"><div><h2>What I built</h2><ul><li>Modeled a 16 MB, 16-way last-level cache in SystemVerilog with MESI coherence and pseudo-LRU replacement.</li><li>Handled snoops from the other 3 processors, including RWIM, INVALIDATE and HITM cases, and kept the L1 inclusive.</li></ul></div><div><h2>How I checked it</h2><ul><li>Checked it against a Python reference model on directed traces.</li></ul></div><div><h2>Results</h2><ul><li>Reported hits, misses and hit ratio for each trace.</li></ul></div></section>
+<section class="band cols3"><div><h2>What I built</h2><ul><li>Modeled a 16 MB, 16-way last-level cache in SystemVerilog with MESI coherence and pseudo-LRU replacement.</li><li>Handled snoops from the other 3 processors, including RWIM, INVALIDATE and HITM cases, and kept the L1 inclusive.</li></ul></div><div><h2>How I checked it</h2><p>Checked it against a Python reference model on directed traces.</p></div><div><h2>What it reports</h2><p>Hits, misses and the hit ratio for each directed trace.</p></div></section>
 <section class="band nextp"><a href="pcie.html" style="--c:#0a5cff"><svg class="mini" width="56" height="56" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" fill="#0a5cff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg><span>Next project<strong>PCIe Transaction Layer Verification with UVM</strong></span></a></section>
 </main>
 <footer class="band foot" id="contact">
-<div><h2>Let's talk</h2><p>I finished my M.S. in ECE at Portland State in December 2026, and I'm looking for full-time design verification and silicon validation roles in the US.</p></div>
+<div><h2>Want to hear more about this project?</h2><p>Email me and I can walk you through the testbench and what I found.</p><p class="updated">Last updated December 2026</p></div>
 <div class="links"><a class="btn acc" href="mailto:vamsi.eraganeni@gmail.com">vamsi.eraganeni@gmail.com</a><a class="btn ghost" href="../Vamsidhar_Reddy_Eraganeni_Resume.pdf">Resume</a><a class="btn ghost" href="https://www.linkedin.com/in/vamsireddysup/">LinkedIn</a></div>
 </footer>
 </body>

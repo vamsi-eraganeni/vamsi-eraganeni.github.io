@@ -68,6 +68,9 @@ a:focus-visible{outline:3px solid #0a5cff;outline-offset:3px;border-radius:4px}
 .chip figcaption{text-align:center;min-height:3.4em;display:grid;gap:2px;max-width:30em;line-height:1.4}
 .chip figcaption span{color:var(--mute);font-size:15px}
 
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 64px;align-items:start}
+.prose{display:grid;gap:16px;max-width:40em;font-size:18px}
 /* section heads: heading, then a short intro under it, both on the left edge */
 .sechead{display:grid;gap:12px;margin-bottom:40px;max-width:44em}
 .sechead p{color:var(--mute)}
@@ -138,7 +141,8 @@ a:focus-visible{outline:3px solid #0a5cff;outline-offset:3px;border-radius:4px}
 /* footer */
 .foot{background:#111318;color:#fff;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end}
 .foot h2{margin-bottom:12px}
-.foot p{max-width:34em;color:#c8cdd4}
+.foot p{max-width:36em;color:#c8cdd4}
+.foot .updated{margin-top:16px;font-size:14px;color:#8a919c}
 .foot .btn{border-color:#fff}
 .foot .btn.acc{background:#ffb400;color:#111318;border-color:#ffb400}
 .foot .btn.ghost:hover{background:#262a31}
@@ -147,7 +151,8 @@ a:focus-visible{outline:3px solid #0a5cff;outline-offset:3px;border-radius:4px}
 .phero{background:var(--c);color:var(--t);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px 64px;align-items:center}
 .phero h1{max-width:16em;margin-top:8px}
 .phero .kick span{opacity:.6;margin-inline:4px}
-.phero .lede{margin:16px 0 24px;color:inherit;opacity:.92}
+.phero .lede{margin-top:16px;color:inherit;font-weight:600;max-width:40em}
+.phero .lede2{margin:12px 0 24px;opacity:.9;max-width:40em}
 .phero .tags li{background:color-mix(in srgb,var(--t) 18%,transparent)}
 .pfig{display:grid;justify-items:end;gap:16px}
 .back{display:inline-block;font-weight:700;margin-bottom:16px;text-decoration:none}
@@ -166,6 +171,7 @@ a:focus-visible{outline:3px solid #0a5cff;outline-offset:3px;border-radius:4px}
 .al{font:700 13px Figtree,sans-serif;text-anchor:middle;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 .cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px;border-top:1px solid var(--line)}
 .cols3 h2{font-size:24px}
+.cols3 p{margin-top:16px}
 .nextp{border-top:1px solid var(--line);padding-block:40px}
 .nextp a{display:inline-flex;align-items:center;gap:16px;text-decoration:none}
 .nextp span{display:grid;color:var(--mute);font-weight:600}
@@ -192,7 +198,7 @@ a:focus-visible{outline:3px solid #0a5cff;outline-offset:3px;border-radius:4px}
   .hero .links{order:4;margin-top:-8px}
   .chip{order:5}
   .facts{order:6;margin:0}
-  .split,.foot{grid-template-columns:minmax(0,1fr)}
+  .split,.foot,.about{grid-template-columns:minmax(0,1fr)}
   .phero{grid-template-columns:minmax(0,1fr)}
   .pfig{justify-items:start}
   .job ul{columns:1}
@@ -213,6 +219,7 @@ a:focus-visible{outline:3px solid #0a5cff;outline-offset:3px;border-radius:4px}
   .idrow .kicker{margin:0}
   .idrow h1{grid-column:1/-1}
   .facts{grid-template-columns:minmax(0,1fr)}
+  .prose{font-size:17px}
   .srow{grid-template-columns:minmax(0,1fr);gap:10px}
   .seen{grid-column:auto}
   .chips li{font-size:14px}

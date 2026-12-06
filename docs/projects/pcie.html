@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PCIe Transaction Layer Verification with UVM | Vamsidhar Reddy Eraganeni</title>
-<meta name="description" content="Checks every TLP type byte by byte, driving the Transaction Layer from both AXI4 sides and the data link side.">
+<meta name="description" content="A UVM testbench for a PCIe Transaction Layer, with a scoreboard that checks the TLP payloads byte by byte.">
 <meta property="og:title" content="PCIe Transaction Layer Verification with UVM | Vamsidhar Reddy Eraganeni">
-<meta property="og:description" content="Checks every TLP type byte by byte, driving the Transaction Layer from both AXI4 sides and the data link side.">
+<meta property="og:description" content="A UVM testbench for a PCIe Transaction Layer, with a scoreboard that checks the TLP payloads byte by byte.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://vamsireddysup.github.io/projects/pcie.html">
 <meta property="og:image" content="https://vamsireddysup.github.io/img/headshot.jpg">
@@ -16,13 +16,13 @@
 </head>
 <body>
 <header class="top band"><a class="me" href="../index.html"><svg class="mini" width="26" height="26" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" fill="#0a5cff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg><span>Vamsidhar Reddy Eraganeni</span></a>
-<nav><a href="../index.html#projects">Projects</a><a href="../index.html#experience">Experience</a><a href="../Vamsidhar_Reddy_Eraganeni_Resume.pdf">Resume</a><a href="https://www.linkedin.com/in/vamsireddysup/">LinkedIn</a><a href="https://github.com/vamsireddysup">GitHub</a><a href="#contact">Contact</a></nav></header>
+<nav><a href="../index.html#about">About</a><a href="../index.html#projects">Projects</a><a href="../index.html#experience">Experience</a><a href="../Vamsidhar_Reddy_Eraganeni_Resume.pdf">Resume</a><a href="https://www.linkedin.com/in/vamsireddysup/">LinkedIn</a><a href="https://github.com/vamsireddysup">GitHub</a><a href="#contact">Contact</a></nav></header>
 
 <main>
 <section class="phero band" style="--c:#0a5cff;--t:#ffffff">
 <div><a class="back" href="../index.html#projects"><span aria-hidden="true">&larr;</span> All projects</a>
 <p class="kick">UVM testbench <span>&middot;</span> Project 1 of 6</p>
-<h1>PCIe Transaction Layer Verification with UVM</h1><p class="lede">Checks every TLP type byte by byte, driving the Transaction Layer from both AXI4 sides and the data link side.</p><ul class="tags"><li>UVM</li><li>PCIe</li><li>AXI4</li><li>QuestaSim</li></ul></div>
+<h1>PCIe Transaction Layer Verification with UVM</h1><p class="lede">PCIe is the link a CPU uses to talk to devices like SSDs and GPUs. The Transaction Layer builds and checks the packets that cross that link.</p><p class="lede2">A UVM testbench for a PCIe Transaction Layer, with a scoreboard that checks the TLP payloads byte by byte.</p><ul class="tags"><li>UVM</li><li>PCIe</li><li>AXI4</li><li>QuestaSim</li></ul></div>
 <div class="pfig"><svg class="mini" width="120" height="120" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" fill="#0a5cff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg></div>
 </section>
 <section class="band pmain"><div class="scroll diagram"><svg viewBox="0 0 760 330" role="img" aria-label="PCIe Transaction Layer Verification with UVM">
@@ -56,11 +56,11 @@
 <text x="655.0" y="294.0" class="bs">byte-level compare</text>
 </svg></div>
 <aside><h2>How it fits together</h2><p>Two AXI4 agents and a data link agent surround the Transaction Layer. A byte-level scoreboard compares the AXI4 memory data with the TLP payloads.</p></aside></section>
-<section class="band cols3"><div><h2>What I built</h2><ul><li>Built a UVM testbench for a PCIe Transaction Layer, with agents for the processor AXI4, memory AXI4 and data link interfaces.</li><li>Wrote constrained-random sequences for enumeration, BAR programming and memory read and write TLPs of different sizes.</li></ul></div><div><h2>How I checked it</h2><ul><li>Compared AXI4 memory data against TLP payloads in a byte-level scoreboard.</li><li>Closed coverage on all 7 TLP types.</li></ul></div><div><h2>What I found and fixed</h2><ul><li>Fixed a requester ID error in the TLP header.</li><li>Fixed a completion byte count mismatch that left memory reads hanging.</li></ul></div></section>
+<section class="band cols3"><div><h2>What I built</h2><ul><li>Built a UVM testbench for a PCIe Transaction Layer, with agents for the processor AXI4, memory AXI4 and data link interfaces.</li><li>Wrote constrained-random sequences for enumeration, BAR programming and memory read and write TLPs of different sizes.</li></ul></div><div><h2>How I checked it</h2><ul><li>Compared AXI4 memory data against TLP payloads in a byte-level scoreboard.</li><li>Closed coverage on all 7 TLP types.</li></ul></div><div><h2>What I found and fixed</h2><p>The scoreboard showed a requester ID error in the TLP header and a completion byte count mismatch that left memory reads hanging. I fixed both.</p></div></section>
 <section class="band nextp"><a href="fifo.html" style="--c:#00a05a"><svg class="mini" width="56" height="56" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" class="moff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" fill="#00a05a"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg><span>Next project<strong>Asynchronous FIFO: UVM and Formal</strong></span></a></section>
 </main>
 <footer class="band foot" id="contact">
-<div><h2>Let's talk</h2><p>I finished my M.S. in ECE at Portland State in December 2026, and I'm looking for full-time design verification and silicon validation roles in the US.</p></div>
+<div><h2>Want to hear more about this project?</h2><p>Email me and I can walk you through the testbench and what I found.</p><p class="updated">Last updated December 2026</p></div>
 <div class="links"><a class="btn acc" href="mailto:vamsi.eraganeni@gmail.com">vamsi.eraganeni@gmail.com</a><a class="btn ghost" href="../Vamsidhar_Reddy_Eraganeni_Resume.pdf">Resume</a><a class="btn ghost" href="https://www.linkedin.com/in/vamsireddysup/">LinkedIn</a></div>
 </footer>
 </body>
