@@ -1,0 +1,20 @@
+<section class="band lab-section" id="handoff" aria-labelledby="handoff-title">
+<div class="lab-layout">
+<div class="lab-intro"><p class="eyebrow">DDR lab / Design verification</p>
+<h2 id="handoff-title">A word came back wrong.</h2>
+<p>The test wrote <code>0xA5</code> and read back <code>0xA1</code>. Where would you look first?</p>
+<small>Illustrative test case</small></div>
+<div class="instrument" hidden data-lab="handoff">
+<div class="rail"><button type="button" data-side="bench" aria-pressed="true">At the bench</button><button type="button" data-side="sim" aria-pressed="false">In simulation</button></div>
+<div class="screen"><div class="selectors"><label>Test address <select data-address><option>0x1000</option><option>0x1004</option></select></label>
+<label>Write pattern <select data-pattern><option value="165">0xA5</option><option value="90">0x5A</option><option value="255">0xFF</option><option value="4">0x04</option></select></label></div>
+<div data-bench><div class="bytes"><div><small>Expected</small><b data-expected>0xA5</b></div><div><small>Read back</small><b data-observed>0xA1</b></div></div>
+<p class="prompt">Pick a bit to compare the write and read.</p><div class="bits" aria-label="Select a data bit"></div><p class="readout" data-bitnote aria-live="polite"></p>
+<button type="button" class="action" data-transfer>Carry case into simulation →</button></div>
+<div data-sim hidden><div class="case-line"><small>Directed test</small><code data-case></code></div>
+<p class="prompt">Move the probe along the transaction.</p>
+<div class="probes" aria-label="Probe position"><button type="button" data-probe="0">Write input</button><button type="button" data-probe="1">Memory return</button><button type="button" data-probe="2">Scoreboard</button></div>
+<p class="readout" data-probenote aria-live="polite"></p>
+<button type="button" class="action" data-return>← Change bench stimulus</button></div></div></div></div>
+<noscript><p>At address 0x1000 the example reads back bit 2 low. Carrying the address, pattern and observed value into a directed test lets the checker compare the same transaction.</p></noscript>
+</section>

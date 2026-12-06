@@ -16,15 +16,16 @@
 </head>
 <body>
 <header class="top band"><a class="me" href="../index.html"><svg class="mini" width="26" height="26" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" fill="#0a5cff" stroke="white" stroke-width=".15"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg><span>Vamsidhar Reddy Eraganeni</span></a>
-<nav><a href="../index.html#experience">Experience</a><a href="../index.html#projects">Projects</a><a href="../Vamsidhar_Reddy_Eraganeni_Resume.pdf">Resume</a><a href="https://github.com/vamsireddysup">GitHub</a><a href="#contact">Contact</a></nav></header>
+<nav><a href="../index.html#about">About</a><a href="../index.html#projects">Projects</a><a href="../index.html#experience">Experience</a><a href="../Vamsidhar_Reddy_Eraganeni_Resume.pdf">Resume</a><a href="https://www.linkedin.com/in/vamsireddysup/">LinkedIn</a><a href="https://github.com/vamsireddysup">GitHub</a><a href="#contact">Contact</a></nav></header>
 
 <main style="--c:#b82e27;--t:#ffffff">
 <section class="band phero">
 <div><p class="kick">Formal verification</p>
 <h1>Round-robin arbiter</h1><p class="lede">I wrote properties for an eight-requester arbiter to check grants, priority and fairness.</p><ul class="tags"><li>SystemVerilog</li><li>SVA</li><li>k-induction</li></ul></div>
-<a class="section-return" href="../index.html#projects">&larr; Verification projects</a>
+<a class="map-return" href="../index.html#chip-map"><svg class="mini" width="80" height="80" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" class="moff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" fill="#b82e27" stroke="white" stroke-width=".15"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg>
+<span>You’re viewing Arbiter<strong>Back to chip map &rarr;</strong></span></a>
 </section>
-<section class="band walkthrough"  aria-labelledby="route"><h2 id="route">Follow one request</h2>
+<section class="band walkthrough" aria-labelledby="route"><h2 id="route">Follow one request</h2>
 <ol class="stages" style="--count:3"><li><h3>Request</h3><p>One requester holds its request high while other requesters compete.</p></li><li><h3>Arbitrate</h3><p>The current priority mask determines which eligible requester gets service.</p></li><li><h3>Grant and rotate</h3><p>The selected requester receives a grant. Priority rotates for the next decision.</p></li></ol></section>
 <section class="band cols3"><div><h2>What I checked</h2><p>I checked whether each grant belonged to a requester and whether a waiting requester could be starved.</p></div><div><h2>What I built</h2><p>I designed an eight-requester round-robin arbiter with a rotating priority mask.</p></div><div><h2>How I checked it</h2><p>I wrote SVA properties for grant validity, mutual exclusion and fairness, then examined them with bounded model checking and k-induction.</p></div></section>
 </main>

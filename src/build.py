@@ -218,7 +218,7 @@ def head(title, desc, path, root):
 </head>
 <body>
 <header class="top band"><a class="me" href="{root}index.html">{minidie('pcie', 26)}<span>Vamsidhar Reddy Eraganeni</span></a>
-<nav><a href="{root}index.html#experience">Experience</a><a href="{root}index.html#projects">Projects</a><a href="{root}{RESUME}">Resume</a><a href="{GH}">GitHub</a><a href="#contact">Contact</a></nav></header>
+<nav><a href="{root}index.html#about">About</a><a href="{root}index.html#projects">Projects</a><a href="{root}index.html#experience">Experience</a><a href="{root}{RESUME}">Resume</a><a href="{LI}">LinkedIn</a><a href="{GH}">GitHub</a><a href="#contact">Contact</a></nav></header>
 """
 
 def foot(root):
@@ -232,6 +232,18 @@ def foot(root):
 """
 
 def tags(t): return '<ul class="tags">' + "".join(f"<li>{e(x)}</li>" for x in t) + "</ul>"
+
+def chip_map():
+    links = []
+    for b in BLOCKS:
+        slug = b["id"]
+        work = WORK[slug]
+        position = f"grid-column:{b['x']+1}/span {b['w']};grid-row:{b['y']+1}/span {b['h']}"
+        links.append(f'''<a class="blk" href="{detail_path(slug)}" aria-label="{e(work['title'])}"
+            data-preview="{e(work['short'])}" style="{position};--c:{b['c']};--t:{b['t']}">
+            <strong>{e(b['label'])}</strong><span>{e(b['sub'])}</span></a>''')
+    return '<nav class="die" id="chip-map" tabindex="-1" aria-label="Chip map"><div class="core">' + "".join(links) + "</div></nav>"
+
 
 def index_entry(b):
     slug = b["id"]
@@ -248,8 +260,13 @@ def timeline():
 <div class="ttrack"><i class="{'school' if s else 'work'}" style="left:{a/TEND*100:.2f}%;width:{(b-a)/TEND*100:.2f}%"></i></div></div>""" for r, o, a, b, s in TIMELINE)
     return f'<div class="timeline" aria-hidden="true">{rows}<div class="trow axis"><div></div><div class="ttrack">{ticks}</div></div></div>'
 
+def lab(name, root=""):
+    markup = (HERE / "labs" / f"{name}.html").read_text()
+    return markup + f'<script defer src="{root}labs/{name}.js"></script>'
+
+
 def index():
-    entries = "".join(index_entry(BY[slug]) for slug in ("pcie", "fifo", "emulation", "arbiter", "router", "llc"))
+    entries = "".join(index_entry(b) for b in BLOCKS)
     def item(t, d, r):
         return f"<li><strong>{e(t)}</strong><span>{e(d)}</span></li>"
     more = "".join(f'<div class="group"><h3>{e(g)}</h3><ul class="mlist">{"".join(item(*x) for x in items)}</ul></div>' for g, items in MORE)
@@ -261,38 +278,38 @@ def index():
     certs = "".join(f"<li>{e(c)}</li>" for c in CERTS)
     return head("Vamsidhar Reddy Eraganeni | ASIC/SoC Design Verification and Silicon Validation", "UVM, formal verification and emulation at Portland State, and DDR3/DDR4 silicon validation at Tata Elxsi.", "", "") + f"""
 <main>
-<section class="hero band" id="about">
+<section class="hero band">
 <div class="who">
 <div class="idrow"><img class="photo" src="img/headshot.jpg" alt="Photo of Vamsidhar Reddy Eraganeni" width="900" height="1350">
-<div><p class="kicker">M.S. ECE · Portland State University</p><h1><span>Vamsidhar Reddy</span> <span>Eraganeni</span></h1></div></div>
+<div><p class="kicker">M.S. ECE, Portland State University<br>December 2026</p><h1><span>Vamsidhar Reddy</span> <span>Eraganeni</span></h1></div></div>
 <p class="role">ASIC/SoC Design Verification and Silicon Validation</p>
-<p class="lede">I build SystemVerilog testbenches and write assertions for digital designs. My background includes DDR3/DDR4 validation on silicon.</p>
-<p class="location">Portland, OR · Open to relocation · Available full-time</p>
-<div class="links"><a class="btn dark" href="{RESUME}" download>Download resume</a><a class="btn line" href="mailto:{EMAIL}">Email me</a></div>
+<p class="lede">I built UVM testbenches at Portland State and validated DDR3/DDR4 memory at Tata Elxsi.</p>
+<div class="links"><a class="btn dark" href="{RESUME}" download>Download resume</a><a class="btn line" href="mailto:{EMAIL}">Email me</a><a class="lab-link" href="#handoff">Try the DDR lab <span aria-hidden="true">↓</span></a></div>
 </div>
-<aside class="industry" id="handoff" aria-labelledby="industry-title">
-<p class="when">Industry experience · Jun 2023 to Jul 2024</p>
-<h2 id="industry-title">Silicon Validation Engineer</h2>
-<p class="employer">Tata Elxsi · Bangalore</p>
-<p>I tested the DDR3/DDR4 memory subsystem on Linux, automated daily checks with Python and Jenkins, and shared reproducible failures with the RTL and verification teams.</p>
-<a href="{detail_path('ddr')}">Read about my DDR work <span aria-hidden="true">&rarr;</span></a>
-</aside>
+<figure class="chip">{chip_map()}
+<figcaption id="cap">Select a block to explore my work.</figcaption></figure>
 </section>
 
+{lab("handoff")}
 <section class="band work-index" id="projects">
-<h2 id="chip-map">Verification projects</h2>
+<h2>Explore my work</h2>
 <ul class="entries">{entries}</ul>
 </section>
 
-<section class="band grey" id="experience">
-<div class="sechead"><h2>Experience</h2></div>
-{timeline()}
-<div class="jobs">{exp}</div>
+<section class="band grey about" id="about">
+<h2>About me</h2>
+<div class="prose"><p>I got into verification through silicon. At Tata Elxsi, I passed memory failures I could reproduce to the RTL and verification teams. I wanted to learn how to catch those bugs in simulation, so I studied verification at Portland State.</p></div>
 </section>
 
 <section class="band" id="more">
 <div class="sechead"><h2>More projects</h2><p>Design, DFT and computer architecture work.</p></div>
 <div class="groups">{more}</div>
+</section>
+
+<section class="band" id="experience">
+<div class="sechead"><h2>Experience</h2></div>
+{timeline()}
+<div class="jobs">{exp}</div>
 </section>
 
 <section class="band grey" id="skills">
@@ -309,7 +326,18 @@ def index():
 <div><h2>Certifications and honors</h2><ul class="plain">{certs}</ul></div>
 </section>
 </main>
-
+<script>
+const map = document.querySelector(".die");
+const caption = document.querySelector("#cap");
+const initialCaption = caption.textContent;
+function preview() {{
+    const block = map.querySelector(".blk:focus-visible") || map.querySelector(".blk:hover");
+    caption.textContent = block ? block.dataset.preview : initialCaption;
+}}
+for (const event of ["pointerover", "pointerout", "focusin", "focusout"]) {{
+    map.addEventListener(event, () => requestAnimationFrame(preview));
+}}
+</script>
 """ + foot("")
 
 
@@ -325,9 +353,11 @@ def project(slug):
 <section class="band phero">
 <div><p class="kick">{e(work['kind'])}</p>
 <h1>{e(work['title'])}</h1><p class="lede">{e(work['short'])}</p>{tags(work['tools'])}</div>
-<a class="section-return" href="../index.html#{'experience' if slug == 'ddr' else 'projects'}">&larr; {'Experience' if slug == 'ddr' else 'Verification projects'}</a>
+<a class="map-return" href="../index.html#chip-map">{minidie(slug, 80)}
+<span>You’re viewing {e(block['label'])}<strong>Back to chip map &rarr;</strong></span></a>
 </section>
-<section class="band walkthrough" {'id="clock-lab"' if slug == 'fifo' else ''} aria-labelledby="route"><h2 id="route">{e(work['route'])}</h2>
+{lab("fifo", "../") if slug == "fifo" else ""}
+<section class="band walkthrough" aria-labelledby="route"><h2 id="route">{e(work['route'])}</h2>
 <ol class="stages{' domains' if slug == 'fifo' else ''}" style="--count:{len(work['stages'])}">{stages}</ol>{bridge}</section>
 <section class="band cols3">{notes}</section>
 </main>
@@ -347,6 +377,9 @@ def main():
     for block in BLOCKS:
         slug = block["id"]
         (OUT / detail_path(slug)).write_text(project(slug))
+    (OUT / "labs").mkdir()
+    for name in ("handoff", "fifo"):
+        shutil.copy(HERE / "labs" / f"{name}.js", OUT / "labs")
     shutil.copy(HERE / "style.css", OUT / "style.css")
     shutil.copy(HERE / "img" / "headshot.jpg", OUT / "img" / "headshot.jpg")
     shutil.copy(HERE / "Vamsidhar Reddy Eraganeni_ASIC_SoC_Verification.pdf", OUT / RESUME)

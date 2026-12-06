@@ -16,15 +16,16 @@
 </head>
 <body>
 <header class="top band"><a class="me" href="../index.html"><svg class="mini" width="26" height="26" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" fill="#0a5cff" stroke="white" stroke-width=".15"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg><span>Vamsidhar Reddy Eraganeni</span></a>
-<nav><a href="../index.html#experience">Experience</a><a href="../index.html#projects">Projects</a><a href="../Vamsidhar_Reddy_Eraganeni_Resume.pdf">Resume</a><a href="https://github.com/vamsireddysup">GitHub</a><a href="#contact">Contact</a></nav></header>
+<nav><a href="../index.html#about">About</a><a href="../index.html#projects">Projects</a><a href="../index.html#experience">Experience</a><a href="../Vamsidhar_Reddy_Eraganeni_Resume.pdf">Resume</a><a href="https://www.linkedin.com/in/vamsireddysup/">LinkedIn</a><a href="https://github.com/vamsireddysup">GitHub</a><a href="#contact">Contact</a></nav></header>
 
 <main style="--c:#14161a;--t:#ffffff">
 <section class="band phero">
 <div><p class="kick">Assertion-based verification</p>
 <h1>16 × 16 packet router</h1><p class="lede">I attached assertions to a packet router to check its outputs and arbitration behavior.</p><ul class="tags"><li>SystemVerilog</li><li>SVA</li><li>VCS</li></ul></div>
-<a class="section-return" href="../index.html#projects">&larr; Verification projects</a>
+<a class="map-return" href="../index.html#chip-map"><svg class="mini" width="80" height="80" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" class="moff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" fill="#14161a" stroke="white" stroke-width=".15"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg>
+<span>You’re viewing Router<strong>Back to chip map &rarr;</strong></span></a>
 </section>
-<section class="band walkthrough"  aria-labelledby="route"><h2 id="route">Follow one packet</h2>
+<section class="band walkthrough" aria-labelledby="route"><h2 id="route">Follow one packet</h2>
 <ol class="stages" style="--count:3"><li><h3>Input port</h3><p>A driver presents a packet on one of the sixteen inputs.</p></li><li><h3>Arbiter and crossbar</h3><p>The arbiter selects traffic for an output and the crossbar routes the packet.</p></li><li><h3>Output port</h3><p>A bound checker watches for unknown values on the outgoing interface.</p></li></ol></section>
 <section class="band cols3"><div><h2>What I checked</h2><p>I looked for unknown values at the outputs and checked how the arbiter served competing inputs.</p></div><div><h2>What I built</h2><p>I wrote separate output and fairness checkers and attached them with SystemVerilog bind.</p></div><div><h2>How I checked it</h2><p>I ran packet traffic in VCS with the assertions active and inspected the signals around a failing check.</p></div></section>
 </main>
