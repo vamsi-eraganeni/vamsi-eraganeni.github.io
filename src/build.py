@@ -361,7 +361,8 @@ def timeline():
 def index():
     cards = "".join(card(FBY[s]) for s in ORDER)
     def item(t, d, r):
-        return f"<li><strong>{e(t)}</strong><span>{e(d)}</span></li>"
+        tg = ('<ul class="mtags">' + "".join(f"<li>{e(x)}</li>" for x in r) + "</ul>") if isinstance(r, list) else ""
+        return f"<li><strong>{e(t)}</strong><span>{e(d)}</span>{tg}</li>"
     more = "".join(f'<div class="group"><h3>{e(g)}</h3><ul class="mlist">{"".join(item(*x) for x in items)}</ul></div>' for g, items in MORE)
     exp = "".join(f"""<article class="job"><p class="when">{e(d)}</p><h3>{e(t)}</h3><p class="org">{e(o)}</p><ul>{''.join(f'<li>{e(x)}</li>' for x in bl)}</ul></article>""" for t, o, d, bl in EXP)
     def srow(k, items, where):

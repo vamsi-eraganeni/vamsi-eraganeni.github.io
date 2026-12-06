@@ -61,6 +61,26 @@ NEW = {
 for p in build.FEATURED:
     p.update(NEW[p["slug"]])
 
+
+# ---- More projects: how a student lists extra academic work (one plain first-person line + tools) ----
+build.MORE = [
+  ("Design", [
+    ("FP4 Systolic Array AI Accelerator", "I designed a 4x4 systolic array that multiplies 4-bit floating-point numbers, checked it against a Python model in Verilator and took it to a clean Sky130 layout in OpenLane.", ["SystemVerilog", "Verilator", "OpenLane"]),
+    ("Five-Stage Pipelined RISC-V Processor", "I built an RV32I core with forwarding, hazard detection and a 2-bit branch predictor, and tested it with assembly programs.", ["SystemVerilog", "RISC-V"]),
+    ("AXI4 DMA Controller", "I designed a DMA that copies memory over AXI4 and splits bursts at 4 KB boundaries, then wrote a self-checking testbench that injects AXI errors.", ["SystemVerilog", "AXI4"]),
+  ]),
+  ("DFT and test", [
+    ("Hierarchical DFT with Siemens Tessent", "I added MBIST, scan compression and wrapper chains to a lab core, then reused its test patterns when the core was placed 4 times at the top level.", ["Tessent", "MBIST", "IJTAG"]),
+    ("Scan ATPG Coverage Closure", "I raised stuck-at coverage from 96.62% to 99.79% by adding a second EDT channel, and used observe points to reach faults that were untestable.", ["Tessent", "ATPG", "QuestaSim"]),
+    ("JTAG TAP Controller on Raspberry Pi", "I wrote a Python model of the JTAG state machine and drove test scan chains from the Pi's GPIO pins, measuring chains up to 1,000 bits.", ["Python", "JTAG"]),
+  ]),
+  ("Verification and architecture", [
+    ("I2C Master Verification", "I built a layered SystemVerilog testbench for an I2C master and ran it at 100 kHz, 400 kHz and 1 MHz with assertions for ACK errors.", ["SystemVerilog", "SVA"]),
+    ("Perceptron Branch Predictor", "I added a perceptron branch predictor to the SimpleScalar simulator, and it had the lowest misprediction rate on most SPEC benchmarks.", ["C", "SimpleScalar"]),
+    ("MIPS-Lite Pipeline Simulator", "I wrote a cycle-accurate simulator of a 5-stage MIPS pipeline in C. Adding forwarding brought CPI down to 1.01.", ["C"]),
+  ]),
+]
+
 # ---- home page text (string swaps on the built page) ----
 HOME = {
  '<p class="kicker">M.S. ECE @ Portland State University, Dec 2026<br>Ex-Tata Elxsi</p>':
@@ -73,6 +93,7 @@ HOME = {
    '<div><dt>Looking for</dt><dd>A full-time DV or silicon validation role in the US</dd></div>',
  '<p>Each page has a block diagram, how I checked the design and what I found.</p>':
    '<p>My six main projects. Each page has a block diagram, how I checked the design and the bugs I found.</p>',
+ '<p>Design, DFT and computer architecture work.</p>': '<p>Other academic projects I did along the way, in design, DFT and computer architecture.</p>',
  "<h2>Let's talk</h2><p>I'm looking for a full-time DV or silicon validation job in the US. Email is the fastest way to reach me.</p>":
    "<h2>Let's talk</h2><p>I'm looking for a full-time DV or silicon validation job in the US. If your team is hiring, or you know a team that is, please email me.</p>",
 }

@@ -127,6 +127,8 @@ a:focus-visible{outline:3px solid #0a5cff;outline-offset:3px;border-radius:4px}
 .mlist{list-style:none;margin:0;padding:0}
 .mlist li{padding:16px 0;border-bottom:1px solid var(--off)}
 .mlist strong{font-weight:700}
+.mtags{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.mtags li{font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--bg);border:1px solid var(--off)}
 .mlist span{display:block;margin-top:4px;font-size:15px;color:var(--mute);line-height:1.5}
 
 /* experience */
