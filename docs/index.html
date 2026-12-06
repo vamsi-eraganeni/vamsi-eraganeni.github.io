@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://vamsireddysup.github.io/img/headshot.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=77bd0cf1">
+<link rel="stylesheet" href="style.css?v=a4cf8e69">
 </head>
 <body>
 <header class="top band"><a class="me" href="index.html"><svg class="mini" width="26" height="26" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" class="mon" fill="#0a5cff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg><span>Vamsidhar Reddy Eraganeni</span></a>
@@ -34,7 +34,7 @@
 </dl>
 </div>
 <figure class="chip"><div class="die" id="die"></div>
-<figcaption id="cap"><strong>Each colored block is a project.</strong><span>The gray one is my DDR work at Tata Elxsi. Hover or tap a block to open it.</span></figcaption></figure>
+<figcaption id="cap" aria-live="polite"></figcaption></figure>
 </section>
 
 <section class="band grey about" id="about">
@@ -157,9 +157,10 @@ function draw(){
   if(!booted){booted=true; if(!calm){box.classList.add('boot'); setTimeout(()=>box.classList.remove('boot'),1400);}}
   box.querySelectorAll('.blk').forEach(a=>{
     const id=a.dataset.id;
+    // mouse and keyboard only: on phones a tap goes straight to the project (no hover step)
     const on=()=>{touched=true;stopTour();show(id);};
-    const off=()=>{show(null);};
-    a.addEventListener('mouseenter',on);a.addEventListener('focus',on);a.addEventListener('mouseleave',off);a.addEventListener('blur',off);
+    a.addEventListener('pointerenter',ev=>{if(ev.pointerType==='mouse')on();});
+    a.addEventListener('focus',on);
   });
   if(active)show(active,true);
 }
@@ -185,10 +186,10 @@ function show(id,quiet){
   cap.innerHTML=`<em>${esc(b.kick)}</em><strong>${esc(b.title)}</strong><span>${esc(b.short)}</span>`;
 }
 let ti=0;
-function startTour(){ if(calm||touched||tour||!visible)return; tour=setInterval(()=>{ if(touched||!visible){stopTour();return;} show(TOUR[ti%TOUR.length]); ti++; },3200); }
+function startTour(){ if(calm||touched||tour||!visible)return; ti=Math.max(ti,1); tour=setInterval(()=>{ if(touched||!visible){stopTour();return;} show(TOUR[ti%TOUR.length]); ti++; },3200); }
 function stopTour(){ if(tour){clearInterval(tour);tour=null;} }
 ['pointerdown','touchstart'].forEach(ev=>box.addEventListener(ev,()=>{touched=true;stopTour();},{passive:true}));
-new IntersectionObserver(es=>{visible=es[0].isIntersecting; if(visible)setTimeout(startTour,1800); else stopTour();},{threshold:.5}).observe(box);
+new IntersectionObserver(es=>{visible=es[0].isIntersecting; if(visible){ if(!active)setTimeout(()=>{if(!active)show(TOUR[0]);},calm?0:1300); setTimeout(startTour,1300);} else stopTour();},{threshold:.5}).observe(box);
 new ResizeObserver(draw).observe(box);
 }
 // cards and project pages: reveal on scroll

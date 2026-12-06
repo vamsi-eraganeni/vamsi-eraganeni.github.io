@@ -338,7 +338,7 @@ def index():
 </dl>
 </div>
 <figure class="chip"><div class="die" id="die"></div>
-<figcaption id="cap"><strong>Each colored block is a project.</strong><span>The gray one is my DDR work at Tata Elxsi. Hover or tap a block to open it.</span></figcaption></figure>
+<figcaption id="cap" aria-live="polite"></figcaption></figure>
 </section>
 
 <section class="band grey about" id="about">
@@ -438,9 +438,10 @@ function draw(){
   if(!booted){booted=true; if(!calm){box.classList.add('boot'); setTimeout(()=>box.classList.remove('boot'),1400);}}
   box.querySelectorAll('.blk').forEach(a=>{
     const id=a.dataset.id;
+    // mouse and keyboard only: on phones a tap goes straight to the project (no hover step)
     const on=()=>{touched=true;stopTour();show(id);};
-    const off=()=>{show(null);};
-    a.addEventListener('mouseenter',on);a.addEventListener('focus',on);a.addEventListener('mouseleave',off);a.addEventListener('blur',off);
+    a.addEventListener('pointerenter',ev=>{if(ev.pointerType==='mouse')on();});
+    a.addEventListener('focus',on);
   });
   if(active)show(active,true);
 }
@@ -466,10 +467,10 @@ function show(id,quiet){
   cap.innerHTML=`<em>${esc(b.kick)}</em><strong>${esc(b.title)}</strong><span>${esc(b.short)}</span>`;
 }
 let ti=0;
-function startTour(){ if(calm||touched||tour||!visible)return; tour=setInterval(()=>{ if(touched||!visible){stopTour();return;} show(TOUR[ti%TOUR.length]); ti++; },3200); }
+function startTour(){ if(calm||touched||tour||!visible)return; ti=Math.max(ti,1); tour=setInterval(()=>{ if(touched||!visible){stopTour();return;} show(TOUR[ti%TOUR.length]); ti++; },3200); }
 function stopTour(){ if(tour){clearInterval(tour);tour=null;} }
 ['pointerdown','touchstart'].forEach(ev=>box.addEventListener(ev,()=>{touched=true;stopTour();},{passive:true}));
-new IntersectionObserver(es=>{visible=es[0].isIntersecting; if(visible)setTimeout(startTour,1800); else stopTour();},{threshold:.5}).observe(box);
+new IntersectionObserver(es=>{visible=es[0].isIntersecting; if(visible){ if(!active)setTimeout(()=>{if(!active)show(TOUR[0]);},calm?0:1300); setTimeout(startTour,1300);} else stopTour();},{threshold:.5}).observe(box);
 new ResizeObserver(draw).observe(box);
 }
 // cards and project pages: reveal on scroll
@@ -498,7 +499,7 @@ def project(p, nxt):
 <h1>{e(p['title'])}</h1><p class="lede">{e(p['short'])}</p>{tags(p['tags'])}</div>
 <div class="pfig">{minidie(p['slug'], 120)}</div>
 </section>
-<section class="band pmain"><div class="scroll diagram">{diagram(p['title'], b['c'], b['t'], boxes, arrows)}</div>
+<section class="band pmain"><div><div class="scroll diagram">{diagram(p['title'], b['c'], b['t'], boxes, arrows)}</div><p class="swipe">Swipe sideways to see the whole diagram.</p></div>
 <aside><h2>Reading the diagram</h2><p>{e(p['note'])}</p></aside></section>
 <section class="band cols3">{"".join(sec(h, items) for h, items in p['secs'])}</section>
 <section class="band nextp"><a href="{nxt['slug']}.html" style="--c:{BY[nxt['slug']]['c']}">{minidie(nxt['slug'], 56)}<span>Next project<strong>{e(nxt['title'])}</strong></span></a></section>

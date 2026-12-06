@@ -179,6 +179,7 @@ a:focus-visible{outline:3px solid #0a5cff;outline-offset:3px;border-radius:4px}
 .back{display:inline-block;font-weight:700;margin-bottom:16px;text-decoration:none}
 .back:hover{text-decoration:underline;text-underline-offset:4px}
 .scroll{overflow-x:auto}
+.swipe{display:none;font-size:13px;color:var(--mute);margin-top:8px}
 .pmain{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:48px;align-items:center}
 .pmain aside{display:grid;gap:16px;justify-items:start}
 .pmain aside h2{font-size:26px}
@@ -218,8 +219,8 @@ a:focus-visible{outline:3px solid #0a5cff;outline-offset:3px;border-radius:4px}
   .role{order:2;margin-top:-8px}
   .lede{order:3;margin-top:-24px}
   .hero .links{order:4;margin-top:-8px}
-  .chip{order:5}
-  .facts{order:6;margin:0}
+  .facts{order:5;margin:0}
+  .chip{order:6}
   .split,.foot,.about{grid-template-columns:minmax(0,1fr)}
   .phero{grid-template-columns:minmax(0,1fr)}
   .pfig{justify-items:start}
@@ -231,16 +232,19 @@ a:focus-visible{outline:3px solid #0a5cff;outline-offset:3px;border-radius:4px}
   .band{padding-block:48px}
   .pfig .mini{width:72px;height:72px}
   .cards,.groups{grid-template-columns:minmax(0,1fr)}
-  .top{position:static;padding-block:12px 4px}
-  .top .me span{font-size:16px}
-  .top nav{gap:2px 18px;width:100%}
+  .top{position:static;padding-block:12px}
+  .top{flex-wrap:nowrap;gap:16px}
+  .top .me span{display:none}
+  .top nav{gap:2px 16px;flex-wrap:nowrap}
   .top nav a{font-size:15px;white-space:nowrap;flex:none}
-  .top nav a:last-child{display:none}
+  .top nav a:nth-child(1),.top nav a:nth-child(3),.top nav a:nth-child(7){display:none}
   .idrow{grid-template-columns:88px minmax(0,1fr);align-items:center;gap:16px}
   .idrow>div{display:contents}
   .idrow .kicker{margin:0}
   .idrow h1{grid-column:1/-1}
-  .facts{grid-template-columns:minmax(0,1fr)}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px}
+  .diagram svg{min-width:560px}
+  .swipe{display:block}
   .prose{font-size:17px}
   .srow{grid-template-columns:minmax(0,1fr);gap:10px}
   .seen{grid-column:auto}

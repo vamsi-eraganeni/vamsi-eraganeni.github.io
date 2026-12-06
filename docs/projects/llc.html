@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://vamsireddysup.github.io/img/headshot.jpg">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=77bd0cf1">
+<link rel="stylesheet" href="../style.css?v=a4cf8e69">
 </head>
 <body>
 <header class="top band"><a class="me" href="../index.html"><svg class="mini" width="26" height="26" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" class="mon" fill="#0a5cff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg><span>Vamsidhar Reddy Eraganeni</span></a>
@@ -25,7 +25,7 @@
 <h1>Last-Level Cache Coherence Model</h1><p class="lede">A 16 MB, 16-way last-level cache model in SystemVerilog, shared by 4 processors.</p><ul class="tags"><li>SystemVerilog</li><li>MESI</li><li>Python</li></ul></div>
 <div class="pfig"><svg class="mini" width="120" height="120" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" class="moff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="mon" fill="#ffb400"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg></div>
 </section>
-<section class="band pmain"><div class="scroll diagram"><svg viewBox="0 0 760 330" role="img" aria-label="Last-Level Cache Coherence Model block diagram">
+<section class="band pmain"><div><div class="scroll diagram"><svg viewBox="0 0 760 330" role="img" aria-label="Last-Level Cache Coherence Model block diagram">
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
 <line x1="180" y1="135" x2="290" y2="135" class="ar" marker-end="url(#ah)" marker-start="url(#ah)"/>
 <circle r="4.5" class="pkt2" style="fill:#ffb400"><animateMotion dur="1.22s" begin="-0.00s" repeatCount="indefinite" path="M180 135 L290 135"/></circle>
@@ -68,7 +68,7 @@
 <text x="670.0" y="170.0" class="bt">Processor 3</text>
 <rect x="600" y="250" width="140" height="60" rx="6" class="b tb"/>
 <text x="670.0" y="285.0" class="bt">Processor 4</text>
-</svg></div>
+</svg></div><p class="swipe">Swipe sideways to see the whole diagram.</p></div>
 <aside><h2>Reading the diagram</h2><p>The model keeps tags and MESI state, not data, since hits, misses and state changes don&#x27;t depend on the data. Dashed lines are the compare path to the Python model.</p></aside></section>
 <section class="band cols3"><div><h2>Model</h2><ul><li>MESI coherence and pseudo-LRU replacement.</li><li>Snoops from the other 3 processors, including RWIM, INVALIDATE and HITM.</li><li>Inclusive with the L1.</li></ul></div><div><h2>Checks</h2><p>Python reference model run on the same directed traces.</p></div><div><h2>Output</h2><p>Hits, misses and hit ratio for each trace.</p></div></section>
 <section class="band nextp"><a href="pcie.html" style="--c:#0a5cff"><svg class="mini" width="56" height="56" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" class="mon" fill="#0a5cff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg><span>Next project<strong>PCIe Transaction Layer Verification with UVM</strong></span></a></section>

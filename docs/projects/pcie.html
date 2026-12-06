@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://vamsireddysup.github.io/img/headshot.jpg">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=77bd0cf1">
+<link rel="stylesheet" href="../style.css?v=a4cf8e69">
 </head>
 <body>
 <header class="top band"><a class="me" href="../index.html"><svg class="mini" width="26" height="26" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" class="mon" fill="#0a5cff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg><span>Vamsidhar Reddy Eraganeni</span></a>
@@ -25,7 +25,7 @@
 <h1>PCIe Transaction Layer Verification with UVM</h1><p class="lede">A UVM environment for a PCIe Transaction Layer, from configuration through memory reads and writes.</p><ul class="tags"><li>UVM</li><li>PCIe</li><li>AXI4</li><li>QuestaSim</li></ul></div>
 <div class="pfig"><svg class="mini" width="120" height="120" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" class="mon" fill="#0a5cff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg></div>
 </section>
-<section class="band pmain"><div class="scroll diagram"><svg viewBox="0 0 760 330" role="img" aria-label="PCIe Transaction Layer Verification with UVM block diagram">
+<section class="band pmain"><div><div class="scroll diagram"><svg viewBox="0 0 760 330" role="img" aria-label="PCIe Transaction Layer Verification with UVM block diagram">
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
 <line x1="190" y1="125" x2="295" y2="125" class="ar" marker-end="url(#ah)" marker-start="url(#ah)"/>
 <circle r="4.5" class="pkt2" style="fill:#0a5cff"><animateMotion dur="1.17s" begin="-0.00s" repeatCount="indefinite" path="M190 125 L295 125"/></circle>
@@ -64,7 +64,7 @@
 <rect x="295" y="272" width="170" height="50" rx="6" class="b seq"/>
 <text x="380.0" y="293.0" class="bt">Scoreboard</text>
 <text x="380.0" y="311.0" class="bs">byte-level compare</text>
-</svg></div>
+</svg></div><p class="swipe">Swipe sideways to see the whole diagram.</p></div>
 <aside><h2>Reading the diagram</h2><p>Two-headed arrows carry traffic both ways. The data link side has separate TX and RX paths. Dashed lines are sequence control and monitor paths into the scoreboard.</p></aside></section>
 <section class="band cols3"><div><h2>Testbench</h2><ul><li>Agents on the processor AXI4, memory AXI4 and data link interfaces.</li><li>Constrained-random sequences for enumeration, BAR programming and memory reads and writes of different sizes.</li></ul></div><div><h2>Checks</h2><ul><li>Byte-level scoreboard comparing AXI4 memory data with TLP payloads.</li><li>Functional coverage closed on all 7 TLP types.</li></ul></div><div><h2>Bugs found and fixed</h2><ul><li>Requester ID error in the TLP header.</li><li>Completion byte count mismatch that left memory reads hanging.</li></ul></div></section>
 <section class="band nextp"><a href="fifo.html" style="--c:#00a05a"><svg class="mini" width="56" height="56" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" class="moff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="mon" fill="#00a05a"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg><span>Next project<strong>Asynchronous FIFO: UVM and Formal</strong></span></a></section>
