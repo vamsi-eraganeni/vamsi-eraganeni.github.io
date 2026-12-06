@@ -149,7 +149,7 @@ FBY = {p["slug"]: p for p in FEATURED}
 
 MORE = [
   ("Design", [
-    ("FP4 Systolic Array AI Accelerator", "4x4 FP4 E2M1 array with FP32 accumulation. Matched a Python model in Verilator and came out DRC/LVS-clean on Sky130.", None),
+    ("FP4 Systolic Array AI Accelerator", "4x4 FP4 E2M1 array with FP32 accumulation and AXI4-Lite and AXI4-Stream ports. Matched a Python model in Verilator and went through OpenLane on Sky130 to a DRC/LVS-clean layout.", None),
     ("Five-Stage Pipelined RISC-V Processor", "RV32I core with forwarding, hazard detection and 2-bit branch prediction.", None),
     ("AXI4 DMA Controller", "Memory-to-memory DMA with 4 KB boundary splitting, verified with random bursts and injected AXI errors.", None),
   ]),
@@ -190,11 +190,25 @@ EXP = [
     "Closed the remaining code coverage holes with directed sequences and SVA checks."]),
 ]
 
+# Skills: every item is shown somewhere on this site (row links say where). Ordered by what DV postings ask for first.
+P = lambda s, t: (t, f"projects/{s}.html")
 SKILLS = [
-  ("Languages", "SystemVerilog, Verilog, C, C++, Python, Tcl, Bash"),
-  ("Verification", "UVM, SVA, constrained-random, scoreboards, reference models, functional and code coverage, formal (BMC, k-induction)"),
-  ("Protocols", "PCIe, AXI4, AXI4-Lite, AXI4-Stream, DDR3/DDR4, I2C, UART, JTAG"),
-  ("Tools", "VCS, Verdi, QuestaSim, VC Formal, Veloce2, Verilator, Tessent, OpenLane, Vivado, Git, Jenkins, JIRA, Linux"),
+  ("Verification", ["UVM", "SVA", "Constrained-random stimulus", "Scoreboards", "Reference models", "Covergroups and cross coverage", "Code coverage", "Verification plans"],
+   [P("pcie", "PCIe"), P("fifo", "Async FIFO"), P("router", "Router"), ("Maven Silicon", "#experience"), ("Vyorius", "#experience")]),
+  ("Formal", ["VC Formal", "Bounded model checking", "k-induction", "Cover properties", "Counterexample debug"],
+   [P("fifo", "Async FIFO"), P("arbiter", "Arbiter")]),
+  ("Emulation", ["Siemens Veloce2", "SCE-MI pipes", "DPI-C", "Transactors", "RISC-V SoC bring-up"],
+   [P("emulation", "Veloce2")]),
+  ("Silicon validation", ["JEDEC specs", "DDR stress testing", "memtester", "stressapptest", "PRBS and walking-ones patterns", "Jenkins regressions", "JIRA"],
+   [("Tata Elxsi", "#experience")]),
+  ("Protocols", ["PCIe", "AXI4", "AXI4-Lite", "AXI4-Stream", "DDR3/DDR4", "I2C", "UART", "JTAG"],
+   [P("pcie", "PCIe"), ("Tata Elxsi", "#experience"), ("More projects", "#more")]),
+  ("Design and architecture", ["RTL design", "Clock domain crossing", "Pipelining and hazards", "Branch prediction", "MESI cache coherence", "Systolic arrays"],
+   [P("fifo", "Async FIFO"), P("llc", "Cache model"), ("More projects", "#more")]),
+  ("DFT", ["Siemens Tessent", "MBIST", "IJTAG", "EDT compression", "Scan ATPG", "Wrapper chains"],
+   [("More projects", "#more")]),
+  ("Languages", ["SystemVerilog", "Verilog", "C", "Python"], []),
+  ("Tools", ["VCS", "Verdi", "QuestaSim", "Verilator", "OpenLane", "Git", "Linux"], []),
 ]
 CERTS = ["Synopsys: SystemVerilog for RTL Design, SystemVerilog Testbench, SystemVerilog Assertions, SV Verification using UVM, VCS, Verdi I and II, VC Formal FRV exam",
          "Cadence: Essential SystemVerilog for UVM",
@@ -227,7 +241,7 @@ def head(title, desc, path, root):
 
 def foot(root):
     return f"""<footer class="band foot" id="contact">
-<div><h2>Let's talk</h2><p>I graduate in December 2026 and I'm looking for full-time design verification and silicon validation roles in the US.</p></div>
+<div><h2>Let's talk</h2><p>I finished my M.S. in ECE at Portland State in December 2026, and I'm looking for full-time design verification and silicon validation roles in the US.</p></div>
 <div class="links"><a class="btn acc" href="mailto:{EMAIL}">{EMAIL}</a><a class="btn ghost" href="{root}{RESUME}">Resume</a><a class="btn ghost" href="{LI}">LinkedIn</a></div>
 </footer>
 </body>
@@ -258,7 +272,10 @@ def index():
         return f"<li><strong>{e(t)}</strong><span>{e(d)}</span></li>"
     more = "".join(f'<div class="group"><h3>{e(g)}</h3><ul class="mlist">{"".join(item(*x) for x in items)}</ul></div>' for g, items in MORE)
     exp = "".join(f"""<article class="job"><p class="when">{e(d)}</p><h3>{e(t)}</h3><p class="org">{e(o)}</p><ul>{''.join(f'<li>{e(x)}</li>' for x in bl)}</ul></article>""" for t, o, d, bl in EXP)
-    skills = "".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in SKILLS)
+    def srow(k, items, where):
+        seen = ('<p class="seen">Shown in ' + ", ".join(f'<a href="{h}">{e(t)}</a>' for t, h in where) + "</p>") if where else '<p class="seen">Used across the projects</p>'
+        return f'<div class="srow"><h3>{e(k)}</h3><ul class="chips">{"".join(f"<li>{e(x)}</li>" for x in items)}</ul>{seen}</div>'
+    skills = "".join(srow(*s) for s in SKILLS)
     certs = "".join(f"<li>{e(c)}</li>" for c in CERTS)
     blocks = json.dumps([dict(b, title=(FBY[b['id']]['title'] if b['id'] in FBY else 'Silicon Validation Engineer at Tata Elxsi'),
                               short=(FBY[b['id']]['short'] if b['id'] in FBY else 'A year validating the DDR3/DDR4 memory subsystem of an SoC on real silicon.'),
@@ -268,7 +285,7 @@ def index():
 <section class="hero band">
 <div class="who">
 <div class="idrow"><img class="photo" src="img/headshot.jpg" alt="Photo of Vamsidhar Reddy Eraganeni" width="900" height="1350">
-<div><p class="kicker">M.S. ECE, Portland State University<br>Graduating December 2026</p><h1><span>Vamsidhar Reddy</span> <span>Eraganeni</span></h1></div></div>
+<div><p class="kicker">M.S. ECE, Portland State University<br>December 2026</p><h1><span>Vamsidhar Reddy</span> <span>Eraganeni</span></h1></div></div>
 <p class="role">Design verification and silicon validation engineer</p>
 <p class="lede">I write UVM testbenches, assertions and formal proofs, and I spent a year validating DDR memory on real silicon at Tata Elxsi.</p>
 <div class="links"><a class="btn dark" href="{RESUME}">Download resume</a><a class="btn line" href="mailto:{EMAIL}">Email me</a></div>
@@ -286,24 +303,29 @@ def index():
 <div class="cards">{cards}</div>
 </section>
 
-<section class="band grey">
+<section class="band grey" id="more">
 <div class="sechead"><h2>More projects</h2><p>Design, DFT and computer architecture work.</p></div>
 <div class="groups">{more}</div>
 </section>
 
 <section class="band" id="experience">
-<div class="sechead"><h2>Experience</h2><p>A verification internship and training in India, a year of post-silicon validation at Tata Elxsi, and now my master's at Portland State.</p></div>
+<div class="sechead"><h2>Experience</h2><p>A verification internship and training in India, a year of post-silicon validation at Tata Elxsi, then my M.S. at Portland State, finished in December 2026.</p></div>
 {timeline()}
 <div class="jobs">{exp}</div>
 </section>
 
-<section class="band split grey">
-<div><h2>Skills</h2><dl class="skills">{skills}</dl></div>
+<section class="band grey" id="skills">
+<div class="sechead"><h2>Skills</h2><p>Grouped by the kind of work. Each row says where on this site you can see it.</p></div>
+<div class="skillrows">{skills}</div>
+</section>
+
+<section class="band split">
 <div><h2>Education</h2>
 <div class="edu"><p><strong>M.S., Electrical and Computer Engineering</strong><br>Portland State University, December 2026, GPA 3.72/4.0</p>
 <p class="mute">Courses: SystemVerilog for Verification, Pre-Silicon Validation, Post-Silicon Validation, Formal Verification of HW/SW Systems, Emulation, Computer Architecture</p>
 <p><strong>B.Tech., Electronics and Communication Engineering</strong><br>SASTRA University, India, May 2023, GPA 3.67/4.0</p></div>
-<h2 class="sub">Certifications</h2><ul class="plain">{certs}</ul></div>
+</div>
+<div><h2>Certifications and honors</h2><ul class="plain">{certs}</ul></div>
 </section>
 </main>
 <script>
