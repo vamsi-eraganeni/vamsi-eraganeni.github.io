@@ -1,0 +1,101 @@
+/* VOICE work: a hiring manager scanning on a phone after scanning a flyer QR
+   IDEA a chip datasheet: clean white pages, a timing diagram up front, specs in tight rows
+   PICTURE a live valid/ready timing diagram with PCIe TLP names and checked handshakes
+   COLOUR white ground, black ink, emerald #00a86b field, pale pink #ffd6e0 support
+   TYPE Schibsted Grotesk 800 + Schibsted Grotesk
+   LAYOUT laptop: name and facts on top of the emerald band, diagram full width under them; phone: name, buttons, diagram, facts */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#04140d);--ink:light-dark(#0b0d0c,#e6f2ec);--mute:light-dark(#46524c,#a9bdb3);--line:light-dark(#d7ded9,#1f3a2e);--em:#00a86b;--emi:#0b0d0c;--pink:light-dark(#ffd6e0,#3b1d27);--card:light-dark(#ffffff,#0a1f16)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(38px,6vw,64px)}
+h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:24px}
+h2.sub{font-size:24px;margin:28px 0 12px}
+h3{font-size:21px;line-height:1.2}
+code{font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.top{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding-block:14px;background:var(--em);color:var(--emi);position:sticky;top:0;z-index:5;border-bottom:1px solid rgba(0,0,0,.18)}
+.me{font-weight:800;text-decoration:none;font-size:18px}
+.top nav{display:flex;flex-wrap:wrap;gap:4px 18px}
+.top nav a{text-decoration:none;font-weight:500;padding:6px 0}
+.top nav a:hover{text-decoration:underline}
+.hero{background:var(--em);color:var(--emi);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px 48px;padding-top:clamp(24px,4vw,56px)}
+.hero .intro{align-self:end}
+.lede{font-size:clamp(18px,1.8vw,22px);max-width:36em;margin:16px 0 24px}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:8px;font-weight:700;text-decoration:none;border:2px solid currentColor}
+.btn.dark,.pmain .btn{background:#0b0d0c;color:#fff;border-color:#0b0d0c}
+.btn.dark:hover{background:#26302b}
+.btn.line:hover{background:rgba(0,0,0,.08)}
+.facts{margin:0;align-self:end;display:grid;gap:14px;border-left:2px solid rgba(0,0,0,.35);padding-left:20px}
+.facts dt{font-size:14px;font-weight:700}
+.facts dd{margin:0;font-size:16px}
+.wave{grid-column:1/-1;margin:8px 0 0}
+.fig{position:relative;min-height:250px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.wl{font:700 14px "Schibsted Grotesk",sans-serif;fill:#0b0d0c}
+.wv{fill:none;stroke:#0b0d0c;stroke-width:2.2;stroke-linejoin:round}
+.wz{stroke:#0b0d0c;stroke-width:1.5;stroke-dasharray:3 4}
+.wb{fill:rgba(255,255,255,.28);stroke:#0b0d0c;stroke-width:2}
+.wt{font:700 13px "Schibsted Grotesk",sans-serif;fill:#0b0d0c;text-anchor:middle}
+.wc{stroke:#fff;stroke-width:1.5;stroke-dasharray:2 4;opacity:.9}
+.ok{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+figcaption{font-size:15px;margin-top:10px}
+figcaption code{background:rgba(255,255,255,.3);padding:1px 6px;border-radius:4px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{display:flex;flex-direction:column;gap:12px;padding:22px;border:1px solid var(--line);border-top:6px solid var(--em);border-radius:8px;background:var(--card);text-decoration:none}
+.card:hover{border-color:var(--em)}
+.card:focus-visible,.btn:focus-visible,.top a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.card p{margin:0;color:var(--mute)}
+.go{margin-top:auto;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0}
+.tags li{font-size:13px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--pink)}
+.tint{background:var(--pink)}
+.more{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px}
+.more li{display:flex;gap:14px;justify-content:space-between;align-items:flex-start;padding:14px 0;border-top:1px solid color-mix(in srgb,var(--ink) 25%,transparent)}
+.more li div{display:grid;gap:4px}
+.more span{font-size:15px}
+.more a{font-weight:700;font-size:15px;white-space:nowrap}
+.job{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:8px 32px;padding:22px 0;border-top:1px solid var(--line)}
+.when{display:grid;align-content:start;gap:2px}
+.when span{color:var(--mute);font-size:15px;white-space:nowrap}
+.job ul,.cols3 ul,.plain{margin:10px 0 0;padding-left:20px}
+.job li,.cols3 li{margin-bottom:6px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;border-top:1px solid var(--line)}
+.skills{margin:0;display:grid;gap:14px}
+.skills dt{font-weight:700}
+.skills dd{margin:0;color:var(--mute)}
+.foot{background:#0b0d0c;color:#fff;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.foot p{max-width:34em;margin:0}
+.foot .btn{border-color:#fff}
+.foot .btn:not(.ghost){background:var(--em);color:#0b0d0c;border-color:var(--em)}
+.foot .btn.ghost:hover{background:#26302b}
+.phero{background:var(--em);color:var(--emi)}
+.phero .tags li{background:rgba(255,255,255,.55);color:#0b0d0c}
+.back{display:inline-block;font-weight:700;margin-bottom:18px}
+.scroll{overflow-x:auto}
+.diagram svg{min-width:640px;width:100%;height:auto;display:block;color:var(--ink)}
+.pmain{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:40px;align-items:center}
+.pmain aside{display:grid;gap:16px;justify-items:start}
+.pmain aside h2{font-size:24px;margin:0}
+.pmain aside p{margin:0;color:var(--mute)}
+.b{stroke:var(--ink);stroke-width:2;fill:var(--card)}
+.b.dut{fill:var(--em)}
+.b.seq{fill:var(--pink)}
+.b.chk{fill:var(--pink)}
+.bt{font:800 15px "Schibsted Grotesk",sans-serif;text-anchor:middle;fill:var(--ink)}
+.b.dut+text,.b.dut+text+text,.b.dut+text+text+text,.b.dut+text+text+text+text{fill:#0b0d0c}
+.bs{font:500 13px "Schibsted Grotesk",sans-serif;text-anchor:middle;fill:var(--ink)}
+.ar{stroke:var(--ink);stroke-width:2}
+.al{font:700 13px "Schibsted Grotesk",sans-serif;text-anchor:middle;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;border-top:1px solid var(--line)}
+.cols3 h2{font-size:24px;margin-bottom:4px}
+.note{color:var(--mute);margin:0}
+@media(max-width:900px){.cards,.more{grid-template-columns:repeat(2,minmax(0,1fr))}.cols3,.pmain{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.hero{grid-template-columns:minmax(0,1fr)}.facts{order:3}.wave{order:2}.split{grid-template-columns:minmax(0,1fr)}.foot{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.cards,.more{grid-template-columns:minmax(0,1fr)}.job{grid-template-columns:minmax(0,1fr)}.top nav{gap:2px 14px}.top nav a{font-size:15px}.fig{min-height:220px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

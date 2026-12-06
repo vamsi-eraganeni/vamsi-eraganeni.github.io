@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PCIe Transaction Layer Verification with UVM | Vamsidhar Reddy Eraganeni</title>
+<meta name="description" content="UVM testbench for a PCIe Transaction Layer, brought up from broken course code to a full run.">
+<meta property="og:title" content="PCIe Transaction Layer Verification with UVM | Vamsidhar Reddy Eraganeni">
+<meta property="og:description" content="UVM testbench for a PCIe Transaction Layer, brought up from broken course code to a full run.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vamsireddysup.github.io/projects/pcie.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top band"><a class="me" href="../index.html">Vamsidhar Reddy Eraganeni</a>
+<nav><a href="../index.html#projects">Projects</a><a href="../index.html#experience">Experience</a><a href="../Vamsidhar_Reddy_Eraganeni_Resume.pdf">Resume</a><a href="https://www.linkedin.com/in/vamsireddysup/">LinkedIn</a><a href="https://github.com/vamsireddysup">GitHub</a></nav></header>
+
+<main>
+<section class="phero band"><a class="back" href="../index.html#projects">All projects</a>
+<h1>PCIe Transaction Layer Verification with UVM</h1><p class="lede">UVM testbench for a PCIe Transaction Layer, brought up from broken course code to a full run.</p><ul class="tags"><li>UVM</li><li>PCIe</li><li>AXI4</li><li>QuestaSim</li></ul></section>
+<section class="band pmain"><div class="scroll diagram"><svg viewBox="0 0 760 330" role="img" aria-label="PCIe Transaction Layer UVM testbench">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<line x1="190" y1="65" x2="295" y2="140" class="ar" marker-end="url(#ah)"/>
+<text x="242.5" y="95.5" class="al">AXI4</text>
+<line x1="190" y1="265" x2="295" y2="195" class="ar" marker-end="url(#ah)"/>
+<text x="242.5" y="223.0" class="al">AXI4</text>
+<line x1="465" y1="165" x2="570" y2="165" class="ar" marker-end="url(#ah)"/>
+<text x="517.5" y="158.0" class="al">TLPs</text>
+<line x1="380" y1="70" x2="380" y2="110" class="ar" marker-end="url(#ah)"/>
+<line x1="655" y1="220" x2="655" y2="250" class="ar" marker-end="url(#ah)"/>
+<rect x="20" y="30" width="170" height="70" rx="6" class="b tb"/>
+<text x="105.0" y="61.0" class="bt">Processor AXI4 agent</text>
+<text x="105.0" y="79.0" class="bs">register writes, descriptors</text>
+<rect x="20" y="230" width="170" height="70" rx="6" class="b tb"/>
+<text x="105.0" y="261.0" class="bt">Memory AXI4 agent</text>
+<text x="105.0" y="279.0" class="bs">system memory side</text>
+<rect x="295" y="110" width="170" height="110" rx="6" class="b dut"/>
+<text x="380.0" y="152.0" class="bt">DUT</text>
+<text x="380.0" y="170.0" class="bs">PCIe Transaction</text>
+<text x="380.0" y="188.0" class="bs">Layer</text>
+<rect x="570" y="110" width="170" height="110" rx="6" class="b tb"/>
+<text x="655.0" y="152.0" class="bt">Data link agent</text>
+<text x="655.0" y="170.0" class="bs">TLP TX and RX</text>
+<text x="655.0" y="188.0" class="bs">DLL responder</text>
+<rect x="295" y="10" width="170" height="60" rx="6" class="b seq"/>
+<text x="380.0" y="36.0" class="bt">Virtual sequences</text>
+<text x="380.0" y="54.0" class="bs">enum, BAR, mem rd/wr</text>
+<rect x="570" y="250" width="170" height="60" rx="6" class="b chk"/>
+<text x="655.0" y="276.0" class="bt">Scoreboard</text>
+<text x="655.0" y="294.0" class="bs">4 monitor ports</text>
+</svg></div>
+<aside><h2>At a glance</h2><p>Green boxes are the design under test, white boxes are UVM agents, pink boxes drive or check it.</p><a class="btn dark" href="https://github.com/vamsireddysup/PCIe-Transaction-Layer-Verification">See the code on GitHub</a></aside></section>
+<section class="band cols3"><div><h2>What I built</h2><ul><li>Restructured clubbed course code into one class per file UVM with agents for the processor AXI4, memory AXI4 and data link interfaces.</li><li>Virtual sequences walk the full flow: link training, virtual channel flow-control init, config enumeration over CfgRd0/CfgWr0, then DMA-style memory writes and reads.</li></ul></div><div><h2>How I checked it</h2><ul><li>Fixed 10 bugs to get a clean run on QuestaSim, including a UVM 1.1d vs 1.2 version skew, a DUT reset driving its own inputs and a responder FSM that stalled on CfgWr0.</li><li>Tracked down a package static that the testbench waited on but nothing wrote, which blocked the DMA enable forever, and drove it from the top level instead.</li><li>Logged every bug with symptom, root cause and fix in the repo.</li></ul></div><div><h2>What came out of it</h2><ul><li>The full flow runs to completion with no hangs and zero UVM_FATAL.</li><li>The scoreboard checks are the open work: the loopback path compares but is byte-misaligned, and two read/write paths need DUT fixes. The gaps and next steps are written up in the repo.</li></ul></div></section>
+</main>
+<footer class="band foot" id="contact">
+<div><h2>Let's talk</h2><p>I'm graduating in December 2026 and looking for full-time design verification and silicon validation roles in the US.</p></div>
+<div class="links"><a class="btn" href="mailto:vamsi.eraganeni@gmail.com">vamsi.eraganeni@gmail.com</a><a class="btn ghost" href="../Vamsidhar_Reddy_Eraganeni_Resume.pdf">Download resume</a><a class="btn ghost" href="https://www.linkedin.com/in/vamsireddysup/">LinkedIn</a><a class="btn ghost" href="https://github.com/vamsireddysup">GitHub</a></div>
+</footer>
+</body>
+</html>

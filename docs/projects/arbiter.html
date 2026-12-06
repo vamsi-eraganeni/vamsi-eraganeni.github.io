@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formal Verification of a Round-Robin Arbiter | Vamsidhar Reddy Eraganeni</title>
+<meta name="description" content="8-requester arbiter proved one-hot, fair and starvation free.">
+<meta property="og:title" content="Formal Verification of a Round-Robin Arbiter | Vamsidhar Reddy Eraganeni">
+<meta property="og:description" content="8-requester arbiter proved one-hot, fair and starvation free.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vamsireddysup.github.io/projects/arbiter.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top band"><a class="me" href="../index.html">Vamsidhar Reddy Eraganeni</a>
+<nav><a href="../index.html#projects">Projects</a><a href="../index.html#experience">Experience</a><a href="../Vamsidhar_Reddy_Eraganeni_Resume.pdf">Resume</a><a href="https://www.linkedin.com/in/vamsireddysup/">LinkedIn</a><a href="https://github.com/vamsireddysup">GitHub</a></nav></header>
+
+<main>
+<section class="phero band"><a class="back" href="../index.html#projects">All projects</a>
+<h1>Formal Verification of a Round-Robin Arbiter</h1><p class="lede">8-requester arbiter proved one-hot, fair and starvation free.</p><ul class="tags"><li>SVA</li><li>Formal</li><li>k-induction</li></ul></section>
+<section class="band pmain"><div class="scroll diagram"><svg viewBox="0 0 760 330" role="img" aria-label="Round-robin arbiter proof setup">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<line x1="170" y1="165" x2="280" y2="165" class="ar" marker-end="url(#ah)"/>
+<text x="225.0" y="158.0" class="al">requests</text>
+<line x1="480" y1="165" x2="590" y2="165" class="ar" marker-end="url(#ah)"/>
+<text x="535.0" y="158.0" class="al">grants</text>
+<line x1="380" y1="60" x2="380" y2="80" class="ar" marker-end="url(#ah)"/>
+<line x1="380" y1="250" x2="380" y2="270" class="ar" marker-end="url(#ah)"/>
+<rect x="20" y="100" width="150" height="130" rx="6" class="b tb"/>
+<text x="95.0" y="152.0" class="bt">req[7:0]</text>
+<text x="95.0" y="170.0" class="bs">8 requesters</text>
+<text x="95.0" y="188.0" class="bs">free inputs</text>
+<rect x="280" y="80" width="200" height="170" rx="6" class="b dut"/>
+<text x="380.0" y="143.0" class="bt">DUT</text>
+<text x="380.0" y="161.0" class="bs">round-robin arbiter</text>
+<text x="380.0" y="179.0" class="bs">priority mask</text>
+<text x="380.0" y="197.0" class="bs">rotates after grant</text>
+<rect x="590" y="100" width="150" height="130" rx="6" class="b tb"/>
+<text x="665.0" y="152.0" class="bt">gnt[7:0]</text>
+<text x="665.0" y="170.0" class="bs">one-hot</text>
+<text x="665.0" y="188.0" class="bs">one per cycle</text>
+<rect x="280" y="10" width="200" height="50" rx="6" class="b seq"/>
+<text x="380.0" y="31.0" class="bt">Properties</text>
+<text x="380.0" y="49.0" class="bs">one-hot, fair, no starvation</text>
+<rect x="280" y="270" width="200" height="50" rx="6" class="b chk"/>
+<text x="380.0" y="291.0" class="bt">Engines</text>
+<text x="380.0" y="309.0" class="bs">BMC + k-induction</text>
+</svg></div>
+<aside><h2>At a glance</h2><p>Inputs are left free so the formal tool tries every request pattern, not just the ones a test would pick.</p><p class="note">Course project. The code is not public.</p></aside></section>
+<section class="band cols3"><div><h2>What I built</h2><ul><li>Designed an 8-requester round-robin arbiter in SystemVerilog that rotates priority with a request mask after each grant.</li></ul></div><div><h2>How I checked it</h2><ul><li>Wrote SVA for valid one-hot grants, fairness and no starvation.</li><li>Proved them with bounded model checking and k-induction.</li></ul></div><div><h2>What came out of it</h2><ul><li>Traced counterexamples from failed proofs back to bugs in the grant and priority-update logic and fixed them.</li></ul></div></section>
+</main>
+<footer class="band foot" id="contact">
+<div><h2>Let's talk</h2><p>I'm graduating in December 2026 and looking for full-time design verification and silicon validation roles in the US.</p></div>
+<div class="links"><a class="btn" href="mailto:vamsi.eraganeni@gmail.com">vamsi.eraganeni@gmail.com</a><a class="btn ghost" href="../Vamsidhar_Reddy_Eraganeni_Resume.pdf">Download resume</a><a class="btn ghost" href="https://www.linkedin.com/in/vamsireddysup/">LinkedIn</a><a class="btn ghost" href="https://github.com/vamsireddysup">GitHub</a></div>
+</footer>
+</body>
+</html>

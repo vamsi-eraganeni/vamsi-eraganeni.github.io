@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asynchronous FIFO: UVM and Formal | Vamsidhar Reddy Eraganeni</title>
+<meta name="description" content="CDC FIFO checked two ways: a UVM testbench and VC Formal proofs.">
+<meta property="og:title" content="Asynchronous FIFO: UVM and Formal | Vamsidhar Reddy Eraganeni">
+<meta property="og:description" content="CDC FIFO checked two ways: a UVM testbench and VC Formal proofs.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vamsireddysup.github.io/projects/fifo.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top band"><a class="me" href="../index.html">Vamsidhar Reddy Eraganeni</a>
+<nav><a href="../index.html#projects">Projects</a><a href="../index.html#experience">Experience</a><a href="../Vamsidhar_Reddy_Eraganeni_Resume.pdf">Resume</a><a href="https://www.linkedin.com/in/vamsireddysup/">LinkedIn</a><a href="https://github.com/vamsireddysup">GitHub</a></nav></header>
+
+<main>
+<section class="phero band"><a class="back" href="../index.html#projects">All projects</a>
+<h1>Asynchronous FIFO: UVM and Formal</h1><p class="lede">CDC FIFO checked two ways: a UVM testbench and VC Formal proofs.</p><ul class="tags"><li>UVM</li><li>SVA</li><li>VC Formal</li><li>CDC</li></ul></section>
+<section class="band pmain"><div class="scroll diagram"><svg viewBox="0 0 760 330" role="img" aria-label="Asynchronous FIFO testbench">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<line x1="180" y1="165" x2="290" y2="165" class="ar" marker-end="url(#ah)"/>
+<text x="235.0" y="158.0" class="al">wdata</text>
+<line x1="470" y1="165" x2="580" y2="165" class="ar" marker-end="url(#ah)"/>
+<text x="525.0" y="158.0" class="al">rdata</text>
+<line x1="380" y1="60" x2="380" y2="90" class="ar" marker-end="url(#ah)"/>
+<line x1="380" y1="240" x2="380" y2="270" class="ar" marker-end="url(#ah)"/>
+<rect x="20" y="120" width="160" height="90" rx="6" class="b tb"/>
+<text x="100.0" y="152.0" class="bt">Write agent</text>
+<text x="100.0" y="170.0" class="bs">wclk domain</text>
+<text x="100.0" y="188.0" class="bs">random bursts</text>
+<rect x="290" y="90" width="180" height="150" rx="6" class="b dut"/>
+<text x="380.0" y="143.0" class="bt">DUT</text>
+<text x="380.0" y="161.0" class="bs">async FIFO 32x64</text>
+<text x="380.0" y="179.0" class="bs">Gray pointers</text>
+<text x="380.0" y="197.0" class="bs">2-flop sync</text>
+<rect x="580" y="120" width="160" height="90" rx="6" class="b tb"/>
+<text x="660.0" y="152.0" class="bt">Read agent</text>
+<text x="660.0" y="170.0" class="bs">rclk domain</text>
+<text x="660.0" y="188.0" class="bs">random pauses</text>
+<rect x="290" y="10" width="180" height="50" rx="6" class="b seq"/>
+<text x="380.0" y="31.0" class="bt">SVA + coverage</text>
+<text x="380.0" y="49.0" class="bs">full, empty, wrap</text>
+<rect x="290" y="270" width="180" height="50" rx="6" class="b chk"/>
+<text x="380.0" y="291.0" class="bt">Reference model</text>
+<text x="380.0" y="309.0" class="bs">data order check</text>
+</svg></div>
+<aside><h2>At a glance</h2><p>Write and read sides run on separate clocks. The same RTL went through simulation and formal.</p><p class="note">Course project. The code is not public.</p></aside></section>
+<section class="band cols3"><div><h2>What I built</h2><ul><li>Designed a 32-bit, 64-entry asynchronous FIFO with Gray-code pointers and two-flop synchronizers for clock domain crossing.</li></ul></div><div><h2>How I checked it</h2><ul><li>Built a UVM testbench with read and write agents, constrained-random sequences and a reference model to check data order.</li><li>Added SVA and coverage for full, empty, overflow, underflow and pointer wraparound across different clock ratios.</li><li>Proved the Gray-code pointer, full/empty flag and data-ordering properties across 2 independent clocks in VC Formal.</li></ul></div><div><h2>What came out of it</h2><ul><li>Found a full-flag bug from a formal counterexample and used cover properties to confirm full and empty were reachable.</li></ul></div></section>
+</main>
+<footer class="band foot" id="contact">
+<div><h2>Let's talk</h2><p>I'm graduating in December 2026 and looking for full-time design verification and silicon validation roles in the US.</p></div>
+<div class="links"><a class="btn" href="mailto:vamsi.eraganeni@gmail.com">vamsi.eraganeni@gmail.com</a><a class="btn ghost" href="../Vamsidhar_Reddy_Eraganeni_Resume.pdf">Download resume</a><a class="btn ghost" href="https://www.linkedin.com/in/vamsireddysup/">LinkedIn</a><a class="btn ghost" href="https://github.com/vamsireddysup">GitHub</a></div>
+</footer>
+</body>
+</html>
