@@ -179,12 +179,13 @@ a:focus-visible{outline:3px solid #0a5cff;outline-offset:3px;border-radius:4px}
 .back{display:inline-block;font-weight:700;margin-bottom:16px;text-decoration:none}
 .back:hover{text-decoration:underline;text-underline-offset:4px}
 .scroll{overflow-x:auto}
-.swipe{display:none;font-size:13px;color:var(--mute);margin-top:8px}
 .pmain{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:48px;align-items:center}
 .pmain aside{display:grid;gap:16px;justify-items:start}
 .pmain aside h2{font-size:26px}
 .pmain aside p{color:var(--mute)}
-.diagram svg{min-width:640px;width:100%;height:auto;display:block;color:var(--ink)}
+.diagram svg{width:100%;height:auto;display:block;color:var(--ink)}
+.dg-tall{display:none}
+.dg-tall svg{max-width:420px;margin-inline:auto}
 .b{stroke:var(--ink);stroke-width:2;fill:var(--bg)}
 .b.seq{fill:var(--grey)}
 .bt{font:800 15px Figtree,sans-serif;text-anchor:middle;fill:var(--ink)}
@@ -243,8 +244,8 @@ a:focus-visible{outline:3px solid #0a5cff;outline-offset:3px;border-radius:4px}
   .idrow .kicker{margin:0}
   .idrow h1{grid-column:1/-1}
   .facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px}
-  .diagram svg{min-width:560px}
-  .swipe{display:block}
+  .dg-wide{display:none}
+  .dg-tall{display:block}
   .prose{font-size:17px}
   .srow{grid-template-columns:minmax(0,1fr);gap:10px}
   .seen{grid-column:auto}

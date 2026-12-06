@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://vamsireddysup.github.io/img/headshot.jpg">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=a4cf8e69">
+<link rel="stylesheet" href="../style.css?v=e8846e98">
 </head>
 <body>
 <header class="top band"><a class="me" href="../index.html"><svg class="mini" width="26" height="26" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" class="mon" fill="#0a5cff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg><span>Vamsidhar Reddy Eraganeni</span></a>
@@ -25,17 +25,17 @@
 <h1>Formal Verification of a Round-Robin Arbiter</h1><p class="lede">An 8-requester round-robin arbiter I designed, then verified with SVA and formal proofs.</p><ul class="tags"><li>SVA</li><li>Formal</li><li>k-induction</li></ul></div>
 <div class="pfig"><svg class="mini" width="120" height="120" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" class="moff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="mon" fill="#e6261f"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg></div>
 </section>
-<section class="band pmain"><div><div class="scroll diagram"><svg viewBox="0 0 760 330" role="img" aria-label="Formal Verification of a Round-Robin Arbiter block diagram">
-<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
-<line x1="180" y1="140" x2="290" y2="140" class="ar" marker-end="url(#ah)"/>
+<section class="band pmain"><div><div class="diagram dg-wide"><svg viewBox="0 0 760 330" role="img" aria-label="Formal Verification of a Round-Robin Arbiter block diagram">
+<defs><marker id="ahw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<line x1="180" y1="140" x2="290" y2="140" class="ar" marker-end="url(#ahw)"/>
 <circle r="4.5" class="pkt2" style="fill:#e6261f"><animateMotion dur="1.22s" begin="-0.00s" repeatCount="indefinite" path="M180 140 L290 140"/></circle>
 <text x="235.0" y="132.0" class="al">req[7:0]</text>
-<line x1="290" y1="190" x2="180" y2="190" class="ar" marker-end="url(#ah)"/>
+<line x1="290" y1="190" x2="180" y2="190" class="ar" marker-end="url(#ahw)"/>
 <circle r="4.5" class="pkt2" style="fill:#e6261f"><animateMotion dur="1.22s" begin="-0.35s" repeatCount="indefinite" path="M290 190 L180 190"/></circle>
 <text x="235.0" y="182.0" class="al">gnt[7:0]</text>
-<line x1="580" y1="80" x2="470" y2="130" class="ar dash" marker-end="url(#ah)"/>
+<line x1="580" y1="80" x2="470" y2="130" class="ar dash" marker-end="url(#ahw)"/>
 <text x="525.0" y="97.0" class="al">checks</text>
-<line x1="580" y1="250" x2="470" y2="200" class="ar dash" marker-end="url(#ah)"/>
+<line x1="580" y1="250" x2="470" y2="200" class="ar dash" marker-end="url(#ahw)"/>
 <text x="525.0" y="217.0" class="al">proves</text>
 <rect x="20" y="100" width="160" height="130" rx="6" class="b tb"/>
 <text x="100.0" y="152.0" class="bt">Requesters</text>
@@ -55,7 +55,37 @@
 <text x="660.0" y="237.0" class="bt">Formal tool</text>
 <text x="660.0" y="255.0" class="bs">BMC</text>
 <text x="660.0" y="273.0" class="bs">k-induction</text>
-</svg></div><p class="swipe">Swipe sideways to see the whole diagram.</p></div>
+</svg></div><div class="diagram dg-tall"><svg viewBox="0 0 360 490" role="img" aria-label="Formal Verification of a Round-Robin Arbiter block diagram">
+<defs><marker id="aht" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<line x1="150" y1="90" x2="150" y2="150" class="ar" marker-end="url(#aht)"/>
+<circle r="4.5" class="pkt2" style="fill:#e6261f"><animateMotion dur="0.90s" begin="-0.00s" repeatCount="indefinite" path="M150 90 L150 150"/></circle>
+<text x="142" y="124.0" class="al" style="text-anchor:end">req[7:0]</text>
+<line x1="210" y1="150" x2="210" y2="90" class="ar" marker-end="url(#aht)"/>
+<circle r="4.5" class="pkt2" style="fill:#e6261f"><animateMotion dur="0.90s" begin="-0.35s" repeatCount="indefinite" path="M210 150 L210 90"/></circle>
+<text x="218" y="124.0" class="al" style="text-anchor:start">gnt[7:0]</text>
+<line x1="88" y1="380" x2="140" y2="290" class="ar dash" marker-end="url(#aht)"/>
+<text x="104.0" y="339.0" class="al" style="text-anchor:end">checks</text>
+<line x1="272" y1="380" x2="220" y2="290" class="ar dash" marker-end="url(#aht)"/>
+<text x="256.0" y="339.0" class="al" style="text-anchor:start">proves</text>
+<rect x="100" y="10" width="160" height="80" rx="6" class="b tb"/>
+<text x="180.0" y="37.0" class="bt">Requesters</text>
+<text x="180.0" y="55.0" class="bs">req[7:0]</text>
+<text x="180.0" y="73.0" class="bs">left unconstrained</text>
+<rect x="90" y="150" width="180" height="140" rx="6" class="b dut" style="fill:#e6261f"/>
+<text x="180.0" y="198.0" class="bt" style="fill:#ffffff">DUT</text>
+<text x="180.0" y="216.0" class="bs" style="fill:#ffffff">round-robin arbiter</text>
+<text x="180.0" y="234.0" class="bs" style="fill:#ffffff">request mask</text>
+<text x="180.0" y="252.0" class="bs" style="fill:#ffffff">rotates after grant</text>
+<rect x="5" y="380" width="165" height="100" rx="6" class="b seq"/>
+<text x="87.5" y="408.0" class="bt">SVA properties</text>
+<text x="87.5" y="426.0" class="bs">one-hot grant</text>
+<text x="87.5" y="444.0" class="bs">fairness</text>
+<text x="87.5" y="462.0" class="bs">no starvation</text>
+<rect x="190" y="380" width="165" height="100" rx="6" class="b seq"/>
+<text x="272.5" y="417.0" class="bt">Formal tool</text>
+<text x="272.5" y="435.0" class="bs">BMC</text>
+<text x="272.5" y="453.0" class="bs">k-induction</text>
+</svg></div></div>
 <aside><h2>Reading the diagram</h2><p>The tool drives the request inputs freely, so the properties are checked for every request pattern, not only the ones a test would pick.</p></aside></section>
 <section class="band cols3"><div><h2>Design</h2><p>Rotates priority with a request mask after each grant, so the requester just served goes to the back.</p></div><div><h2>Checks</h2><ul><li>SVA for one-hot grants, fairness and no starvation.</li><li>Proved with bounded model checking and k-induction.</li></ul></div><div><h2>Bugs found and fixed</h2><p>Counterexamples pointed to bugs in the grant logic and the priority update. All proofs pass after the fixes.</p></div></section>
 <section class="band nextp"><a href="router.html" style="--c:#14161a"><svg class="mini" width="56" height="56" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" class="moff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="mon" fill="#14161a"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg><span>Next project<strong>Assertion-Based Verification of a 16x16 Router</strong></span></a></section>

@@ -37,16 +37,16 @@ def minidie(active, size=44):
     return "".join(r)
 
 # ---------- block diagrams for project pages ----------
-def diagram(title, color, tcol, boxes, arrows, w=760, h=330):
+def diagram(title, color, tcol, boxes, arrows, w=760, h=330, uid="w"):
     """arrows: (x1, y1, x2, y2, label, style); style one = one-way, two = both ways, dash = monitor / bind / check path"""
     s = [f'<svg viewBox="0 0 {w} {h}" role="img" aria-label="{e(title)} block diagram">',
-         '<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">'
+         f'<defs><marker id="ah{uid}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">'
          '<path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>']
     k = 0
     for x1, y1, x2, y2, lab, st in arrows:
-        start = ' marker-start="url(#ah)"' if st == "two" else ""
+        start = f' marker-start="url(#ah{uid})"' if st == "two" else ""
         cls = "ar dash" if st == "dash" else "ar"
-        s.append(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" class="{cls}" marker-end="url(#ah)"{start}/>')
+        s.append(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" class="{cls}" marker-end="url(#ah{uid})"{start}/>')
         if st != "dash":
             dur = max(0.9, ((x2 - x1) ** 2 + (y2 - y1) ** 2) ** 0.5 / 90)
             paths = [f"M{x1} {y1} L{x2} {y2}"] + ([f"M{x2} {y2} L{x1} {y1}"] if st == "two" else [])
@@ -55,7 +55,12 @@ def diagram(title, color, tcol, boxes, arrows, w=760, h=330):
             k += 1
         if lab:
             if x1 == x2:
-                s.append(f'<text x="{x1+8}" y="{(y1+y2)/2+4}" class="al" style="text-anchor:start">{e(lab)}</text>')
+                left = x1 < w / 2
+                s.append(f'<text x="{x1-8 if left else x1+8}" y="{(y1+y2)/2+4}" class="al" style="text-anchor:{"end" if left else "start"}">{e(lab)}</text>')
+            elif abs(y2 - y1) >= 0.8 * abs(x2 - x1):  # steep line: label beside it, away from the centre
+                mx, my = (x1 + x2) / 2, (y1 + y2) / 2 + 4
+                left = mx < w / 2
+                s.append(f'<text x="{mx-10 if left else mx+10}" y="{my}" class="al" style="text-anchor:{"end" if left else "start"}">{e(lab)}</text>')
             else:
                 s.append(f'<text x="{(x1+x2)/2}" y="{(y1+y2)/2-8}" class="al">{e(lab)}</text>')
     for x, y, bw, bh, lab, kind in boxes:
@@ -117,6 +122,52 @@ DIAG = {
          [(180, 135, 290, 135, "L1 messages", "two"), (180, 275, 290, 180, "requests", "one"),
           (600, 50, 490, 125, "snoops", "two"), (600, 165, 490, 150, "snoops", "two"), (600, 280, 490, 180, "snoops", "two"),
           (390, 200, 390, 260, "compare", "dash"), (180, 290, 290, 290, "", "dash")]),
+}
+
+# portrait versions for phones (360 wide): same boxes and arrows, stacked top to bottom
+DIAGT = {
+ "pcie": ([(100, 10, 160, 50, "Virtual sequence|enum, BAR, mem rd/wr", "seq"),
+           (5, 95, 165, 60, "Processor AXI4 agent|config and requests", "tb"),
+           (190, 95, 165, 60, "Memory AXI4 agent|system memory side", "tb"),
+           (100, 225, 160, 100, "DUT|PCIe Transaction|Layer", "dut"),
+           (100, 385, 160, 60, "Data link agent|TLPs out and in", "tb"),
+           (100, 495, 160, 50, "Scoreboard|byte-level compare", "seq")],
+          [(88, 155, 140, 225, "AXI4", "two"), (272, 155, 220, 225, "AXI4", "two"),
+           (150, 325, 150, 385, "TX TLPs", "one"), (210, 385, 210, 325, "RX TLPs", "one"),
+           (100, 40, 70, 95, "", "dash"), (180, 445, 180, 495, "", "dash"), (300, 155, 262, 515, "", "dash")], 555),
+ "fifo": ([(100, 10, 160, 60, "Write agent|wclk domain", "tb"),
+           (90, 130, 180, 130, "DUT|async FIFO 32x64|Gray pointers|2-flop sync", "dut"),
+           (100, 320, 160, 60, "Read agent|rclk domain", "tb"),
+           (5, 440, 165, 60, "SVA + coverage|also in VC Formal", "seq"),
+           (190, 440, 165, 60, "Reference model|data order check", "seq")],
+          [(150, 70, 150, 130, "wdata, winc", "one"), (210, 130, 210, 70, "full", "one"),
+           (150, 260, 150, 320, "rdata, empty", "one"), (210, 320, 210, 260, "rinc", "one"),
+           (60, 440, 95, 258, "", "dash"), (230, 380, 250, 440, "", "dash"), (260, 40, 330, 440, "", "dash")], 510),
+ "arbiter": ([(100, 10, 160, 80, "Requesters|req[7:0]|left unconstrained", "tb"),
+              (90, 150, 180, 140, "DUT|round-robin arbiter|request mask|rotates after grant", "dut"),
+              (5, 380, 165, 100, "SVA properties|one-hot grant|fairness|no starvation", "seq"),
+              (190, 380, 165, 100, "Formal tool|BMC|k-induction", "seq")],
+             [(150, 90, 150, 150, "req[7:0]", "one"), (210, 150, 210, 90, "gnt[7:0]", "one"),
+              (88, 380, 140, 290, "checks", "dash"), (272, 380, 220, 290, "proves", "dash")], 490),
+ "router": ([(100, 10, 160, 60, "Packet driver|16 input ports", "tb"),
+             (90, 130, 180, 130, "DUT|16x16 packet router|crossbar + arbiter", "dut"),
+             (100, 320, 160, 60, "Output monitor|16 output ports", "tb"),
+             (5, 440, 165, 60, "X-prop checker|every output port", "seq"),
+             (190, 440, 165, 60, "Fairness checker|on the arbiter", "seq")],
+            [(180, 70, 180, 130, "packets", "one"), (180, 260, 180, 320, "packets", "one"),
+             (60, 440, 95, 258, "bind", "dash"), (300, 440, 265, 258, "bind", "dash")], 510),
+ "emulation": ([(40, 10, 280, 110, "Host workstation|UVM testbench|C reference model|DPI-C UART console", "tb"),
+                (100, 190, 160, 70, "SCE-MI pipes|1 KB to 64 KB buffer", "seq"),
+                (40, 330, 280, 110, "Veloce2 emulator|ALU DUT|RISC-V Rocket SoC|SRAM, UART", "dut")],
+               [(180, 120, 180, 190, "transactions", "two"), (180, 260, 180, 330, "", "two")], 450),
+ "llc": ([(5, 10, 165, 60, "Our processor|L1 above LLC", "tb"),
+          (190, 10, 165, 60, "Trace file|directed traces", "seq"),
+          (80, 150, 200, 100, "LLC model|16 MB, 16-way|MESI + pseudo-LRU", "dut"),
+          (5, 330, 100, 50, "Processor 2", "tb"), (130, 330, 100, 50, "Processor 3", "tb"), (255, 330, 100, 50, "Processor 4", "tb"),
+          (60, 450, 240, 55, "Python reference|model", "seq")],
+         [(88, 70, 130, 150, "L1 messages", "two"), (272, 70, 230, 150, "requests", "one"),
+          (55, 330, 100, 250, "", "two"), (180, 330, 180, 250, "snoops", "two"), (305, 330, 260, 250, "", "two"),
+          (118, 250, 118, 450, "", "dash")], 515),
 }
 
 # ---------- projects (all complete; facts only from the approved resume lines) ----------
@@ -491,6 +542,7 @@ def project(p, nxt):
     b = BY[p["slug"]]
     sec = lambda h, items: (f'<div><h2>{h}</h2><p>{e(items[0])}</p></div>' if len(items) == 1 else f'<div><h2>{h}</h2><ul>{"".join(f"<li>{e(x)}</li>" for x in items)}</ul></div>')
     boxes, arrows = DIAG[p["slug"]]
+    tb, ta, th = DIAGT[p["slug"]]
     return head(p["title"] + " | Vamsidhar Reddy Eraganeni", p["short"], f"projects/{p['slug']}.html", root) + f"""
 <main>
 <section class="phero band" style="--c:{b['c']};--t:{b['t']}">
@@ -499,7 +551,7 @@ def project(p, nxt):
 <h1>{e(p['title'])}</h1><p class="lede">{e(p['short'])}</p>{tags(p['tags'])}</div>
 <div class="pfig">{minidie(p['slug'], 120)}</div>
 </section>
-<section class="band pmain"><div><div class="scroll diagram">{diagram(p['title'], b['c'], b['t'], boxes, arrows)}</div><p class="swipe">Swipe sideways to see the whole diagram.</p></div>
+<section class="band pmain"><div><div class="diagram dg-wide">{diagram(p['title'], b['c'], b['t'], boxes, arrows)}</div><div class="diagram dg-tall">{diagram(p['title'], b['c'], b['t'], tb, ta, w=360, h=th, uid="t")}</div></div>
 <aside><h2>Reading the diagram</h2><p>{e(p['note'])}</p></aside></section>
 <section class="band cols3">{"".join(sec(h, items) for h, items in p['secs'])}</section>
 <section class="band nextp"><a href="{nxt['slug']}.html" style="--c:{BY[nxt['slug']]['c']}">{minidie(nxt['slug'], 56)}<span>Next project<strong>{e(nxt['title'])}</strong></span></a></section>
