@@ -10,6 +10,8 @@ EMAIL = "vamsi.eraganeni@gmail.com"
 RESUME = "Vamsidhar_Reddy_Eraganeni_Resume.pdf"
 URL = "https://vamsireddysup.github.io"
 e = html.escape
+import hashlib
+CSSV = hashlib.md5((Path(__file__).parent / "style.css").read_bytes()).hexdigest()[:8]  # cache-bust: browsers keep style.css for 10 minutes
 
 # ---------- the die: every block is a project (12 x 12 grid units) ----------
 BLOCKS = [
@@ -233,7 +235,7 @@ def head(title, desc, path, root):
 <meta property="og:image" content="{URL}/img/headshot.jpg">
 <link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
 {FONT}
-<link rel="stylesheet" href="{root}style.css">
+<link rel="stylesheet" href="{root}style.css?v={CSSV}">
 </head>
 <body>
 <header class="top band"><a class="me" href="{root}index.html">{minidie('pcie', 26)}<span>Vamsidhar Reddy Eraganeni</span></a>
