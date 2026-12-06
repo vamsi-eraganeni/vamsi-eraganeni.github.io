@@ -25,7 +25,7 @@
 <div><p class="kicker">M.S. ECE, Portland State University<br>December 2026</p><h1><span>Vamsidhar Reddy</span> <span>Eraganeni</span></h1></div></div>
 <p class="role">ASIC/SoC Design Verification and Silicon Validation</p>
 <p class="lede">I built UVM testbenches at Portland State and validated DDR3/DDR4 memory at Tata Elxsi.</p>
-<div class="links"><a class="btn dark" href="Vamsidhar_Reddy_Eraganeni_Resume.pdf" download>Download resume</a><a class="btn line" href="mailto:vamsi.eraganeni@gmail.com">Email me</a><a class="lab-link" href="#handoff">Try the DDR lab <span aria-hidden="true">↓</span></a></div>
+<div class="links"><a class="btn dark" href="Vamsidhar_Reddy_Eraganeni_Resume.pdf" download>Download resume</a><a class="btn line" href="mailto:vamsi.eraganeni@gmail.com">Email me</a></div>
 </div>
 <figure class="chip"><nav class="die" id="chip-map" tabindex="-1" aria-label="Chip map"><div class="core"><a class="blk" href="projects/pcie.html" aria-label="PCIe Transaction Layer"
             data-preview="I built a UVM testbench to follow memory transactions across the AXI4 and PCIe interfaces." style="grid-column:1/span 7;grid-row:1/span 5;--c:#0a5cff;--t:#ffffff">
@@ -45,27 +45,6 @@
 <figcaption id="cap">Select a block to explore my work.</figcaption></figure>
 </section>
 
-<section class="band lab-section" id="handoff" aria-labelledby="handoff-title">
-<div class="lab-layout">
-<div class="lab-intro"><p class="eyebrow">DDR lab / Design verification</p>
-<h2 id="handoff-title">A word came back wrong.</h2>
-<p>The test wrote <code>0xA5</code> and read back <code>0xA1</code>. Where would you look first?</p>
-<small>Illustrative test case</small></div>
-<div class="instrument" hidden data-lab="handoff">
-<div class="rail"><button type="button" data-side="bench" aria-pressed="true">At the bench</button><button type="button" data-side="sim" aria-pressed="false">In simulation</button></div>
-<div class="screen"><div class="selectors"><label>Test address <select data-address><option>0x1000</option><option>0x1004</option></select></label>
-<label>Write pattern <select data-pattern><option value="165">0xA5</option><option value="90">0x5A</option><option value="255">0xFF</option><option value="4">0x04</option></select></label></div>
-<div data-bench><div class="bytes"><div><small>Expected</small><b data-expected>0xA5</b></div><div><small>Read back</small><b data-observed>0xA1</b></div></div>
-<p class="prompt">Pick a bit to compare the write and read.</p><div class="bits" aria-label="Select a data bit"></div><p class="readout" data-bitnote aria-live="polite"></p>
-<button type="button" class="action" data-transfer>Carry case into simulation →</button></div>
-<div data-sim hidden><div class="case-line"><small>Directed test</small><code data-case></code></div>
-<p class="prompt">Move the probe along the transaction.</p>
-<div class="probes" aria-label="Probe position"><button type="button" data-probe="0">Write input</button><button type="button" data-probe="1">Memory return</button><button type="button" data-probe="2">Scoreboard</button></div>
-<p class="readout" data-probenote aria-live="polite"></p>
-<button type="button" class="action" data-return>← Change bench stimulus</button></div></div></div></div>
-<noscript><p>At address 0x1000 the example reads back bit 2 low. Carrying the address, pattern and observed value into a directed test lets the checker compare the same transaction.</p></noscript>
-</section>
-<script defer src="labs/handoff.js"></script>
 <section class="band work-index" id="projects">
 <h2>Explore my work</h2>
 <ul class="entries"><li><a href="projects/pcie.html" class="entry" style="--c:#0a5cff">
