@@ -236,18 +236,18 @@ FBY = {p["slug"]: p for p in FEATURED}
 
 MORE = [
   ("Design", [
-    ("FP4 Systolic Array AI Accelerator", "4x4 FP4 E2M1 array with FP32 accumulation and AXI4-Lite and AXI4-Stream ports. Matched a Python model in Verilator and went through OpenLane on Sky130 to a DRC/LVS-clean layout.", None),
-    ("Five-Stage Pipelined RISC-V Processor", "RV32I core with forwarding, hazard detection and 2-bit branch prediction.", None),
-    ("AXI4 DMA Controller", "Memory-to-memory DMA with 4 KB boundary splitting, verified with random bursts and injected AXI errors.", None),
+    ("FP4 Systolic Array AI Accelerator", "4x4 weight-stationary array for FP4 E2M1 matrix multiply with FP32 accumulation, AXI4-Lite control and AXI4-Stream data. Matched a Python model in Verilator and reached a DRC/LVS-clean Sky130 layout in OpenLane.", None),
+    ("Five-Stage Pipelined RISC-V Processor", "RV32I core with forwarding, hazard detection, stalls, flushes and 2-bit branch prediction. Checked with directed assembly programs, comparing CPI and prediction accuracy across workloads.", None),
+    ("AXI4 DMA Controller", "64-bit AXI4 memory-to-memory DMA with 4 KB boundary splitting and backpressure handling. Self-checking testbench with random bursts, partial transfers and injected AXI response errors.", None),
   ]),
   ("DFT and test", [
-    ("Hierarchical DFT with Siemens Tessent", "MBIST over IJTAG, EDT, OCCs and wrapper chains, with block patterns retargeted to the top level.", None),
-    ("Scan ATPG Coverage Closure", "A second EDT channel took stuck-at coverage from 96.62% to 99.79%, and observe points behind a test-mode mux reached faults that were untestable before.", None),
-    ("JTAG TAP Controller on Raspberry Pi", "Python model of the IEEE 1149.1 TAP driven from GPIO, with chain lengths measured up to 1,000 bits.", None),
+    ("Hierarchical DFT with Siemens Tessent", "MBIST over IJTAG, EDT compression, OCCs and wrapper chains on a lab core. The block was reused 4 times at the top level, with its ATPG patterns retargeted instead of regenerated.", None),
+    ("Scan ATPG Coverage Closure", "Stuck-at and transition patterns checked in QuestaSim. A second EDT channel took stuck-at coverage from 96.62% to 99.79%, and observe points reached faults that were untestable before.", None),
+    ("JTAG TAP Controller on Raspberry Pi", "Python model of the IEEE 1149.1 TAP state machine, driven from GPIO pins, that shifts IR and DR. Measured scan chain lengths correctly up to 1,000 bits.", None),
   ]),
   ("Verification and architecture", [
-    ("I2C Master Verification", "Layered SystemVerilog testbench for an FSM-based I2C master, run at 100 kHz, 400 kHz and 1 MHz, with SVA for ACK errors and full FSM state coverage.", None),
-    ("Perceptron Branch Predictor", "Added a perceptron predictor to SimpleScalar in C and compared it with the bimodal, 2-level and combined predictors on SPEC benchmarks. It had the lowest misprediction rate on most of them.", None),
+    ("I2C Master Verification", "Layered SystemVerilog testbench for an FSM-based I2C master, run at 100 kHz, 400 kHz and 1 MHz with SVA for ACK errors. Full FSM state coverage with no scoreboard mismatches.", None),
+    ("Perceptron Branch Predictor", "SimpleScalar predictor in C, trained on global branch history and compared with the bimodal, 2-level and combined predictors on SPEC benchmarks. Lowest misprediction rate on most of them, with the lead growing at longer histories.", None),
     ("MIPS-Lite Pipeline Simulator", "Cycle-accurate C simulator of an 18-instruction, 5-stage pipeline with forwarding and load-use stalls. Forwarding brought CPI down to 1.01.", None),
   ]),
 ]
