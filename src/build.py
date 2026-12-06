@@ -563,12 +563,61 @@ def project(p, nxt):
 FAV = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 14 14"><rect x="-1" y="-1" width="14" height="14" rx="1.5" fill="#111318"/>'
        + "".join(f'<rect x="{b["x"]+0.2}" y="{b["y"]+0.2}" width="{b["w"]-0.4}" height="{b["h"]-0.4}" fill="{b["c"]}"/>' for b in BLOCKS) + "</svg>")
 
+
+# ---------- hero/About drafts for the owner to compare (unlinked, noindex; delete after he picks) ----------
+KICK_NOW = '<p class="kicker">M.S. ECE @ Portland State University, Dec 2026<br>Ex-Tata Elxsi</p>'
+ROLE_NOW = '<p class="role">Seeking Full-Time ASIC/SoC Design Verification and Silicon Validation Roles</p>'
+EXP_NOW = '<div><dt>Experience</dt><dd>1 year of post-silicon DDR3/DDR4 validation at Tata Elxsi</dd></div>\n'
+LOOK_NOW = '<div><dt>Looking for</dt><dd>Full-time design verification, silicon validation or RTL roles in the US</dd></div>'
+LOOK_DV = '<div><dt>Looking for</dt><dd>Full-time design verification or silicon validation roles in the US</dd></div>'
+def prose(*ps): return '<div class="prose">\n' + "\n".join(f"<p>{x}</p>" for x in ps) + "\n</div>"
+VARIANTS = [
+  ("a", "A. Live now (LinkedIn wording)", {}),
+  ("b", "B. Role first + both sides (my pick)", {
+     KICK_NOW: '<p class="kicker">M.S. ECE, Portland State University<br>December 2026</p>',
+     ROLE_NOW: '<p class="role">ASIC/SoC Design Verification Engineer</p><p class="lede">Pre-silicon verification with UVM, SVA and formal, plus a year of post-silicon DDR validation at Tata Elxsi.</p>',
+     EXP_NOW: '', LOOK_NOW: LOOK_DV,
+     "ABOUT": prose("I've seen bugs from both sides. At Tata Elxsi I found them on silicon, and the ones I could reproduce went back to the pre-silicon DV team as directed tests.",
+                    "During my M.S. at Portland State I moved to that side, catching bugs in simulation and formal before they reach a chip. Before Tata Elxsi I did UVM work at Vyorius and Maven Silicon.")}),
+  ("c", "C. LinkedIn wording, repeats removed", {
+     KICK_NOW: '<p class="kicker">M.S. ECE @ Portland State University<br>Dec 2026</p>',
+     EXP_NOW: '', LOOK_NOW: LOOK_DV,
+     "ABOUT": prose("Spent a year at Tata Elxsi doing post-silicon validation on DDR3/DDR4. Before that, UVM work at Maven Silicon and Vyorius.",
+                    "At Portland State I focused on pre-silicon verification: UVM, assertions, formal and emulation.")}),
+  ("d", "D. LinkedIn-style pipe headline", {
+     KICK_NOW: '<p class="kicker">M.S. ECE, Portland State University<br>December 2026</p>',
+     ROLE_NOW: '<p class="role">Design Verification Engineer | Silicon Validation | Ex-Tata Elxsi</p>',
+     EXP_NOW: '', LOOK_NOW: LOOK_DV,
+     "ABOUT": prose("Design verification engineer with a year of post-silicon DDR3/DDR4 validation at Tata Elxsi and an M.S. ECE from Portland State.",
+                    "I work mostly in UVM, SVA and formal, and I'm looking for full-time DV or silicon validation roles in the US.")}),
+]
+def variant_pages(home):
+    out = {}
+    i0 = home.index('<div class="prose">'); i1 = home.index('</div>', i0) + 6
+    for key, label, reps in VARIANTS:
+        h = home
+        for a, b in reps.items():
+            if a == "ABOUT":
+                h = h[:i0] + b + h[i1:] if h is home else h[:h.index('<div class="prose">')] + b + h[h.index('</div>', h.index('<div class="prose">')) + 6:]
+            else:
+                assert a in h, a; h = h.replace(a, b)
+        nav = "".join(f'<a href="preview-{k}.html" style="padding:8px 12px;border-radius:99px;text-decoration:none;font-weight:700;{"background:#ffb400;color:#111318" if k == key else "color:#fff"}">{k.upper()}</a>' for k, _, _ in VARIANTS)
+        bar = (f'<div style="position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:50;background:#111318;color:#fff;border-radius:99px;'
+               f'padding:6px 8px 6px 18px;display:flex;align-items:center;gap:6px;box-shadow:0 8px 24px rgba(0,0,0,.3);font:600 14px Figtree,sans-serif;white-space:nowrap">'
+               f'<span class="pvlabel" style="margin-right:8px">{e(label)}</span>{nav}</div><style>@media(max-width:600px){{.pvlabel{{display:none}}}}</style>')
+        h = h.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex">', 1).replace('</body>', bar + '\n</body>', 1)
+        out[key] = h
+    return out
+
 def main():
     if OUT.exists():
         shutil.rmtree(OUT)
     (OUT / "projects").mkdir(parents=True)
     (OUT / "img").mkdir()
-    (OUT / "index.html").write_text(index())
+    home = index()
+    (OUT / "index.html").write_text(home)
+    for k, h in variant_pages(home).items():
+        (OUT / f"preview-{k}.html").write_text(h)
     for i, s in enumerate(ORDER):
         (OUT / "projects" / f"{s}.html").write_text(project(FBY[s], FBY[ORDER[(i + 1) % len(ORDER)]]))
     shutil.copy(HERE / "style.css", OUT / "style.css")
