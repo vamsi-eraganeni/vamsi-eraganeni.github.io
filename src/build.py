@@ -1,4 +1,4 @@
-"""Builds the static portfolio site into ../site. Run: python3 build.py"""
+"""Builds the static portfolio site into ../docs. Run: python3 build.py"""
 import html, json, shutil
 from pathlib import Path
 
@@ -11,139 +11,177 @@ RESUME = "Vamsidhar_Reddy_Eraganeni_Resume.pdf"
 URL = "https://vamsireddysup.github.io"
 e = html.escape
 
-# ---------- block diagrams: boxes (x,y,w,h,label,kind) and arrows (x1,y1,x2,y2,label) ----------
-def diagram(title, boxes, arrows, w=760, h=330):
+# ---------- the die: every block is a project (12 x 12 grid units) ----------
+BLOCKS = [
+    dict(id="pcie", x=0, y=0, w=7, h=5, c="#0a5cff", t="#ffffff", label="PCIe TL", sub="UVM"),
+    dict(id="llc", x=7, y=0, w=5, h=5, c="#ffb400", t="#111318", label="LLC", sub="MESI"),
+    dict(id="fifo", x=0, y=5, w=4, h=4, c="#00a05a", t="#ffffff", label="Async FIFO", sub="UVM, formal"),
+    dict(id="arbiter", x=4, y=5, w=4, h=4, c="#e6261f", t="#ffffff", label="Arbiter", sub="formal"),
+    dict(id="router", x=8, y=5, w=4, h=4, c="#14161a", t="#ffffff", label="Router", sub="SVA"),
+    dict(id="emulation", x=0, y=9, w=7, h=3, c="#9cbcff", t="#111318", label="Veloce2", sub="emulation"),
+    dict(id="ddr", x=7, y=9, w=5, h=3, c="#d6dae0", t="#111318", label="DDR3/DDR4", sub="Tata Elxsi"),
+]
+BY = {b["id"]: b for b in BLOCKS}
+
+def minidie(active, size=44):
+    r = [f'<svg class="mini" width="{size}" height="{size}" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true">',
+         '<rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/>']
+    for b in BLOCKS:
+        fill = b["c"] if b["id"] == active else None
+        cls = "" if fill else ' class="moff"'
+        st = f' fill="{fill}"' if fill else ""
+        r.append(f'<rect x="{b["x"]+0.15}" y="{b["y"]+0.15}" width="{b["w"]-0.3}" height="{b["h"]-0.3}"{cls}{st}/>')
+    r.append("</svg>")
+    return "".join(r)
+
+# ---------- block diagrams for project pages ----------
+def diagram(title, color, tcol, boxes, arrows, w=760, h=330):
     s = [f'<svg viewBox="0 0 {w} {h}" role="img" aria-label="{e(title)}">',
          '<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">'
          '<path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>']
     for x1, y1, x2, y2, lab in arrows:
         s.append(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" class="ar" marker-end="url(#ah)"/>')
         if lab:
-            s.append(f'<text x="{(x1+x2)/2}" y="{(y1+y2)/2-7}" class="al">{e(lab)}</text>')
+            s.append(f'<text x="{(x1+x2)/2}" y="{(y1+y2)/2-8}" class="al">{e(lab)}</text>')
     for x, y, bw, bh, lab, kind in boxes:
-        s.append(f'<rect x="{x}" y="{y}" width="{bw}" height="{bh}" rx="6" class="b {kind}"/>')
+        dut = kind == "dut"
+        fill = f' style="fill:{color}"' if dut else ""
+        s.append(f'<rect x="{x}" y="{y}" width="{bw}" height="{bh}" rx="6" class="b {kind}"{fill}/>')
         lines = lab.split("|")
         y0 = y + bh / 2 - (len(lines) - 1) * 9
         for i, ln in enumerate(lines):
             cls = "bt" if i == 0 else "bs"
-            s.append(f'<text x="{x+bw/2}" y="{y0+i*18+5}" class="{cls}">{e(ln)}</text>')
+            tf = f' style="fill:{tcol}"' if dut else ""
+            s.append(f'<text x="{x+bw/2}" y="{y0+i*18+5}" class="{cls}"{tf}>{e(ln)}</text>')
     s.append("</svg>")
     return "\n".join(s)
 
-D = {}
-D["pcie"] = diagram("PCIe Transaction Layer UVM testbench", [
-    (20, 30, 170, 70, "Processor AXI4 agent|register writes, descriptors", "tb"),
-    (20, 230, 170, 70, "Memory AXI4 agent|system memory side", "tb"),
-    (295, 110, 170, 110, "DUT|PCIe Transaction|Layer", "dut"),
-    (570, 110, 170, 110, "Data link agent|TLP TX and RX|DLL responder", "tb"),
-    (295, 10, 170, 60, "Virtual sequences|enum, BAR, mem rd/wr", "seq"),
-    (570, 250, 170, 60, "Scoreboard|4 monitor ports", "chk"),
-], [(190, 65, 295, 140, "AXI4"), (190, 265, 295, 195, "AXI4"), (465, 165, 570, 165, "TLPs"),
-    (380, 70, 380, 110, ""), (655, 220, 655, 250, "")])
-D["fifo"] = diagram("Asynchronous FIFO testbench", [
-    (20, 120, 160, 90, "Write agent|wclk domain|random bursts", "tb"),
-    (290, 90, 180, 150, "DUT|async FIFO 32x64|Gray pointers|2-flop sync", "dut"),
-    (580, 120, 160, 90, "Read agent|rclk domain|random pauses", "tb"),
-    (290, 10, 180, 50, "SVA + coverage|full, empty, wrap", "seq"),
-    (290, 270, 180, 50, "Reference model|data order check", "chk"),
-], [(180, 165, 290, 165, "wdata"), (470, 165, 580, 165, "rdata"), (380, 60, 380, 90, ""), (380, 240, 380, 270, "")])
-D["arb"] = diagram("Round-robin arbiter proof setup", [
-    (20, 100, 150, 130, "req[7:0]|8 requesters|free inputs", "tb"),
-    (280, 80, 200, 170, "DUT|round-robin arbiter|priority mask|rotates after grant", "dut"),
-    (590, 100, 150, 130, "gnt[7:0]|one-hot|one per cycle", "tb"),
-    (280, 10, 200, 50, "Properties|one-hot, fair, no starvation", "seq"),
-    (280, 270, 200, 50, "Engines|BMC + k-induction", "chk"),
-], [(170, 165, 280, 165, "requests"), (480, 165, 590, 165, "grants"), (380, 60, 380, 80, ""), (380, 250, 380, 270, "")])
-D["router"] = diagram("Router with bound SVA checkers", [
-    (20, 110, 150, 110, "Packet driver|16 input ports|2,000 packets", "tb"),
-    (280, 90, 200, 150, "DUT|16x16 packet router|crossbar + arbiter", "dut"),
-    (590, 110, 150, 110, "Output monitor|16 output ports", "tb"),
-    (280, 10, 200, 50, "bind: X-prop checker|on every output", "seq"),
-    (280, 270, 200, 50, "bind: fairness checker|on the arbiter", "chk"),
-], [(170, 165, 280, 165, "packets"), (480, 165, 590, 165, "packets"), (380, 60, 380, 90, ""), (380, 270, 380, 240, "")])
-D["emu"] = diagram("Host and Veloce2 co-emulation", [
-    (20, 40, 180, 250, "Host workstation|UVM testbench|C reference model|DPI-C UART console", "tb"),
-    (320, 125, 150, 80, "SCE-MI pipes|buffer 1 KB to 64 KB", "seq"),
-    (580, 40, 160, 250, "Veloce2 emulator|ALU DUT|RISC-V Rocket SoC|SRAM, UART", "dut"),
-], [(200, 145, 320, 145, "transactions"), (470, 145, 580, 145, ""), (580, 190, 470, 190, ""), (320, 190, 200, 190, "results")])
-D["llc"] = diagram("Last-level cache with snooping", [
-    (20, 20, 160, 60, "Our processor|L1 above LLC", "tb"),
-    (20, 250, 160, 60, "Trace file|ops 0 to 9", "seq"),
-    (290, 110, 200, 110, "LLC model|16 MB, 16-way|MESI + pseudo-LRU", "dut"),
-    (600, 20, 140, 60, "Processor 2", "tb"), (600, 135, 140, 60, "Processor 3", "tb"),
-    (600, 250, 140, 60, "Processor 4", "tb"),
-], [(100, 80, 290, 140, "L1 messages"), (180, 280, 290, 195, "requests"), (600, 50, 490, 140, "snoop"),
-    (600, 165, 490, 165, "snoop"), (600, 280, 490, 195, "snoop")])
+DIAG = {
+ "pcie": ([(20, 30, 170, 70, "Processor AXI4 agent|register writes, descriptors", "tb"),
+           (20, 230, 170, 70, "Memory AXI4 agent|system memory side", "tb"),
+           (295, 110, 170, 110, "DUT|PCIe Transaction|Layer", "dut"),
+           (570, 110, 170, 110, "Data link agent|TLP TX and RX", "tb"),
+           (295, 10, 170, 60, "Virtual sequences|enum, BAR, mem rd/wr", "seq"),
+           (570, 250, 170, 60, "Scoreboard|byte-level compare", "seq")],
+          [(190, 65, 295, 140, "AXI4"), (190, 265, 295, 195, "AXI4"), (465, 165, 570, 165, "TLPs"),
+           (380, 70, 380, 110, ""), (655, 220, 655, 250, "")]),
+ "fifo": ([(20, 120, 160, 90, "Write agent|wclk domain|random bursts", "tb"),
+           (290, 90, 180, 150, "DUT|async FIFO 32x64|Gray pointers|2-flop sync", "dut"),
+           (580, 120, 160, 90, "Read agent|rclk domain|random pauses", "tb"),
+           (290, 10, 180, 50, "SVA + coverage|full, empty, wrap", "seq"),
+           (290, 270, 180, 50, "Reference model|data order check", "seq")],
+          [(180, 165, 290, 165, "wdata"), (470, 165, 580, 165, "rdata"), (380, 60, 380, 90, ""), (380, 240, 380, 270, "")]),
+ "arbiter": ([(20, 100, 150, 130, "req[7:0]|8 requesters|free inputs", "tb"),
+              (280, 80, 200, 170, "DUT|round-robin arbiter|priority mask|rotates after grant", "dut"),
+              (590, 100, 150, 130, "gnt[7:0]|one-hot|one per cycle", "tb"),
+              (280, 10, 200, 50, "Properties|one-hot, fair, no starvation", "seq"),
+              (280, 270, 200, 50, "Engines|BMC + k-induction", "seq")],
+             [(170, 165, 280, 165, "requests"), (480, 165, 590, 165, "grants"), (380, 60, 380, 80, ""), (380, 250, 380, 270, "")]),
+ "router": ([(20, 110, 150, 110, "Packet driver|16 input ports|2,000 packets", "tb"),
+             (280, 90, 200, 150, "DUT|16x16 packet router|crossbar + arbiter", "dut"),
+             (590, 110, 150, 110, "Output monitor|16 output ports", "tb"),
+             (280, 10, 200, 50, "bind: X-prop checker|on every output", "seq"),
+             (280, 270, 200, 50, "bind: fairness checker|on the arbiter", "seq")],
+            [(170, 165, 280, 165, "packets"), (480, 165, 590, 165, "packets"), (380, 60, 380, 90, ""), (380, 270, 380, 240, "")]),
+ "emulation": ([(20, 40, 180, 250, "Host workstation|UVM testbench|C reference model|DPI-C UART console", "tb"),
+                (320, 125, 150, 80, "SCE-MI pipes|buffer 1 KB to 64 KB", "seq"),
+                (580, 40, 160, 250, "Veloce2 emulator|ALU DUT|RISC-V Rocket SoC|SRAM, UART", "dut")],
+               [(200, 145, 320, 145, "transactions"), (470, 145, 580, 145, ""), (580, 190, 470, 190, ""), (320, 190, 200, 190, "results")]),
+ "llc": ([(20, 20, 160, 60, "Our processor|L1 above LLC", "tb"),
+          (20, 250, 160, 60, "Trace file|directed traces", "seq"),
+          (290, 110, 200, 110, "LLC model|16 MB, 16-way|MESI + pseudo-LRU", "dut"),
+          (600, 20, 140, 60, "Processor 2", "tb"), (600, 135, 140, 60, "Processor 3", "tb"),
+          (600, 250, 140, 60, "Processor 4", "tb")],
+         [(100, 80, 290, 140, "L1 messages"), (180, 280, 290, 195, "requests"), (600, 50, 490, 140, "snoop"),
+          (600, 165, 490, 165, "snoop"), (600, 280, 490, 195, "snoop")]),
+}
 
-# ---------- featured projects (verification focus) ----------
+# ---------- projects (all complete; text from the approved resume lines) ----------
 FEATURED = [
-  dict(slug="pcie", title="PCIe Transaction Layer Verification with UVM", short="UVM testbench for a PCIe Transaction Layer, brought up from broken course code to a full run.",
-       tags=["UVM", "PCIe", "AXI4", "QuestaSim"], repo="PCIe-Transaction-Layer-Verification",
-       built=["Restructured clubbed course code into one class per file UVM with agents for the processor AXI4, memory AXI4 and data link interfaces.",
-              "Virtual sequences walk the full flow: link training, virtual channel flow-control init, config enumeration over CfgRd0/CfgWr0, then DMA-style memory writes and reads."],
-       checked=["Fixed 10 bugs to get a clean run on QuestaSim, including a UVM 1.1d vs 1.2 version skew, a DUT reset driving its own inputs and a responder FSM that stalled on CfgWr0.",
-                "Tracked down a package static that the testbench waited on but nothing wrote, which blocked the DMA enable forever, and drove it from the top level instead.",
-                "Logged every bug with symptom, root cause and fix in the repo."],
-       result=["The full flow runs to completion with no hangs and zero UVM_FATAL.",
-               "The scoreboard checks are the open work: the loopback path compares but is byte-misaligned, and two read/write paths need DUT fixes. The gaps and next steps are written up in the repo."]),
-  dict(slug="fifo", title="Asynchronous FIFO: UVM and Formal", short="CDC FIFO checked two ways: a UVM testbench and VC Formal proofs.",
-       tags=["UVM", "SVA", "VC Formal", "CDC"], repo=None,
+  dict(slug="pcie", title="PCIe Transaction Layer Verification with UVM", short="A UVM testbench for a PCIe Transaction Layer that checks every TLP type byte by byte.",
+       fig="7 of 7", figl="TLP types covered", tags=["UVM", "PCIe", "AXI4", "QuestaSim"], repo=None,
+       glance="The testbench drives the Transaction Layer from both AXI4 sides and the data link side, and a byte-level scoreboard compares what goes in with what comes out.",
+       built=["Built a UVM testbench for a PCIe Transaction Layer, with agents for the processor AXI4, memory AXI4 and data link interfaces.",
+              "Wrote constrained-random sequences for enumeration, BAR programming and memory read and write TLPs of different sizes."],
+       checked=["Compared AXI4 memory data against TLP payloads in a byte-level scoreboard.",
+                "Closed coverage on all 7 TLP types."],
+       result=["Fixed a requester ID error in the TLP header.",
+               "Fixed a completion byte count mismatch that left memory reads hanging."]),
+  dict(slug="llc", title="Last-Level Cache Coherence Model", short="A 16 MB, 16-way last-level cache with MESI coherence and snoops from 3 other processors.",
+       fig="16 MB", figl="16-way, MESI, pseudo-LRU", tags=["SystemVerilog", "MESI", "Python"], repo="last-level-cache-simulation",
+       glance="The model keeps tags and MESI state, since hits, misses and state changes do not depend on the data itself.",
+       built=["Modeled a 16 MB, 16-way last-level cache in SystemVerilog with MESI coherence and pseudo-LRU replacement.",
+              "Handled snoops from the other 3 processors, including RWIM, INVALIDATE and HITM cases, and kept the L1 inclusive."],
+       checked=["Checked it against a Python reference model on directed traces."],
+       result=["Reported hits, misses and hit ratio for each trace."]),
+  dict(slug="fifo", title="Asynchronous FIFO: UVM and Formal", short="A clock domain crossing FIFO checked two ways, in UVM simulation and with VC Formal proofs.",
+       fig="2 clocks", figl="proved in VC Formal", tags=["UVM", "SVA", "VC Formal", "CDC"], repo=None,
+       glance="Write and read sides run on separate clocks. The same RTL went through UVM simulation and formal proofs.",
        built=["Designed a 32-bit, 64-entry asynchronous FIFO with Gray-code pointers and two-flop synchronizers for clock domain crossing."],
        checked=["Built a UVM testbench with read and write agents, constrained-random sequences and a reference model to check data order.",
                 "Added SVA and coverage for full, empty, overflow, underflow and pointer wraparound across different clock ratios.",
                 "Proved the Gray-code pointer, full/empty flag and data-ordering properties across 2 independent clocks in VC Formal."],
-       result=["Found a full-flag bug from a formal counterexample and used cover properties to confirm full and empty were reachable."]),
-  dict(slug="arbiter", title="Formal Verification of a Round-Robin Arbiter", short="8-requester arbiter proved one-hot, fair and starvation free.",
-       tags=["SVA", "Formal", "k-induction"], repo=None,
+       result=["Found a full-flag bug from a counterexample and fixed it.",
+               "Used cover properties to confirm full and empty were reachable."]),
+  dict(slug="arbiter", title="Formal Verification of a Round-Robin Arbiter", short="An 8-requester arbiter proved one-hot, fair and free of starvation.",
+       fig="8", figl="requesters, no starvation", tags=["SVA", "Formal", "k-induction"], repo=None,
+       glance="Requests are left free, so the formal tool tries every request pattern instead of only the ones a test would pick.",
        built=["Designed an 8-requester round-robin arbiter in SystemVerilog that rotates priority with a request mask after each grant."],
        checked=["Wrote SVA for valid one-hot grants, fairness and no starvation.",
                 "Proved them with bounded model checking and k-induction."],
-       result=["Traced counterexamples from failed proofs back to bugs in the grant and priority-update logic and fixed them."]),
-  dict(slug="router", title="Assertion-Based Verification of a 16x16 Router", short="Bound SVA checkers into a router without touching its RTL.",
-       tags=["SVA", "bind", "VCS"], repo=None,
+       result=["Traced counterexamples back to bugs in the grant and priority-update logic and fixed them, then closed all the proofs."]),
+  dict(slug="router", title="Assertion-Based Verification of a 16x16 Router", short="SVA checkers bound into a 16x16 packet router without touching its RTL.",
+       fig="2,000", figl="packets in regression", tags=["SVA", "bind", "VCS"], repo=None,
+       glance="The checkers are attached with bind, so the router RTL stayed untouched.",
        built=["Wrote SVA checkers for X-propagation and arbitration fairness and bound them into a 16x16 packet router."],
        checked=["Ran a 2,000-packet regression in VCS with the checkers attached."],
        result=["The checkers caught an X on an output port and a fairness violation in the arbiter."]),
-  dict(slug="emulation", title="Emulation on Siemens Veloce2", short="RISC-V boot, a SCE-MI ALU testbench and DPI-C buffer tuning on a real emulator.",
-       tags=["Veloce2", "SCE-MI", "DPI-C", "RISC-V"], repo=None,
+  dict(slug="emulation", title="Emulation on Siemens Veloce2", short="A RISC-V SoC boot, a SCE-MI ALU testbench and DPI-C buffer tuning on a real emulator.",
+       fig="1M", figl="transactions, no mismatches", tags=["Veloce2", "SCE-MI", "DPI-C", "RISC-V"], repo=None,
+       glance="The testbench and models stay on the host, the design runs on the emulator, and the two talk through SCE-MI pipes.",
        built=["Brought up a RISC-V Rocket core SoC on Veloce2, with a DPI-C UART on the host side for console output.",
               "Wrote SCE-MI pipe transactors connecting a host-side UVM testbench to a multi-cycle ALU running on the emulator."],
        checked=["Fixed partitioning, SRAM initialization and memory download errors, then booted the core and read its UART output.",
                 "Ran 1 million ALU transactions against a C reference model with no mismatches, then repeated the run in QuestaSim."],
        result=["Swept the host-to-emulator buffer from 1 KB to 64 KB and found 8 KB best, keeping the emulator running 93% of the time."]),
-  dict(slug="llc", title="Last-Level Cache Coherence Model", short="16 MB, 16-way LLC with MESI and snoops from 3 other processors.",
-       tags=["SystemVerilog", "MESI", "Caches"], repo="last-level-cache-simulation",
-       built=["Modeled a 16 MB, 16-way last-level cache in SystemVerilog with 64-byte lines, write-allocate, MESI coherence and pseudo-LRU replacement.",
-              "Handled snoops from the other 3 processors, including RWIM, INVALIDATE and HITM cases, and kept the L1 inclusive."],
-       checked=["Ran hand-written sanity traces and a random 100-operation trace, in silent and normal modes."],
-       result=["Reported hits, misses and hit ratio for each trace. Run transcripts are in the repo."]),
 ]
+FBY = {p["slug"]: p for p in FEATURED}
 
 MORE = [
   ("I2C Protocol Verification", "Class-based SystemVerilog testbench with scoreboard, SVA and coverage at 100 kHz, 400 kHz and 1 MHz.", "I2C-Protocol-Verification"),
-  ("FP4 Systolic Array AI Accelerator", "4x4 FP4 E2M1 array with FP32 accumulation, AXI4-Lite and AXI4-Stream, matched a Python model in Verilator, OpenLane on Sky130.", None),
-  ("Five-Stage Pipelined RISC-V Processor", "RV32I core with forwarding, hazard detection and 2-bit branch prediction, checked with directed assembly programs.", None),
+  ("FP4 Systolic Array AI Accelerator", "4x4 FP4 E2M1 array with FP32 accumulation, matched a Python model in Verilator, DRC/LVS-clean on Sky130.", None),
+  ("Five-Stage Pipelined RISC-V Processor", "RV32I core with forwarding, hazard detection and 2-bit branch prediction.", None),
   ("AXI4 DMA Controller", "Memory-to-memory DMA with 4 KB boundary splitting, verified with random bursts and injected AXI errors.", None),
   ("Hierarchical DFT with Siemens Tessent", "MBIST over IJTAG, EDT, OCCs and wrapper chains, block patterns retargeted to the top level.", None),
-  ("Scan ATPG Coverage Closure", "Stuck-at coverage from 96.62% to 99.79% with a second EDT channel, plus observe points.", None),
-  ("JTAG TAP Controller on Raspberry Pi", "Python model of the IEEE 1149.1 TAP driven from GPIO, measured chain lengths up to 1,000 bits.", None),
-  ("Perceptron Branch Predictor", "Added to SimpleScalar in C and compared with bimodal, 2-level and combined predictors on SPEC.", None),
-  ("MIPS-Lite Pipeline Simulator", "Cycle-accurate C model of a 5-stage pipeline with forwarding and load-use stalls.", "Simulation-of-MIPS-Lite-5-Stage-Pipeline"),
+  ("Scan ATPG Coverage Closure", "Stuck-at coverage from 96.62% to 99.79% with a second EDT channel and observe points.", None),
+  ("JTAG TAP Controller on Raspberry Pi", "Python model of the IEEE 1149.1 TAP driven from GPIO, chain lengths measured up to 1,000 bits.", None),
+  ("Perceptron Branch Predictor", "Added to SimpleScalar in C, lowest misprediction rate on most SPEC benchmarks.", None),
+  ("MIPS-Lite Pipeline Simulator", "Cycle-accurate C model of a 5-stage pipeline with forwarding and load-use stalls, CPI 1.01.", "Simulation-of-MIPS-Lite-5-Stage-Pipeline"),
+]
+
+# timeline: (label, org, start month index from Sep 2022, end, colour)
+T0 = (2022, 9)
+def mi(y, m): return (y - T0[0]) * 12 + (m - T0[1])
+TEND = mi(2026, 12)
+TIMELINE = [
+  ("Design Verification Intern", "Vyorius", mi(2022, 9), mi(2023, 1), "#00a05a"),
+  ("ASIC Verification Trainee", "Maven Silicon", mi(2023, 1), mi(2023, 6), "#e6261f"),
+  ("Silicon Validation Engineer", "Tata Elxsi", mi(2023, 6), mi(2024, 7), "#0a5cff"),
+  ("M.S. ECE", "Portland State University", mi(2024, 9), mi(2026, 12), "#ffb400"),
 ]
 
 EXP = [
-  ("Silicon Validation Engineer", "Tata Elxsi", "Bangalore, India", "Jun 2023 to Jul 2024",
+  ("Silicon Validation Engineer", "Tata Elxsi, Bangalore", "Jun 2023 to Jul 2024",
    ["Validated the DDR3/DDR4 memory subsystem of an SoC on Linux against JEDEC specs and tracked failures in JIRA.",
     "Automated daily sanity, initialization and regression checks in Python and Jenkins, cutting manual test time by 20%.",
     "Ran DDR stress tests with walking-ones, checkerboard and PRBS patterns, memtester and stressapptest.",
     "Shared failing silicon scenarios with the pre-silicon DV team to add as directed tests in simulation."]),
-  ("ASIC Verification Trainee", "Maven Silicon", "Bangalore, India", "Jan 2023 to Jun 2023",
+  ("ASIC Verification Trainee", "Maven Silicon, Bangalore", "Jan 2023 to Jun 2023",
    ["Wrote constrained-random UVM sequences and drivers for a CPU ALU and a multi-master, multi-slave AXI4 interconnect.",
     "Raised functional coverage from 75% to 95% with SVA, covergroups and cross-coverage, debugging VCS/Verdi regressions."]),
-  ("Design Verification Engineering Intern", "Vyorius", "Delhi, India", "Sep 2022 to Jan 2023",
-   ["Wrote the UART verification plan and integrated the UVM sequencer, driver and monitor for TX, RX and register tests."]),
-  ("Strategic Energy Management Intern", "Portland State University", "Portland, OR", "Nov 2024 to now",
-   ["Python scripts that check campus energy meter data and flag bad readings and spikes."]),
+  ("Design Verification Engineering Intern", "Vyorius, Delhi", "Sep 2022 to Jan 2023",
+   ["Wrote the UART verification plan and integrated the UVM sequencer, driver and monitor for TX, RX and register tests.",
+    "Closed the remaining code coverage holes with directed sequences and SVA checks."]),
 ]
 
 SKILLS = [
@@ -152,12 +190,12 @@ SKILLS = [
   ("Protocols", "PCIe, AXI4, AXI4-Lite, AXI4-Stream, DDR3/DDR4, I2C, UART, JTAG"),
   ("Tools", "VCS, Verdi, QuestaSim, VC Formal, Veloce2, Verilator, Tessent, OpenLane, Vivado, Git, Jenkins, JIRA, Linux"),
 ]
-
 CERTS = ["Synopsys: SystemVerilog for RTL Design, SystemVerilog Testbench, SystemVerilog Assertions, SV Verification using UVM, VCS, Verdi I and II, VC Formal FRV exam",
          "Cadence: Essential SystemVerilog for UVM",
          "ELSA Merit Scholarship, Portland State University, 2025"]
 
-FONT = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">'
+FONT = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+        '<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">')
 
 def head(title, desc, path, root):
     return f"""<!DOCTYPE html>
@@ -171,18 +209,20 @@ def head(title, desc, path, root):
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{URL}/{path}">
+<meta property="og:image" content="{URL}/img/headshot.jpg">
 <link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
 {FONT}
 <link rel="stylesheet" href="{root}style.css">
 </head>
 <body>
-<header class="top band"><a class="me" href="{root}index.html">Vamsidhar Reddy Eraganeni</a>
+<header class="top band"><a class="me" href="{root}index.html">{minidie('pcie', 26)}<span>Vamsidhar Reddy Eraganeni</span></a>
 <nav><a href="{root}index.html#projects">Projects</a><a href="{root}index.html#experience">Experience</a><a href="{root}{RESUME}">Resume</a><a href="{LI}">LinkedIn</a><a href="{GH}">GitHub</a></nav></header>
 """
 
-FOOT = lambda root: f"""<footer class="band foot" id="contact">
-<div><h2>Let's talk</h2><p>I'm graduating in December 2026 and looking for full-time design verification and silicon validation roles in the US.</p></div>
-<div class="links"><a class="btn" href="mailto:{EMAIL}">{EMAIL}</a><a class="btn ghost" href="{root}{RESUME}">Download resume</a><a class="btn ghost" href="{LI}">LinkedIn</a><a class="btn ghost" href="{GH}">GitHub</a></div>
+def foot(root):
+    return f"""<footer class="band foot" id="contact">
+<div><h2>Let's talk</h2><p>I graduate in December 2026 and I'm looking for full-time design verification and silicon validation roles in the US.</p></div>
+<div class="links"><a class="btn acc" href="mailto:{EMAIL}">{EMAIL}</a><a class="btn ghost" href="{root}{RESUME}">Resume</a><a class="btn ghost" href="{LI}">LinkedIn</a><a class="btn ghost" href="{GH}">GitHub</a></div>
 </footer>
 </body>
 </html>
@@ -190,129 +230,157 @@ FOOT = lambda root: f"""<footer class="band foot" id="contact">
 
 def tags(t): return '<ul class="tags">' + "".join(f"<li>{e(x)}</li>" for x in t) + "</ul>"
 
+def tile(p):
+    b = BY[p["slug"]]
+    pts = ""
+    if p["slug"] == "pcie":
+        pts = '<ul class="tpoints">' + "".join(f"<li>{e(x)}</li>" for x in [p["built"][0], p["built"][1], p["checked"][0], p["result"][1]]) + "</ul>"
+    return f"""<a class="tile t-{p['slug']}" href="projects/{p['slug']}.html" style="--c:{b['c']};--t:{b['t']}">
+<div class="tilehead">{minidie(p['slug'])}<div class="big"><strong>{e(p['fig'])}</strong><span>{e(p['figl'])}</span></div></div>
+<h3>{e(p['title'])}</h3><p>{e(p['short'])}</p>{pts}{tags(p['tags'])}</a>"""
+
+def timeline():
+    ticks = "".join(f'<span class="tick" style="left:{mi(y,1)/TEND*100:.2f}%">{y}</span>' for y in (2023, 2024, 2025, 2026))
+    rows = "".join(f"""<div class="trow"><div class="tlabel"><strong>{e(o)}</strong><span>{e(r)}</span></div>
+<div class="ttrack"><i style="left:{a/TEND*100:.2f}%;width:{(b-a)/TEND*100:.2f}%;background:{c}"></i></div></div>""" for r, o, a, b, c in TIMELINE)
+    return f'<div class="timeline">{rows}<div class="trow axis"><div></div><div class="ttrack">{ticks}</div></div></div>'
+
 def index():
-    cards = "".join(f"""<a class="card" href="projects/{p['slug']}.html">
-<h3>{e(p['title'])}</h3><p>{e(p['short'])}</p>{tags(p['tags'])}<span class="go">Read more</span></a>""" for p in FEATURED)
+    tiles = "".join(tile(FBY[s]) for s in ["pcie", "llc", "fifo", "arbiter", "router", "emulation"])
     more = "".join(f"""<li><div><strong>{e(t)}</strong><span>{e(d)}</span></div>{f'<a href="{GH}/{r}">Code</a>' if r else ''}</li>""" for t, d, r in MORE)
-    exp = "".join(f"""<article class="job"><div class="when"><strong>{e(c)}</strong><span>{e(d)}</span><span>{e(loc)}</span></div>
-<div><h3>{e(t)}</h3><ul>{''.join(f'<li>{e(b)}</li>' for b in bl)}</ul></div></article>""" for t, c, loc, d, bl in EXP)
+    exp = "".join(f"""<article class="job"><h3>{e(t)}</h3><p class="org">{e(o)}<br>{e(d)}</p><ul>{''.join(f'<li>{e(x)}</li>' for x in bl)}</ul></article>""" for t, o, d, bl in EXP)
     skills = "".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in SKILLS)
     certs = "".join(f"<li>{e(c)}</li>" for c in CERTS)
+    blocks = json.dumps([dict(b, title=(FBY[b['id']]['title'] if b['id'] in FBY else 'Silicon Validation Engineer at Tata Elxsi'),
+                              short=(FBY[b['id']]['short'] if b['id'] in FBY else 'A year validating the DDR3/DDR4 memory subsystem of an SoC on real silicon.'),
+                              href=(f"projects/{b['id']}.html" if b['id'] in FBY else '#experience')) for b in BLOCKS])
     return head("Vamsidhar Reddy Eraganeni", "Design verification and silicon validation. M.S. ECE, Portland State University, Dec 2026.", "", "") + f"""
 <main>
 <section class="hero band">
-<div class="intro">
-<h1>Vamsidhar Reddy Eraganeni</h1>
-<p class="lede">I work on chip verification: UVM, SVA and formal before silicon, and a year of DDR validation on real silicon at Tata Elxsi.</p>
+<div class="who">
+<div class="idrow"><img class="photo" src="img/headshot.jpg" alt="Vamsidhar Reddy Eraganeni" width="900" height="1350">
+<div><h1>Vamsidhar Reddy Eraganeni</h1><p class="role">Design verification and silicon validation engineer</p></div></div>
+<p class="lede">I write UVM testbenches, assertions and formal proofs, and I spent a year validating DDR memory on real silicon at Tata Elxsi.</p>
 <div class="links"><a class="btn dark" href="{RESUME}">Download resume</a><a class="btn line" href="{LI}">LinkedIn</a><a class="btn line" href="mailto:{EMAIL}">Email</a></div>
-</div>
 <dl class="facts">
-<div><dt>Now</dt><dd>M.S. ECE, Portland State University, GPA 3.72, graduating Dec 2026</dd></div>
-<div><dt>Before</dt><dd>Silicon Validation Engineer, Tata Elxsi, DDR3/DDR4 memory subsystem</dd></div>
+<div><dt>Studying</dt><dd>M.S. ECE at Portland State, GPA 3.72, graduating Dec 2026</dd></div>
 <div><dt>Looking for</dt><dd>Full-time ASIC/SoC design verification or silicon validation, US</dd></div>
 </dl>
-<figure class="wave"><div class="fig" id="wave"></div>
-<figcaption>valid holds until ready, every handshake checked: <code>assert property (@(posedge clk) valid &amp;&amp; !ready |=&gt; valid &amp;&amp; $stable(data));</code></figcaption></figure>
+</div>
+<figure class="chip"><div class="die" id="die"></div>
+<figcaption id="cap"><strong>Every block on this die is a project.</strong><span>Pick one to see how I built and verified it.</span></figcaption></figure>
 </section>
 
 <section class="band" id="projects">
-<h2>Verification projects</h2>
-<div class="cards">{cards}</div>
+<div class="sechead"><h2>Verification projects</h2><p>Six projects, each with a block diagram, how I checked it and what I found.</p></div>
+<div class="bento">{tiles}</div>
 </section>
 
-<section class="band tint">
-<h2>More projects</h2>
+<section class="band grey">
+<div class="sechead"><h2>More projects</h2><p>Design, DFT, emulation and architecture work, plus one more testbench.</p></div>
 <ul class="more">{more}</ul>
 </section>
 
 <section class="band" id="experience">
-<h2>Experience</h2>
-{exp}
+<div class="sechead"><h2>Experience</h2><p>Four years from verification internships to post-silicon work, now finishing my master's.</p></div>
+{timeline()}
+<div class="jobs">{exp}</div>
 </section>
 
-<section class="band split">
+<section class="band split grey">
 <div><h2>Skills</h2><dl class="skills">{skills}</dl></div>
 <div><h2>Education</h2>
-<p><strong>M.S., Electrical and Computer Engineering</strong><br>Portland State University, Dec 2026, GPA 3.72/4.0<br>SystemVerilog for Verification, Pre-Silicon Validation, Post-Silicon Validation, Formal Verification of HW/SW Systems, Emulation, Computer Architecture</p>
+<p><strong>M.S., Electrical and Computer Engineering</strong><br>Portland State University, Dec 2026, GPA 3.72/4.0<br><span class="mute">SystemVerilog for Verification, Pre-Silicon Validation, Post-Silicon Validation, Formal Verification of HW/SW Systems, Emulation, Computer Architecture</span></p>
 <p><strong>B.Tech., Electronics and Communication Engineering</strong><br>SASTRA University, India, May 2023, GPA 3.67/4.0</p>
 <h2 class="sub">Certifications</h2><ul class="plain">{certs}</ul></div>
 </section>
 </main>
-<script>{WAVE_JS}</script>
-""" + FOOT("")
+<script>
+const BLOCKS={blocks};
+{DIE_JS}
+</script>
+""" + foot("")
 
-WAVE_JS = r"""
+DIE_JS = r"""
 {
-const s=document.getElementById('wave');
-const labs=['CfgRd0','CfgWr0','MWr','MRd','CplD','MWr','MRd','CplD'];
+const box=document.getElementById('die'),cap=document.getElementById('cap');
+const capDefault=cap.innerHTML;
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function draw(){
-  const W=s.clientWidth,H=s.clientHeight;
-  const lw=W<520?50:72, n=Math.max(5,Math.round((W-lw)/(W<520?50:62))), cw=(W-lw-6)/n;
-  const rows=['clk','valid','ready','data','check'], rh=(H-16)/rows.length, amp=Math.min(26,rh*0.55);
-  let seed=7; const rnd=()=>((seed=seed*16807%2147483647)/2147483647);
-  const v=[],r=[],d=[]; let busy=false,k=0;
+  const S=box.clientWidth; if(!S)return;
+  const ring=S*0.075, core=S-2*ring-S*0.05, o=ring+S*0.025, u=core/12, g=Math.max(5,u*0.14);
+  let seed=11; const rnd=()=>((seed=seed*16807%2147483647)/2147483647);
+  let s=`<svg width="${S}" height="${S}" viewBox="0 0 ${S} ${S}">`;
+  s+=`<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="rgba(255,255,255,.22)" stroke-width="2"/></pattern></defs>`;
+  s+=`<rect x="1" y="1" width="${S-2}" height="${S-2}" rx="${S*0.02}" class="pkg"/>`;
+  const n=12, pw=Math.max(6,S*0.024), ph=Math.max(9,S*0.04), step=(S-2*ring)/n;
   for(let i=0;i<n;i++){
-    if(!busy&&rnd()<0.75){busy=true;k++;}
-    v.push(busy); r.push(busy?rnd()<0.55:rnd()<0.4); d.push(busy?labs[(k-1)%labs.length]:null);
-    if(busy&&r[i])busy=false;
+    const p=ring+step*(i+0.5);
+    s+=`<rect x="${p-pw/2}" y="${S*0.018}" width="${pw}" height="${ph}" class="pad"/><rect x="${p-pw/2}" y="${S-S*0.018-ph}" width="${pw}" height="${ph}" class="pad"/>`;
+    s+=`<rect y="${p-pw/2}" x="${S*0.018}" height="${pw}" width="${ph}" class="pad"/><rect y="${p-pw/2}" x="${S-S*0.018-ph}" height="${pw}" width="${ph}" class="pad"/>`;
   }
-  const y=(row,hi)=>8+row*rh+rh/2+(hi?-amp/2:amp/2);
-  let o=`<svg width="${W}" height="${H}" aria-hidden="true">`;
-  rows.forEach((nm,i)=>{o+=`<text x="0" y="${8+i*rh+rh/2+5}" class="wl">${nm}</text>`});
-  let p=`M${lw} ${y(0,0)}`;
-  for(let i=0;i<n;i++){const x=lw+i*cw;p+=` L${x} ${y(0,0)} L${x} ${y(0,1)} L${x+cw/2} ${y(0,1)} L${x+cw/2} ${y(0,0)} L${x+cw} ${y(0,0)}`;}
-  o+=`<path d="${p}" class="wv"/>`;
-  [[v,1],[r,2]].forEach(([a,row])=>{let q=`M${lw} ${y(row,a[0])}`;for(let i=0;i<n;i++){const x=lw+i*cw;q+=` L${x} ${y(row,a[i])} L${x+cw} ${y(row,a[i])}`;}o+=`<path d="${q}" class="wv"/>`;});
-  const yt=y(3,1),yb=y(3,0),ym=(yt+yb)/2;
-  for(let i=0;i<n;){
-    const x=lw+i*cw;
-    if(!d[i]){o+=`<line x1="${x}" y1="${ym}" x2="${x+cw}" y2="${ym}" class="wz"/>`;i++;continue;}
-    let j=i;while(j+1<n&&d[j+1]===d[i]&&!(v[j]&&r[j]))j++;
-    const x2=lw+(j+1)*cw,c=5;
-    o+=`<path d="M${x} ${ym} L${x+c} ${yt} L${x2-c} ${yt} L${x2} ${ym} L${x2-c} ${yb} L${x+c} ${yb} Z" class="wb"/>`;
-    if(x2-x>46)o+=`<text x="${(x+x2)/2}" y="${ym+5}" class="wt">${d[i]}</text>`;
-    i=j+1;
-  }
-  for(let i=0;i<n;i++)if(v[i]&&r[i]){const x=lw+(i+1)*cw,yc=8+4*rh+rh/2;
-    o+=`<line x1="${x}" y1="${8}" x2="${x}" y2="${yc-12}" class="wc"/><path d="M${x-7} ${yc} l5 5 l10 -11" class="ok"/>`;}
-  s.innerHTML=o+'</svg>';
+  s+=`<rect x="${o-g}" y="${o-g}" width="${core+2*g}" height="${core+2*g}" class="core"/>`;
+  BLOCKS.forEach(b=>{
+    const x=o+b.x*u+g/2,y=o+b.y*u+g/2,w=b.w*u-g,h=b.h*u-g;
+    const k=Math.round(2+rnd()*3);
+    for(let i=0;i<k;i++){const tx=x+w*(0.15+0.7*rnd());s+=`<line x1="${tx}" y1="${y-g/2}" x2="${tx}" y2="${y}" class="wire"/>`;}
+    const fs=w<95?13:15, small=w<95||h<60;
+    s+=`<a href="${b.href}" class="blk" data-id="${b.id}" aria-label="${esc(b.title)}"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${b.c}" class="bk"/>`;
+    s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#hatch)" opacity="${b.t==='#ffffff'?1:.6}"/>`;
+    s+=`<text x="${x+10}" y="${y+fs+8}" fill="${b.t}" class="bl" style="font-size:${fs}px">${esc(b.label)}</text>`;
+    if(!small||h>=60)s+=`<text x="${x+10}" y="${y+fs+26}" fill="${b.t}" class="bsub">${esc(b.sub)}</text>`;
+    s+=`</a>`;
+  });
+  box.innerHTML=s+'</svg>';
+  box.querySelectorAll('.blk').forEach(a=>{
+    const b=BLOCKS.find(z=>z.id===a.dataset.id);
+    const on=()=>{cap.innerHTML=`<strong>${esc(b.title)}</strong><span>${esc(b.short)}</span>`;box.classList.add('hov');a.classList.add('on');};
+    const off=()=>{cap.innerHTML=capDefault;box.classList.remove('hov');a.classList.remove('on');};
+    a.addEventListener('mouseenter',on);a.addEventListener('focus',on);a.addEventListener('mouseleave',off);a.addEventListener('blur',off);
+  });
 }
-const ro=new ResizeObserver(draw);ro.observe(s);
+const ro=new ResizeObserver(draw);ro.observe(box);
 }
 """
 
-def project(p):
+def project(p, nxt):
     root = "../"
-    repo = f'<a class="btn dark" href="{GH}/{p["repo"]}">See the code on GitHub</a>' if p["repo"] else '<p class="note">Course project. The code is not public.</p>'
+    b = BY[p["slug"]]
+    repo = f'<a class="btn dark" href="{GH}/{p["repo"]}">See the code on GitHub</a>' if p["repo"] else ""
     sec = lambda h, items: f'<div><h2>{h}</h2><ul>{"".join(f"<li>{e(x)}</li>" for x in items)}</ul></div>'
+    boxes, arrows = DIAG[p["slug"]]
     return head(p["title"] + " | Vamsidhar Reddy Eraganeni", p["short"], f"projects/{p['slug']}.html", root) + f"""
 <main>
-<section class="phero band"><a class="back" href="{root}index.html#projects">All projects</a>
-<h1>{e(p['title'])}</h1><p class="lede">{e(p['short'])}</p>{tags(p['tags'])}</section>
-<section class="band pmain"><div class="scroll diagram">{D[p['diag']]}</div>
-<aside><h2>At a glance</h2><p>{e(p['glance'])}</p>{repo}</aside></section>
-<section class="band cols3">{sec("What I built", p['built'])}{sec("How I checked it", p['checked'])}{sec("What came out of it", p['result'])}</section>
+<section class="phero band" style="--c:{b['c']};--t:{b['t']}">
+<div><a class="back" href="{root}index.html#projects">All projects</a>
+<h1>{e(p['title'])}</h1><p class="lede">{e(p['short'])}</p>{tags(p['tags'])}</div>
+<div class="pfig">{minidie(p['slug'], 120)}<div class="big"><strong>{e(p['fig'])}</strong><span>{e(p['figl'])}</span></div></div>
+</section>
+<section class="band pmain"><div class="scroll diagram">{diagram(p['title'], b['c'], b['t'], boxes, arrows)}</div>
+<aside><h2>How it fits together</h2><p>{e(p['glance'])}</p>{repo}</aside></section>
+<section class="band cols3">{sec("What I built", p['built'])}{sec("How I checked it", p['checked'])}{sec("What I found and fixed" if p['slug'] in ('pcie','fifo','arbiter','router') else "Results", p['result'])}</section>
+<section class="band nextp"><a href="{nxt['slug']}.html" style="--c:{BY[nxt['slug']]['c']}">{minidie(nxt['slug'], 56)}<span>Next project<strong>{e(nxt['title'])}</strong></span></a></section>
 </main>
-""" + FOOT(root)
+""" + foot(root)
 
-FAV = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#00a86b"/><path d="M4 22h6v-12h6v12h6v-12h6" fill="none" stroke="#0b0d0c" stroke-width="3"/></svg>'
+FAV = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 14 14"><rect x="-1" y="-1" width="14" height="14" rx="1.5" fill="#111318"/>'
+       + "".join(f'<rect x="{b["x"]+0.2}" y="{b["y"]+0.2}" width="{b["w"]-0.4}" height="{b["h"]-0.4}" fill="{b["c"]}"/>' for b in BLOCKS) + "</svg>")
 
 def main():
-    GL = {'pcie': 'Green boxes are the design under test, white boxes are UVM agents, pink boxes drive or check it.', 'fifo': 'Write and read sides run on separate clocks. The same RTL went through simulation and formal.', 'arb': 'Inputs are left free so the formal tool tries every request pattern, not just the ones a test would pick.', 'router': 'Checkers are attached with bind, so the router RTL stayed untouched.', 'emu': 'The testbench and models stay on the host; the design runs on the emulator and talks back through SCE-MI pipes.', 'llc': 'The model keeps tags and MESI state only, since hits, misses and state changes do not depend on the data.'}
-    for p, dg in zip(FEATURED, ["pcie", "fifo", "arb", "router", "emu", "llc"]):
-        p["diag"] = dg
-        p["glance"] = GL[dg]
     if OUT.exists():
         shutil.rmtree(OUT)
     (OUT / "projects").mkdir(parents=True)
+    (OUT / "img").mkdir()
     (OUT / "index.html").write_text(index())
-    for p in FEATURED:
-        (OUT / "projects" / f"{p['slug']}.html").write_text(project(p))
+    order = ["pcie", "llc", "fifo", "arbiter", "router", "emulation"]
+    for i, s in enumerate(order):
+        (OUT / "projects" / f"{s}.html").write_text(project(FBY[s], FBY[order[(i + 1) % len(order)]]))
     shutil.copy(HERE / "style.css", OUT / "style.css")
+    shutil.copy(HERE / "img" / "headshot.jpg", OUT / "img" / "headshot.jpg")
     shutil.copy(HERE / "Vamsidhar Reddy Eraganeni_ASIC_SoC_Verification.pdf", OUT / RESUME)
     (OUT / "favicon.svg").write_text(FAV)
     (OUT / ".nojekyll").write_text("")
-    print("built", sorted(str(x.relative_to(OUT)) for x in OUT.rglob("*") if x.is_file()))
+    print("built", sum(1 for x in OUT.rglob("*") if x.is_file()), "files")
 
 if __name__ == "__main__":
     main()

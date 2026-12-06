@@ -9,105 +9,118 @@
 <meta property="og:description" content="Design verification and silicon validation. M.S. ECE, Portland State University, Dec 2026.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://vamsireddysup.github.io/">
+<meta property="og:image" content="https://vamsireddysup.github.io/img/headshot.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="top band"><a class="me" href="index.html">Vamsidhar Reddy Eraganeni</a>
+<header class="top band"><a class="me" href="index.html"><svg class="mini" width="26" height="26" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" fill="#0a5cff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg><span>Vamsidhar Reddy Eraganeni</span></a>
 <nav><a href="index.html#projects">Projects</a><a href="index.html#experience">Experience</a><a href="Vamsidhar_Reddy_Eraganeni_Resume.pdf">Resume</a><a href="https://www.linkedin.com/in/vamsireddysup/">LinkedIn</a><a href="https://github.com/vamsireddysup">GitHub</a></nav></header>
 
 <main>
 <section class="hero band">
-<div class="intro">
-<h1>Vamsidhar Reddy Eraganeni</h1>
-<p class="lede">I work on chip verification: UVM, SVA and formal before silicon, and a year of DDR validation on real silicon at Tata Elxsi.</p>
+<div class="who">
+<div class="idrow"><img class="photo" src="img/headshot.jpg" alt="Vamsidhar Reddy Eraganeni" width="900" height="1350">
+<div><h1>Vamsidhar Reddy Eraganeni</h1><p class="role">Design verification and silicon validation engineer</p></div></div>
+<p class="lede">I write UVM testbenches, assertions and formal proofs, and I spent a year validating DDR memory on real silicon at Tata Elxsi.</p>
 <div class="links"><a class="btn dark" href="Vamsidhar_Reddy_Eraganeni_Resume.pdf">Download resume</a><a class="btn line" href="https://www.linkedin.com/in/vamsireddysup/">LinkedIn</a><a class="btn line" href="mailto:vamsi.eraganeni@gmail.com">Email</a></div>
-</div>
 <dl class="facts">
-<div><dt>Now</dt><dd>M.S. ECE, Portland State University, GPA 3.72, graduating Dec 2026</dd></div>
-<div><dt>Before</dt><dd>Silicon Validation Engineer, Tata Elxsi, DDR3/DDR4 memory subsystem</dd></div>
+<div><dt>Studying</dt><dd>M.S. ECE at Portland State, GPA 3.72, graduating Dec 2026</dd></div>
 <div><dt>Looking for</dt><dd>Full-time ASIC/SoC design verification or silicon validation, US</dd></div>
 </dl>
-<figure class="wave"><div class="fig" id="wave"></div>
-<figcaption>valid holds until ready, every handshake checked: <code>assert property (@(posedge clk) valid &amp;&amp; !ready |=&gt; valid &amp;&amp; $stable(data));</code></figcaption></figure>
+</div>
+<figure class="chip"><div class="die" id="die"></div>
+<figcaption id="cap"><strong>Every block on this die is a project.</strong><span>Pick one to see how I built and verified it.</span></figcaption></figure>
 </section>
 
 <section class="band" id="projects">
-<h2>Verification projects</h2>
-<div class="cards"><a class="card" href="projects/pcie.html">
-<h3>PCIe Transaction Layer Verification with UVM</h3><p>UVM testbench for a PCIe Transaction Layer, brought up from broken course code to a full run.</p><ul class="tags"><li>UVM</li><li>PCIe</li><li>AXI4</li><li>QuestaSim</li></ul><span class="go">Read more</span></a><a class="card" href="projects/fifo.html">
-<h3>Asynchronous FIFO: UVM and Formal</h3><p>CDC FIFO checked two ways: a UVM testbench and VC Formal proofs.</p><ul class="tags"><li>UVM</li><li>SVA</li><li>VC Formal</li><li>CDC</li></ul><span class="go">Read more</span></a><a class="card" href="projects/arbiter.html">
-<h3>Formal Verification of a Round-Robin Arbiter</h3><p>8-requester arbiter proved one-hot, fair and starvation free.</p><ul class="tags"><li>SVA</li><li>Formal</li><li>k-induction</li></ul><span class="go">Read more</span></a><a class="card" href="projects/router.html">
-<h3>Assertion-Based Verification of a 16x16 Router</h3><p>Bound SVA checkers into a router without touching its RTL.</p><ul class="tags"><li>SVA</li><li>bind</li><li>VCS</li></ul><span class="go">Read more</span></a><a class="card" href="projects/emulation.html">
-<h3>Emulation on Siemens Veloce2</h3><p>RISC-V boot, a SCE-MI ALU testbench and DPI-C buffer tuning on a real emulator.</p><ul class="tags"><li>Veloce2</li><li>SCE-MI</li><li>DPI-C</li><li>RISC-V</li></ul><span class="go">Read more</span></a><a class="card" href="projects/llc.html">
-<h3>Last-Level Cache Coherence Model</h3><p>16 MB, 16-way LLC with MESI and snoops from 3 other processors.</p><ul class="tags"><li>SystemVerilog</li><li>MESI</li><li>Caches</li></ul><span class="go">Read more</span></a></div>
+<div class="sechead"><h2>Verification projects</h2><p>Six projects, each with a block diagram, how I checked it and what I found.</p></div>
+<div class="bento"><a class="tile t-pcie" href="projects/pcie.html" style="--c:#0a5cff;--t:#ffffff">
+<div class="tilehead"><svg class="mini" width="44" height="44" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" fill="#0a5cff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg><div class="big"><strong>7 of 7</strong><span>TLP types covered</span></div></div>
+<h3>PCIe Transaction Layer Verification with UVM</h3><p>A UVM testbench for a PCIe Transaction Layer that checks every TLP type byte by byte.</p><ul class="tpoints"><li>Built a UVM testbench for a PCIe Transaction Layer, with agents for the processor AXI4, memory AXI4 and data link interfaces.</li><li>Wrote constrained-random sequences for enumeration, BAR programming and memory read and write TLPs of different sizes.</li><li>Compared AXI4 memory data against TLP payloads in a byte-level scoreboard.</li><li>Fixed a completion byte count mismatch that left memory reads hanging.</li></ul><ul class="tags"><li>UVM</li><li>PCIe</li><li>AXI4</li><li>QuestaSim</li></ul></a><a class="tile t-llc" href="projects/llc.html" style="--c:#ffb400;--t:#111318">
+<div class="tilehead"><svg class="mini" width="44" height="44" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" class="moff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" fill="#ffb400"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg><div class="big"><strong>16 MB</strong><span>16-way, MESI, pseudo-LRU</span></div></div>
+<h3>Last-Level Cache Coherence Model</h3><p>A 16 MB, 16-way last-level cache with MESI coherence and snoops from 3 other processors.</p><ul class="tags"><li>SystemVerilog</li><li>MESI</li><li>Python</li></ul></a><a class="tile t-fifo" href="projects/fifo.html" style="--c:#00a05a;--t:#ffffff">
+<div class="tilehead"><svg class="mini" width="44" height="44" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" class="moff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" fill="#00a05a"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg><div class="big"><strong>2 clocks</strong><span>proved in VC Formal</span></div></div>
+<h3>Asynchronous FIFO: UVM and Formal</h3><p>A clock domain crossing FIFO checked two ways, in UVM simulation and with VC Formal proofs.</p><ul class="tags"><li>UVM</li><li>SVA</li><li>VC Formal</li><li>CDC</li></ul></a><a class="tile t-arbiter" href="projects/arbiter.html" style="--c:#e6261f;--t:#ffffff">
+<div class="tilehead"><svg class="mini" width="44" height="44" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" class="moff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" fill="#e6261f"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg><div class="big"><strong>8</strong><span>requesters, no starvation</span></div></div>
+<h3>Formal Verification of a Round-Robin Arbiter</h3><p>An 8-requester arbiter proved one-hot, fair and free of starvation.</p><ul class="tags"><li>SVA</li><li>Formal</li><li>k-induction</li></ul></a><a class="tile t-router" href="projects/router.html" style="--c:#14161a;--t:#ffffff">
+<div class="tilehead"><svg class="mini" width="44" height="44" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" class="moff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" fill="#14161a"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg><div class="big"><strong>2,000</strong><span>packets in regression</span></div></div>
+<h3>Assertion-Based Verification of a 16x16 Router</h3><p>SVA checkers bound into a 16x16 packet router without touching its RTL.</p><ul class="tags"><li>SVA</li><li>bind</li><li>VCS</li></ul></a><a class="tile t-emulation" href="projects/emulation.html" style="--c:#9cbcff;--t:#111318">
+<div class="tilehead"><svg class="mini" width="44" height="44" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" class="moff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" fill="#9cbcff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg><div class="big"><strong>1M</strong><span>transactions, no mismatches</span></div></div>
+<h3>Emulation on Siemens Veloce2</h3><p>A RISC-V SoC boot, a SCE-MI ALU testbench and DPI-C buffer tuning on a real emulator.</p><ul class="tags"><li>Veloce2</li><li>SCE-MI</li><li>DPI-C</li><li>RISC-V</li></ul></a></div>
 </section>
 
-<section class="band tint">
-<h2>More projects</h2>
-<ul class="more"><li><div><strong>I2C Protocol Verification</strong><span>Class-based SystemVerilog testbench with scoreboard, SVA and coverage at 100 kHz, 400 kHz and 1 MHz.</span></div><a href="https://github.com/vamsireddysup/I2C-Protocol-Verification">Code</a></li><li><div><strong>FP4 Systolic Array AI Accelerator</strong><span>4x4 FP4 E2M1 array with FP32 accumulation, AXI4-Lite and AXI4-Stream, matched a Python model in Verilator, OpenLane on Sky130.</span></div></li><li><div><strong>Five-Stage Pipelined RISC-V Processor</strong><span>RV32I core with forwarding, hazard detection and 2-bit branch prediction, checked with directed assembly programs.</span></div></li><li><div><strong>AXI4 DMA Controller</strong><span>Memory-to-memory DMA with 4 KB boundary splitting, verified with random bursts and injected AXI errors.</span></div></li><li><div><strong>Hierarchical DFT with Siemens Tessent</strong><span>MBIST over IJTAG, EDT, OCCs and wrapper chains, block patterns retargeted to the top level.</span></div></li><li><div><strong>Scan ATPG Coverage Closure</strong><span>Stuck-at coverage from 96.62% to 99.79% with a second EDT channel, plus observe points.</span></div></li><li><div><strong>JTAG TAP Controller on Raspberry Pi</strong><span>Python model of the IEEE 1149.1 TAP driven from GPIO, measured chain lengths up to 1,000 bits.</span></div></li><li><div><strong>Perceptron Branch Predictor</strong><span>Added to SimpleScalar in C and compared with bimodal, 2-level and combined predictors on SPEC.</span></div></li><li><div><strong>MIPS-Lite Pipeline Simulator</strong><span>Cycle-accurate C model of a 5-stage pipeline with forwarding and load-use stalls.</span></div><a href="https://github.com/vamsireddysup/Simulation-of-MIPS-Lite-5-Stage-Pipeline">Code</a></li></ul>
+<section class="band grey">
+<div class="sechead"><h2>More projects</h2><p>Design, DFT, emulation and architecture work, plus one more testbench.</p></div>
+<ul class="more"><li><div><strong>I2C Protocol Verification</strong><span>Class-based SystemVerilog testbench with scoreboard, SVA and coverage at 100 kHz, 400 kHz and 1 MHz.</span></div><a href="https://github.com/vamsireddysup/I2C-Protocol-Verification">Code</a></li><li><div><strong>FP4 Systolic Array AI Accelerator</strong><span>4x4 FP4 E2M1 array with FP32 accumulation, matched a Python model in Verilator, DRC/LVS-clean on Sky130.</span></div></li><li><div><strong>Five-Stage Pipelined RISC-V Processor</strong><span>RV32I core with forwarding, hazard detection and 2-bit branch prediction.</span></div></li><li><div><strong>AXI4 DMA Controller</strong><span>Memory-to-memory DMA with 4 KB boundary splitting, verified with random bursts and injected AXI errors.</span></div></li><li><div><strong>Hierarchical DFT with Siemens Tessent</strong><span>MBIST over IJTAG, EDT, OCCs and wrapper chains, block patterns retargeted to the top level.</span></div></li><li><div><strong>Scan ATPG Coverage Closure</strong><span>Stuck-at coverage from 96.62% to 99.79% with a second EDT channel and observe points.</span></div></li><li><div><strong>JTAG TAP Controller on Raspberry Pi</strong><span>Python model of the IEEE 1149.1 TAP driven from GPIO, chain lengths measured up to 1,000 bits.</span></div></li><li><div><strong>Perceptron Branch Predictor</strong><span>Added to SimpleScalar in C, lowest misprediction rate on most SPEC benchmarks.</span></div></li><li><div><strong>MIPS-Lite Pipeline Simulator</strong><span>Cycle-accurate C model of a 5-stage pipeline with forwarding and load-use stalls, CPI 1.01.</span></div><a href="https://github.com/vamsireddysup/Simulation-of-MIPS-Lite-5-Stage-Pipeline">Code</a></li></ul>
 </section>
 
 <section class="band" id="experience">
-<h2>Experience</h2>
-<article class="job"><div class="when"><strong>Tata Elxsi</strong><span>Jun 2023 to Jul 2024</span><span>Bangalore, India</span></div>
-<div><h3>Silicon Validation Engineer</h3><ul><li>Validated the DDR3/DDR4 memory subsystem of an SoC on Linux against JEDEC specs and tracked failures in JIRA.</li><li>Automated daily sanity, initialization and regression checks in Python and Jenkins, cutting manual test time by 20%.</li><li>Ran DDR stress tests with walking-ones, checkerboard and PRBS patterns, memtester and stressapptest.</li><li>Shared failing silicon scenarios with the pre-silicon DV team to add as directed tests in simulation.</li></ul></div></article><article class="job"><div class="when"><strong>Maven Silicon</strong><span>Jan 2023 to Jun 2023</span><span>Bangalore, India</span></div>
-<div><h3>ASIC Verification Trainee</h3><ul><li>Wrote constrained-random UVM sequences and drivers for a CPU ALU and a multi-master, multi-slave AXI4 interconnect.</li><li>Raised functional coverage from 75% to 95% with SVA, covergroups and cross-coverage, debugging VCS/Verdi regressions.</li></ul></div></article><article class="job"><div class="when"><strong>Vyorius</strong><span>Sep 2022 to Jan 2023</span><span>Delhi, India</span></div>
-<div><h3>Design Verification Engineering Intern</h3><ul><li>Wrote the UART verification plan and integrated the UVM sequencer, driver and monitor for TX, RX and register tests.</li></ul></div></article><article class="job"><div class="when"><strong>Portland State University</strong><span>Nov 2024 to now</span><span>Portland, OR</span></div>
-<div><h3>Strategic Energy Management Intern</h3><ul><li>Python scripts that check campus energy meter data and flag bad readings and spikes.</li></ul></div></article>
+<div class="sechead"><h2>Experience</h2><p>Four years from verification internships to post-silicon work, now finishing my master's.</p></div>
+<div class="timeline"><div class="trow"><div class="tlabel"><strong>Vyorius</strong><span>Design Verification Intern</span></div>
+<div class="ttrack"><i style="left:0.00%;width:7.84%;background:#00a05a"></i></div></div><div class="trow"><div class="tlabel"><strong>Maven Silicon</strong><span>ASIC Verification Trainee</span></div>
+<div class="ttrack"><i style="left:7.84%;width:9.80%;background:#e6261f"></i></div></div><div class="trow"><div class="tlabel"><strong>Tata Elxsi</strong><span>Silicon Validation Engineer</span></div>
+<div class="ttrack"><i style="left:17.65%;width:25.49%;background:#0a5cff"></i></div></div><div class="trow"><div class="tlabel"><strong>Portland State University</strong><span>M.S. ECE</span></div>
+<div class="ttrack"><i style="left:47.06%;width:52.94%;background:#ffb400"></i></div></div><div class="trow axis"><div></div><div class="ttrack"><span class="tick" style="left:7.84%">2023</span><span class="tick" style="left:31.37%">2024</span><span class="tick" style="left:54.90%">2025</span><span class="tick" style="left:78.43%">2026</span></div></div></div>
+<div class="jobs"><article class="job"><h3>Silicon Validation Engineer</h3><p class="org">Tata Elxsi, Bangalore<br>Jun 2023 to Jul 2024</p><ul><li>Validated the DDR3/DDR4 memory subsystem of an SoC on Linux against JEDEC specs and tracked failures in JIRA.</li><li>Automated daily sanity, initialization and regression checks in Python and Jenkins, cutting manual test time by 20%.</li><li>Ran DDR stress tests with walking-ones, checkerboard and PRBS patterns, memtester and stressapptest.</li><li>Shared failing silicon scenarios with the pre-silicon DV team to add as directed tests in simulation.</li></ul></article><article class="job"><h3>ASIC Verification Trainee</h3><p class="org">Maven Silicon, Bangalore<br>Jan 2023 to Jun 2023</p><ul><li>Wrote constrained-random UVM sequences and drivers for a CPU ALU and a multi-master, multi-slave AXI4 interconnect.</li><li>Raised functional coverage from 75% to 95% with SVA, covergroups and cross-coverage, debugging VCS/Verdi regressions.</li></ul></article><article class="job"><h3>Design Verification Engineering Intern</h3><p class="org">Vyorius, Delhi<br>Sep 2022 to Jan 2023</p><ul><li>Wrote the UART verification plan and integrated the UVM sequencer, driver and monitor for TX, RX and register tests.</li><li>Closed the remaining code coverage holes with directed sequences and SVA checks.</li></ul></article></div>
 </section>
 
-<section class="band split">
+<section class="band split grey">
 <div><h2>Skills</h2><dl class="skills"><div><dt>Languages</dt><dd>SystemVerilog, Verilog, C, C++, Python, Tcl, Bash</dd></div><div><dt>Verification</dt><dd>UVM, SVA, constrained-random, scoreboards, reference models, functional and code coverage, formal (BMC, k-induction)</dd></div><div><dt>Protocols</dt><dd>PCIe, AXI4, AXI4-Lite, AXI4-Stream, DDR3/DDR4, I2C, UART, JTAG</dd></div><div><dt>Tools</dt><dd>VCS, Verdi, QuestaSim, VC Formal, Veloce2, Verilator, Tessent, OpenLane, Vivado, Git, Jenkins, JIRA, Linux</dd></div></dl></div>
 <div><h2>Education</h2>
-<p><strong>M.S., Electrical and Computer Engineering</strong><br>Portland State University, Dec 2026, GPA 3.72/4.0<br>SystemVerilog for Verification, Pre-Silicon Validation, Post-Silicon Validation, Formal Verification of HW/SW Systems, Emulation, Computer Architecture</p>
+<p><strong>M.S., Electrical and Computer Engineering</strong><br>Portland State University, Dec 2026, GPA 3.72/4.0<br><span class="mute">SystemVerilog for Verification, Pre-Silicon Validation, Post-Silicon Validation, Formal Verification of HW/SW Systems, Emulation, Computer Architecture</span></p>
 <p><strong>B.Tech., Electronics and Communication Engineering</strong><br>SASTRA University, India, May 2023, GPA 3.67/4.0</p>
 <h2 class="sub">Certifications</h2><ul class="plain"><li>Synopsys: SystemVerilog for RTL Design, SystemVerilog Testbench, SystemVerilog Assertions, SV Verification using UVM, VCS, Verdi I and II, VC Formal FRV exam</li><li>Cadence: Essential SystemVerilog for UVM</li><li>ELSA Merit Scholarship, Portland State University, 2025</li></ul></div>
 </section>
 </main>
 <script>
+const BLOCKS=[{"id": "pcie", "x": 0, "y": 0, "w": 7, "h": 5, "c": "#0a5cff", "t": "#ffffff", "label": "PCIe TL", "sub": "UVM", "title": "PCIe Transaction Layer Verification with UVM", "short": "A UVM testbench for a PCIe Transaction Layer that checks every TLP type byte by byte.", "href": "projects/pcie.html"}, {"id": "llc", "x": 7, "y": 0, "w": 5, "h": 5, "c": "#ffb400", "t": "#111318", "label": "LLC", "sub": "MESI", "title": "Last-Level Cache Coherence Model", "short": "A 16 MB, 16-way last-level cache with MESI coherence and snoops from 3 other processors.", "href": "projects/llc.html"}, {"id": "fifo", "x": 0, "y": 5, "w": 4, "h": 4, "c": "#00a05a", "t": "#ffffff", "label": "Async FIFO", "sub": "UVM, formal", "title": "Asynchronous FIFO: UVM and Formal", "short": "A clock domain crossing FIFO checked two ways, in UVM simulation and with VC Formal proofs.", "href": "projects/fifo.html"}, {"id": "arbiter", "x": 4, "y": 5, "w": 4, "h": 4, "c": "#e6261f", "t": "#ffffff", "label": "Arbiter", "sub": "formal", "title": "Formal Verification of a Round-Robin Arbiter", "short": "An 8-requester arbiter proved one-hot, fair and free of starvation.", "href": "projects/arbiter.html"}, {"id": "router", "x": 8, "y": 5, "w": 4, "h": 4, "c": "#14161a", "t": "#ffffff", "label": "Router", "sub": "SVA", "title": "Assertion-Based Verification of a 16x16 Router", "short": "SVA checkers bound into a 16x16 packet router without touching its RTL.", "href": "projects/router.html"}, {"id": "emulation", "x": 0, "y": 9, "w": 7, "h": 3, "c": "#9cbcff", "t": "#111318", "label": "Veloce2", "sub": "emulation", "title": "Emulation on Siemens Veloce2", "short": "A RISC-V SoC boot, a SCE-MI ALU testbench and DPI-C buffer tuning on a real emulator.", "href": "projects/emulation.html"}, {"id": "ddr", "x": 7, "y": 9, "w": 5, "h": 3, "c": "#d6dae0", "t": "#111318", "label": "DDR3/DDR4", "sub": "Tata Elxsi", "title": "Silicon Validation Engineer at Tata Elxsi", "short": "A year validating the DDR3/DDR4 memory subsystem of an SoC on real silicon.", "href": "#experience"}];
+
 {
-const s=document.getElementById('wave');
-const labs=['CfgRd0','CfgWr0','MWr','MRd','CplD','MWr','MRd','CplD'];
+const box=document.getElementById('die'),cap=document.getElementById('cap');
+const capDefault=cap.innerHTML;
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function draw(){
-  const W=s.clientWidth,H=s.clientHeight;
-  const lw=W<520?50:72, n=Math.max(5,Math.round((W-lw)/(W<520?50:62))), cw=(W-lw-6)/n;
-  const rows=['clk','valid','ready','data','check'], rh=(H-16)/rows.length, amp=Math.min(26,rh*0.55);
-  let seed=7; const rnd=()=>((seed=seed*16807%2147483647)/2147483647);
-  const v=[],r=[],d=[]; let busy=false,k=0;
+  const S=box.clientWidth; if(!S)return;
+  const ring=S*0.075, core=S-2*ring-S*0.05, o=ring+S*0.025, u=core/12, g=Math.max(5,u*0.14);
+  let seed=11; const rnd=()=>((seed=seed*16807%2147483647)/2147483647);
+  let s=`<svg width="${S}" height="${S}" viewBox="0 0 ${S} ${S}">`;
+  s+=`<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="rgba(255,255,255,.22)" stroke-width="2"/></pattern></defs>`;
+  s+=`<rect x="1" y="1" width="${S-2}" height="${S-2}" rx="${S*0.02}" class="pkg"/>`;
+  const n=12, pw=Math.max(6,S*0.024), ph=Math.max(9,S*0.04), step=(S-2*ring)/n;
   for(let i=0;i<n;i++){
-    if(!busy&&rnd()<0.75){busy=true;k++;}
-    v.push(busy); r.push(busy?rnd()<0.55:rnd()<0.4); d.push(busy?labs[(k-1)%labs.length]:null);
-    if(busy&&r[i])busy=false;
+    const p=ring+step*(i+0.5);
+    s+=`<rect x="${p-pw/2}" y="${S*0.018}" width="${pw}" height="${ph}" class="pad"/><rect x="${p-pw/2}" y="${S-S*0.018-ph}" width="${pw}" height="${ph}" class="pad"/>`;
+    s+=`<rect y="${p-pw/2}" x="${S*0.018}" height="${pw}" width="${ph}" class="pad"/><rect y="${p-pw/2}" x="${S-S*0.018-ph}" height="${pw}" width="${ph}" class="pad"/>`;
   }
-  const y=(row,hi)=>8+row*rh+rh/2+(hi?-amp/2:amp/2);
-  let o=`<svg width="${W}" height="${H}" aria-hidden="true">`;
-  rows.forEach((nm,i)=>{o+=`<text x="0" y="${8+i*rh+rh/2+5}" class="wl">${nm}</text>`});
-  let p=`M${lw} ${y(0,0)}`;
-  for(let i=0;i<n;i++){const x=lw+i*cw;p+=` L${x} ${y(0,0)} L${x} ${y(0,1)} L${x+cw/2} ${y(0,1)} L${x+cw/2} ${y(0,0)} L${x+cw} ${y(0,0)}`;}
-  o+=`<path d="${p}" class="wv"/>`;
-  [[v,1],[r,2]].forEach(([a,row])=>{let q=`M${lw} ${y(row,a[0])}`;for(let i=0;i<n;i++){const x=lw+i*cw;q+=` L${x} ${y(row,a[i])} L${x+cw} ${y(row,a[i])}`;}o+=`<path d="${q}" class="wv"/>`;});
-  const yt=y(3,1),yb=y(3,0),ym=(yt+yb)/2;
-  for(let i=0;i<n;){
-    const x=lw+i*cw;
-    if(!d[i]){o+=`<line x1="${x}" y1="${ym}" x2="${x+cw}" y2="${ym}" class="wz"/>`;i++;continue;}
-    let j=i;while(j+1<n&&d[j+1]===d[i]&&!(v[j]&&r[j]))j++;
-    const x2=lw+(j+1)*cw,c=5;
-    o+=`<path d="M${x} ${ym} L${x+c} ${yt} L${x2-c} ${yt} L${x2} ${ym} L${x2-c} ${yb} L${x+c} ${yb} Z" class="wb"/>`;
-    if(x2-x>46)o+=`<text x="${(x+x2)/2}" y="${ym+5}" class="wt">${d[i]}</text>`;
-    i=j+1;
-  }
-  for(let i=0;i<n;i++)if(v[i]&&r[i]){const x=lw+(i+1)*cw,yc=8+4*rh+rh/2;
-    o+=`<line x1="${x}" y1="${8}" x2="${x}" y2="${yc-12}" class="wc"/><path d="M${x-7} ${yc} l5 5 l10 -11" class="ok"/>`;}
-  s.innerHTML=o+'</svg>';
+  s+=`<rect x="${o-g}" y="${o-g}" width="${core+2*g}" height="${core+2*g}" class="core"/>`;
+  BLOCKS.forEach(b=>{
+    const x=o+b.x*u+g/2,y=o+b.y*u+g/2,w=b.w*u-g,h=b.h*u-g;
+    const k=Math.round(2+rnd()*3);
+    for(let i=0;i<k;i++){const tx=x+w*(0.15+0.7*rnd());s+=`<line x1="${tx}" y1="${y-g/2}" x2="${tx}" y2="${y}" class="wire"/>`;}
+    const fs=w<95?13:15, small=w<95||h<60;
+    s+=`<a href="${b.href}" class="blk" data-id="${b.id}" aria-label="${esc(b.title)}"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${b.c}" class="bk"/>`;
+    s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#hatch)" opacity="${b.t==='#ffffff'?1:.6}"/>`;
+    s+=`<text x="${x+10}" y="${y+fs+8}" fill="${b.t}" class="bl" style="font-size:${fs}px">${esc(b.label)}</text>`;
+    if(!small||h>=60)s+=`<text x="${x+10}" y="${y+fs+26}" fill="${b.t}" class="bsub">${esc(b.sub)}</text>`;
+    s+=`</a>`;
+  });
+  box.innerHTML=s+'</svg>';
+  box.querySelectorAll('.blk').forEach(a=>{
+    const b=BLOCKS.find(z=>z.id===a.dataset.id);
+    const on=()=>{cap.innerHTML=`<strong>${esc(b.title)}</strong><span>${esc(b.short)}</span>`;box.classList.add('hov');a.classList.add('on');};
+    const off=()=>{cap.innerHTML=capDefault;box.classList.remove('hov');a.classList.remove('on');};
+    a.addEventListener('mouseenter',on);a.addEventListener('focus',on);a.addEventListener('mouseleave',off);a.addEventListener('blur',off);
+  });
 }
-const ro=new ResizeObserver(draw);ro.observe(s);
+const ro=new ResizeObserver(draw);ro.observe(box);
 }
+
 </script>
 <footer class="band foot" id="contact">
-<div><h2>Let's talk</h2><p>I'm graduating in December 2026 and looking for full-time design verification and silicon validation roles in the US.</p></div>
-<div class="links"><a class="btn" href="mailto:vamsi.eraganeni@gmail.com">vamsi.eraganeni@gmail.com</a><a class="btn ghost" href="Vamsidhar_Reddy_Eraganeni_Resume.pdf">Download resume</a><a class="btn ghost" href="https://www.linkedin.com/in/vamsireddysup/">LinkedIn</a><a class="btn ghost" href="https://github.com/vamsireddysup">GitHub</a></div>
+<div><h2>Let's talk</h2><p>I graduate in December 2026 and I'm looking for full-time design verification and silicon validation roles in the US.</p></div>
+<div class="links"><a class="btn acc" href="mailto:vamsi.eraganeni@gmail.com">vamsi.eraganeni@gmail.com</a><a class="btn ghost" href="Vamsidhar_Reddy_Eraganeni_Resume.pdf">Resume</a><a class="btn ghost" href="https://www.linkedin.com/in/vamsireddysup/">LinkedIn</a><a class="btn ghost" href="https://github.com/vamsireddysup">GitHub</a></div>
 </footer>
 </body>
 </html>
