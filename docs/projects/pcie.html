@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PCIe Transaction Layer Verification with UVM | Vamsidhar Reddy Eraganeni</title>
-<meta name="description" content="A UVM environment for a PCIe Transaction Layer, from configuration through memory reads and writes.">
+<meta name="description" content="A UVM testbench for a PCIe Transaction Layer, from configuration through memory reads and writes.">
 <meta property="og:title" content="PCIe Transaction Layer Verification with UVM | Vamsidhar Reddy Eraganeni">
-<meta property="og:description" content="A UVM environment for a PCIe Transaction Layer, from configuration through memory reads and writes.">
+<meta property="og:description" content="A UVM testbench for a PCIe Transaction Layer, from configuration through memory reads and writes.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://vamsireddysup.github.io/projects/pcie.html">
 <meta property="og:image" content="https://vamsireddysup.github.io/img/headshot.jpg">
@@ -22,7 +22,7 @@
 <section class="phero band" style="--c:#0a5cff;--t:#ffffff">
 <div><a class="back" href="../index.html#projects"><span aria-hidden="true">&larr;</span> All projects</a>
 <p class="kick">Protocol <span>&middot;</span> Project 1 of 6</p>
-<h1>PCIe Transaction Layer Verification with UVM</h1><p class="lede">A UVM environment for a PCIe Transaction Layer, from configuration through memory reads and writes.</p><ul class="tags"><li>UVM</li><li>PCIe</li><li>AXI4</li><li>QuestaSim</li></ul></div>
+<h1>PCIe Transaction Layer Verification with UVM</h1><p class="lede">A UVM testbench for a PCIe Transaction Layer, from configuration through memory reads and writes.</p><ul class="tags"><li>UVM</li><li>PCIe</li><li>AXI4</li><li>QuestaSim</li></ul></div>
 <div class="pfig"><svg class="mini" width="120" height="120" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" class="mon" fill="#0a5cff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg></div>
 </section>
 <section class="band pmain"><div><div class="diagram dg-wide"><svg viewBox="0 0 760 330" role="img" aria-label="PCIe Transaction Layer Verification with UVM block diagram">
@@ -104,7 +104,7 @@
 <text x="180.0" y="534.0" class="bs">byte-level compare</text>
 </svg></div></div>
 <aside><h2>Reading the diagram</h2><p>Two-headed arrows carry traffic both ways. The data link side has separate TX and RX paths. Dashed lines are sequence control and monitor paths into the scoreboard.</p></aside></section>
-<section class="band cols3"><div><h2>Testbench</h2><ul><li>Agents on the processor AXI4, memory AXI4 and data link interfaces.</li><li>Constrained-random sequences for enumeration, BAR programming and memory reads and writes of different sizes.</li></ul></div><div><h2>Checks</h2><ul><li>Byte-level scoreboard comparing AXI4 memory data with TLP payloads.</li><li>Functional coverage closed on all 7 TLP types.</li></ul></div><div><h2>Bugs found and fixed</h2><ul><li>Requester ID error in the TLP header.</li><li>Completion byte count mismatch that left memory reads hanging.</li></ul></div></section>
+<section class="band cols3"><div><h2>What I built</h2><ul><li>Agents for the processor AXI4, memory AXI4 and data link interfaces.</li><li>Constrained-random sequences for enumeration, BAR programming and memory reads and writes of different sizes.</li></ul></div><div><h2>How I checked it</h2><ul><li>The scoreboard compares AXI4 memory data with the TLP payloads byte by byte.</li><li>Functional coverage closed on all 7 TLP types.</li></ul></div><div><h2>Bugs I found and fixed</h2><ul><li>A requester ID error in the TLP header.</li><li>A completion byte count mismatch that left memory reads hanging.</li></ul></div></section>
 <section class="band nextp"><a href="fifo.html" style="--c:#00a05a"><svg class="mini" width="56" height="56" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" class="moff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="mon" fill="#00a05a"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg><span>Next project<strong>Asynchronous FIFO: UVM and Formal</strong></span></a></section>
 </main>
 <footer class="band foot" id="contact">

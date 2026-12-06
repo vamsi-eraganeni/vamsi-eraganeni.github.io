@@ -173,82 +173,48 @@ DIAGT = {
 # ---------- projects (all complete; facts only from the approved resume lines) ----------
 # lede: one line, also the card text. secs: three short columns that add detail, never repeat the lede.
 FEATURED = [
-  dict(slug="pcie", kick="Protocol", title="PCIe Transaction Layer Verification with UVM",
-       short="A UVM environment for a PCIe Transaction Layer, from configuration through memory reads and writes.",
-       foundl="Bugs found", found="A requester ID error in the TLP header, and a completion byte count mismatch that hung memory reads.",
-       tags=["UVM", "PCIe", "AXI4", "QuestaSim"],
-       note="Two-headed arrows carry traffic both ways. The data link side has separate TX and RX paths. Dashed lines are sequence control and monitor paths into the scoreboard.",
-       secs=[("Testbench", ["Agents on the processor AXI4, memory AXI4 and data link interfaces.",
-                            "Constrained-random sequences for enumeration, BAR programming and memory reads and writes of different sizes."]),
-             ("Checks", ["Byte-level scoreboard comparing AXI4 memory data with TLP payloads.",
-                         "Functional coverage closed on all 7 TLP types."]),
-             ("Bugs found and fixed", ["Requester ID error in the TLP header.",
-                                       "Completion byte count mismatch that left memory reads hanging."])]),
-  dict(slug="fifo", kick="Clock domain crossing", title="Asynchronous FIFO: UVM and Formal",
-       short="A 32-bit, 64-entry FIFO across two clock domains that I designed, simulated in UVM and proved in VC Formal.",
-       foundl="Bug found", found="A full-flag bug, from a formal counterexample.",
-       tags=["UVM", "SVA", "VC Formal", "CDC"],
-       note="Each agent runs in its own clock domain. Dashed lines are the SVA attached to the FIFO and the monitor paths into the reference model.",
-       secs=[("Design", ["Gray-code read and write pointers.", "Two-flop synchronizers for the clock crossing."]),
-             ("Checks", ["UVM read and write agents with constrained-random sequences and a reference model for data order.",
-                         "SVA and coverage for full, empty, overflow, underflow and pointer wraparound at different clock ratios.",
-                         "VC Formal proofs of the Gray-code pointer, full/empty flag and data-ordering properties.",
-                         "Cover properties to confirm full and empty are reachable."]),
-             ("Bug found and fixed", ["VC Formal found a counterexample for the full-flag property. The cause was a bug in the full-flag logic. I fixed it and the property passed."])]),
-  dict(slug="arbiter", kick="Formal", title="Formal Verification of a Round-Robin Arbiter",
-       short="An 8-requester round-robin arbiter I designed, then verified with SVA and formal proofs.",
-       foundl="Bugs found", found="Grant and priority-update bugs, traced from counterexamples.",
-       tags=["SVA", "Formal", "k-induction"],
-       note="The tool drives the request inputs freely, so the properties are checked for every request pattern, not only the ones a test would pick.",
-       secs=[("Design", ["Rotates priority with a request mask after each grant, so the requester just served goes to the back."]),
-             ("Checks", ["SVA for one-hot grants, fairness and no starvation.", "Proved with bounded model checking and k-induction."]),
-             ("Bugs found and fixed", ["Counterexamples pointed to bugs in the grant logic and the priority update. All proofs pass after the fixes."])]),
-  dict(slug="router", kick="Assertions", title="Assertion-Based Verification of a 16x16 Router",
-       short="Assertion checkers added to a 16x16 packet router without changing its RTL.",
-       foundl="Caught", found="An X on an output port and an arbiter fairness violation, in a 2,000-packet regression.",
-       tags=["SVA", "bind", "VCS"],
-       note="Packets flow one way through the router. The checkers are attached with bind and only observe.",
-       secs=[("Checkers", ["X-propagation checker on every output port.", "Fairness checker on the arbiter."]),
-             ("Regression", ["2,000 packets in VCS with the checkers attached."]),
-             ("What they caught", ["An X on an output port.", "A fairness violation in the arbiter."])]),
-  dict(slug="emulation", kick="Emulation", title="Emulation on Siemens Veloce2",
-       short="A RISC-V Rocket SoC bring-up and a SCE-MI testbench for an ALU running on the emulator.",
-       foundl="Result", found="1 million ALU transactions against a C reference model with no mismatches.",
-       tags=["Veloce2", "SCE-MI", "DPI-C", "RISC-V"],
-       note="The testbench and C model stay on the host. The design runs on the emulator, and the two sides exchange transactions through SCE-MI pipes.",
-       secs=[("SoC bring-up", ["RISC-V Rocket core SoC with a DPI-C UART on the host for console output.",
-                               "Fixed partitioning, SRAM initialization and memory download errors, then booted the core and read its UART output."]),
-             ("ALU testbench", ["SCE-MI pipe transactors between a host-side UVM testbench and a multi-cycle ALU on the emulator.",
-                                "Same 1 million transactions repeated in QuestaSim."]),
-             ("Buffer tuning", ["Swept the host-to-emulator buffer from 1 KB to 64 KB. 8 KB was best, with the emulator running 93% of the time."])]),
-  dict(slug="llc", kick="Architecture", title="Last-Level Cache Coherence Model",
-       short="A 16 MB, 16-way last-level cache model in SystemVerilog, shared by 4 processors.",
-       foundl="Checked", found="Against a Python reference model on directed traces.",
-       tags=["SystemVerilog", "MESI", "Python"],
-       note="The model keeps tags and MESI state, not data, since hits, misses and state changes don't depend on the data. Dashed lines are the compare path to the Python model.",
-       secs=[("Model", ["MESI coherence and pseudo-LRU replacement.",
-                        "Snoops from the other 3 processors, including RWIM, INVALIDATE and HITM.",
-                        "Inclusive with the L1."]),
-             ("Checks", ["Python reference model run on the same directed traces."]),
-             ("Output", ["Hits, misses and hit ratio for each trace."])]),
+  dict(slug="pcie", kick="Protocol", title="PCIe Transaction Layer Verification with UVM", short="A UVM testbench for a PCIe Transaction Layer, from configuration through memory reads and writes.", foundl="Bugs found", found="A requester ID error in the TLP header, and a completion byte count mismatch that hung memory reads.", tags=["UVM", "PCIe", "AXI4", "QuestaSim"], note="Two-headed arrows carry traffic both ways. The data link side has separate TX and RX paths. Dashed lines are sequence control and monitor paths into the scoreboard.",
+       secs=[("What I built", ["Agents for the processor AXI4, memory AXI4 and data link interfaces.", "Constrained-random sequences for enumeration, BAR programming and memory reads and writes of different sizes."]),
+             ("How I checked it", ["The scoreboard compares AXI4 memory data with the TLP payloads byte by byte.", "Functional coverage closed on all 7 TLP types."]),
+             ("Bugs I found and fixed", ["A requester ID error in the TLP header.", "A completion byte count mismatch that left memory reads hanging."])]),
+  dict(slug="fifo", kick="Clock domain crossing", title="Asynchronous FIFO: UVM and Formal", short="My own 32-bit, 64-entry async FIFO, tested in UVM and then proved in VC Formal.", foundl="Bug found", found="A full-flag bug, from a formal counterexample.", tags=["UVM", "SVA", "VC Formal", "CDC"], note="Each agent runs in its own clock domain. Dashed lines are the SVA attached to the FIFO and the monitor paths into the reference model.",
+       secs=[("What I built", ["Gray-code read and write pointers.", "Two-flop synchronizers for the clock crossing."]),
+             ("How I checked it", ["Read and write UVM agents with constrained-random sequences, plus a reference model for data order.", "SVA and coverage for full, empty, overflow, underflow and pointer wraparound at different clock ratios.", "VC Formal proofs of the Gray-code pointer, full/empty flag and data-ordering properties.", "Cover properties to confirm full and empty are reachable."]),
+             ("Bug I found and fixed", ["VC Formal returned a counterexample for the full-flag property. The cause was a bug in my full-flag logic, and the property passed after the fix."])]),
+  dict(slug="arbiter", kick="Formal", title="Formal Verification of a Round-Robin Arbiter", short="An 8-requester round-robin arbiter, designed and then verified with formal proofs.", foundl="Bugs found", found="Grant and priority-update bugs, from counterexamples.", tags=["SVA", "Formal", "k-induction"], note="The tool drives the request inputs freely, so the properties are checked for every request pattern, not only the ones a test would pick.",
+       secs=[("What I built", ["After each grant, a request mask rotates priority so the requester that was just served goes to the back."]),
+             ("How I checked it", ["SVA for one-hot grants, fairness and no starvation.", "Proofs with bounded model checking and k-induction."]),
+             ("Bugs I found and fixed", ["The counterexamples pointed to bugs in the grant logic and the priority update. All proofs pass after the fixes."])]),
+  dict(slug="router", kick="Assertions", title="Assertion-Based Verification of a 16x16 Router", short="SVA checkers added to a 16x16 packet router without changing its RTL.", foundl="Caught", found="An X on an output port and an arbiter fairness violation, in a 2,000-packet regression.", tags=["SVA", "bind", "VCS"], note="Packets flow one way through the router. The checkers are attached with bind and only observe.",
+       secs=[("What I built", ["An X-propagation checker on every output port.", "A fairness checker on the arbiter.", "Both attach with bind, so the router RTL stayed the same."]),
+             ("How I checked it", ["A 2,000-packet regression in VCS with the checkers attached."]),
+             ("What the checkers caught", ["An X on an output port.", "A fairness violation in the arbiter."])]),
+  dict(slug="emulation", kick="Emulation", title="Emulation on Siemens Veloce2", short="My first time on a hardware emulator: a RISC-V SoC bring-up and a SCE-MI testbench for an ALU on Siemens Veloce2.", foundl="Result", found="1 million ALU transactions against a C reference model with no mismatches.", tags=["Veloce2", "SCE-MI", "DPI-C", "RISC-V"], note="The testbench and C model stay on the host. The design runs on the emulator, and the two sides exchange transactions through SCE-MI pipes.",
+       secs=[("SoC bring-up", ["A RISC-V Rocket core SoC, with a DPI-C UART on the host for console output.", "After fixing partitioning, SRAM initialization and memory download errors, the core booted and printed to the UART."]),
+             ("ALU testbench", ["SCE-MI pipe transactors connect a host-side UVM testbench to a multi-cycle ALU on the emulator.", "1 million transactions ran against a C reference model with no mismatches, and the same test passed in QuestaSim."]),
+             ("Buffer tuning", ["Sweeping the host-to-emulator buffer from 1 KB to 64 KB showed 8 KB was best, keeping the emulator running 93% of the time."])]),
+  dict(slug="llc", kick="Architecture", title="Last-Level Cache Coherence Model", short="A 16 MB, 16-way last-level cache model in SystemVerilog, shared by 4 processors.", foundl="Checked", found="Against a Python reference model on directed traces.", tags=["SystemVerilog", "MESI", "Python"], note="The model keeps tags and MESI state, not data, since hits, misses and state changes don't depend on the data. Dashed lines are the compare path to the Python model.",
+       secs=[("What I built", ["MESI coherence and pseudo-LRU replacement.", "Snoop handling for the other 3 processors, including RWIM, INVALIDATE and HITM.", "An inclusive L1 above it."]),
+             ("How I checked it", ["The same directed traces ran through a Python reference model for comparison."]),
+             ("What it reports", ["Hits, misses and the hit ratio for each trace."])]),
 ]
 FBY = {p["slug"]: p for p in FEATURED}
 
 MORE = [
   ("Design", [
-    ("FP4 Systolic Array AI Accelerator", "4x4 weight-stationary array for FP4 E2M1 matrix multiply with FP32 accumulation, AXI4-Lite control and AXI4-Stream data. Matched a Python model in Verilator and reached a DRC/LVS-clean Sky130 layout in OpenLane.", None),
-    ("Five-Stage Pipelined RISC-V Processor", "RV32I core with forwarding, hazard detection, stalls, flushes and 2-bit branch prediction. Checked with directed assembly programs, comparing CPI and prediction accuracy across workloads.", None),
-    ("AXI4 DMA Controller", "64-bit AXI4 memory-to-memory DMA with 4 KB boundary splitting and backpressure handling. Self-checking testbench with random bursts, partial transfers and injected AXI response errors.", None),
+    ("FP4 Systolic Array AI Accelerator", "A 4x4 systolic array that multiplies 4-bit floating-point numbers. It matched a Python model in Verilator and made it to a clean Sky130 layout in OpenLane.", ["SystemVerilog", "Verilator", "OpenLane"]),
+    ("Five-Stage Pipelined RISC-V Processor", "RV32I core with forwarding, hazard detection and a 2-bit branch predictor, tested with assembly programs.", ["SystemVerilog", "RISC-V"]),
+    ("AXI4 DMA Controller", "Copies memory over AXI4 and splits bursts at 4 KB boundaries. Its self-checking testbench injects AXI response errors.", ["SystemVerilog", "AXI4"]),
   ]),
   ("DFT and test", [
-    ("Hierarchical DFT with Siemens Tessent", "MBIST over IJTAG, EDT compression, OCCs and wrapper chains on a lab core. The block was reused 4 times at the top level, with its ATPG patterns retargeted instead of regenerated.", None),
-    ("Scan ATPG Coverage Closure", "Stuck-at and transition patterns checked in QuestaSim. A second EDT channel took stuck-at coverage from 96.62% to 99.79%, and observe points reached faults that were untestable before.", None),
-    ("JTAG TAP Controller on Raspberry Pi", "Python model of the IEEE 1149.1 TAP state machine, driven from GPIO pins, that shifts IR and DR. Measured scan chain lengths correctly up to 1,000 bits.", None),
+    ("Hierarchical DFT with Siemens Tessent", "MBIST, scan compression and wrapper chains on a lab core. When the core was placed 4 times at the top level, its test patterns were reused instead of regenerated.", ["Tessent", "MBIST", "IJTAG"]),
+    ("Scan ATPG Coverage Closure", "Stuck-at coverage went from 96.62% to 99.79% after adding a second EDT channel. Observe points reached faults that were untestable before.", ["Tessent", "ATPG", "QuestaSim"]),
+    ("JTAG TAP Controller on Raspberry Pi", "A Python model of the JTAG state machine, driving test scan chains through the Pi's GPIO pins. It measured chains up to 1,000 bits.", ["Python", "JTAG"]),
   ]),
   ("Verification and architecture", [
-    ("I2C Master Verification", "Layered SystemVerilog testbench for an FSM-based I2C master, run at 100 kHz, 400 kHz and 1 MHz with SVA for ACK errors. Full FSM state coverage with no scoreboard mismatches.", None),
-    ("Perceptron Branch Predictor", "SimpleScalar predictor in C, trained on global branch history and compared with the bimodal, 2-level and combined predictors on SPEC benchmarks. Lowest misprediction rate on most of them, with the lead growing at longer histories.", None),
-    ("MIPS-Lite Pipeline Simulator", "Cycle-accurate C simulator of an 18-instruction, 5-stage pipeline with forwarding and load-use stalls. Forwarding brought CPI down to 1.01.", None),
+    ("I2C Master Verification", "Layered SystemVerilog testbench for an I2C master, run at 100 kHz, 400 kHz and 1 MHz, with assertions for ACK errors.", ["SystemVerilog", "SVA"]),
+    ("Perceptron Branch Predictor", "A perceptron predictor for the SimpleScalar simulator, which had the lowest misprediction rate on most SPEC benchmarks.", ["C", "SimpleScalar"]),
+    ("MIPS-Lite Pipeline Simulator", "Cycle-accurate C simulator of a 5-stage MIPS pipeline. Turning on forwarding brought CPI down to 1.01.", ["C"]),
   ]),
 ]
 
@@ -331,7 +297,7 @@ def foot(root, project=False):
     if project:
         msg = "<h2>Questions about this project?</h2><p>Email me and I'll walk you through the testbench.</p>"
     else:
-        msg = "<h2>Let's talk</h2><p>I'm looking for a full-time DV or silicon validation job in the US. Email is the fastest way to reach me.</p>"
+        msg = "<h2>Let's talk</h2><p>I'm looking for a full-time DV or silicon validation job in the US. If your team is hiring, or you know a team that is, please email me.</p>"
     return f"""<footer class="band foot" id="contact">
 <div>{msg}<p class="updated">Last updated December 2026</p></div>
 <div class="links"><a class="btn acc" href="mailto:{EMAIL}">{EMAIL}</a><a class="btn ghost" href="{root}{RESUME}">Resume</a><a class="btn ghost" href="{LI}">LinkedIn</a></div>
@@ -379,13 +345,12 @@ def index():
 <section class="hero band">
 <div class="who">
 <div class="idrow"><img class="photo" src="img/headshot.jpg" alt="Photo of Vamsidhar Reddy Eraganeni" width="900" height="1350">
-<div><p class="kicker">M.S. ECE @ Portland State University, Dec 2026<br>Ex-Tata Elxsi</p><h1><span>Vamsidhar Reddy</span> <span>Eraganeni</span></h1></div></div>
-<p class="role">Seeking Full-Time ASIC/SoC Design Verification and Silicon Validation Roles</p>
+<div><p class="kicker">M.S. ECE, Portland State University<br>Graduated December 2026</p><h1><span>Vamsidhar Reddy</span> <span>Eraganeni</span></h1></div></div>
+<p class="role">New grad looking for a full-time job in design verification or silicon validation</p><p class="lede">I just finished my master's at Portland State, where most of my projects were in UVM, assertions, formal and emulation. Before that I worked for a year at Tata Elxsi testing DDR memory on real silicon.</p>
 <div class="lede htags"><ul class="tags"><li>SystemVerilog</li><li>UVM</li><li>SVA</li><li>Formal</li><li>PCIe</li><li>AXI4</li><li>DDR4</li></ul></div>
 <div class="links"><a class="btn dark" href="{RESUME}">Download resume</a><a class="btn line" href="mailto:{EMAIL}">Email me</a></div>
 <dl class="facts">
-<div><dt>Experience</dt><dd>1 year of post-silicon DDR3/DDR4 validation at Tata Elxsi</dd></div>
-<div><dt>Looking for</dt><dd>Full-time design verification, silicon validation or RTL roles in the US</dd></div>
+<div><dt>Looking for</dt><dd>A full-time DV or silicon validation role in the US</dd></div>
 <div><dt>Based in</dt><dd>Portland, OR. Open to relocating.</dd></div>
 <div><dt>Available</dt><dd>Now</dd></div>
 </dl>
@@ -397,19 +362,20 @@ def index():
 <section class="band grey about" id="about">
 <h2>About me</h2>
 <div class="prose">
-<p>M.S. ECE from Portland State, December 2026. Looking for full-time roles in design verification, silicon validation and RTL.</p>
-<p>Spent a year at Tata Elxsi doing post-silicon validation on DDR3/DDR4. Before that, UVM work at Maven Silicon and Vyorius.</p>
-<p>Most of my projects are in verification and computer architecture: PCIe UVM, formal on FIFOs and arbiters, an FP4 systolic array and RISC-V on Veloce2.</p>
+<p>Verification started for me with a DV internship at Vyorius, where I first used UVM, and then training at Maven Silicon.</p>
+<p>Next came a year at Tata Elxsi validating DDR3/DDR4 memory on silicon. Failures I could reproduce went back to the pre-silicon team as directed tests, and that made me want to work on that side.</p>
+<p>That is why I did my M.S. in ECE at Portland State, taking SystemVerilog for Verification, Pre-Silicon Validation, Formal Verification and Emulation. Along the way I wrote two articles about my first time on a hardware emulator.</p>
 </div>
 </section>
 
 <section class="band" id="projects">
-<div class="sechead"><h2>Verification projects</h2><p>Each page has a block diagram, how I checked the design and what I found.</p></div>
+<div class="sechead"><h2>Verification projects</h2><p>My six main projects. Each page has a block diagram, how I checked the design and the bugs I found.</p></div>
 <div class="cards">{cards}</div>
 </section>
 
+<section class="band" id="writing"><div class="sechead"><h2>Writing</h2><p>Two articles I wrote on LinkedIn about my emulation project.</p></div><ul class="mlist" style="max-width:44em"><li><a href="https://www.linkedin.com/pulse/from-simulation-emulation-my-first-hands-on-siemens-eraganeni-f6ypc/" style="font-weight:700">From Simulation to Emulation: My First Hands-On Experience with the Siemens Veloce2</a><span>The tool flow, three ways to drive stimulus, and the errors that taught me the most.</span></li><li><a href="https://www.linkedin.com/pulse/when-emulator-fast-testbench-bottleneck-vamsidhar-reddy-eraganeni-w9bzc/" style="font-weight:700">When the Emulator Is Fast but the Testbench Is the Bottleneck</a><span>Co-emulation with DPI calls, and how one buffer setting changed emulator efficiency.</span></li></ul></section>
 <section class="band grey" id="more">
-<div class="sechead"><h2>More projects</h2><p>Design, DFT and computer architecture work.</p></div>
+<div class="sechead"><h2>More projects</h2><p>Other academic projects I did along the way, in design, DFT and computer architecture.</p></div>
 <div class="groups">{more}</div>
 </section>
 
@@ -540,6 +506,10 @@ if(!calm&&'IntersectionObserver' in window){
 }
 """
 
+A1 = "https://www.linkedin.com/pulse/from-simulation-emulation-my-first-hands-on-siemens-eraganeni-f6ypc/"
+A2 = "https://www.linkedin.com/pulse/when-emulator-fast-testbench-bottleneck-vamsidhar-reddy-eraganeni-w9bzc/"
+ARTICLES = f'<p>I wrote about this project: <a href="{A1}">my first time on Veloce2</a> and <a href="{A2}">the testbench bottleneck</a>.</p>'
+
 def project(p, nxt):
     root = "../"
     b = BY[p["slug"]]
@@ -555,7 +525,7 @@ def project(p, nxt):
 <div class="pfig">{minidie(p['slug'], 120)}</div>
 </section>
 <section class="band pmain"><div><div class="diagram dg-wide">{diagram(p['title'], b['c'], b['t'], boxes, arrows)}</div><div class="diagram dg-tall">{diagram(p['title'], b['c'], b['t'], tb, ta, w=360, h=th, uid="t")}</div></div>
-<aside><h2>Reading the diagram</h2><p>{e(p['note'])}</p></aside></section>
+<aside><h2>Reading the diagram</h2><p>{e(p['note'])}</p>{ARTICLES if p['slug'] == 'emulation' else ''}</aside></section>
 <section class="band cols3">{"".join(sec(h, items) for h, items in p['secs'])}</section>
 <section class="band nextp"><a href="{nxt['slug']}.html" style="--c:{BY[nxt['slug']]['c']}">{minidie(nxt['slug'], 56)}<span>Next project<strong>{e(nxt['title'])}</strong></span></a></section>
 </main>

@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Formal Verification of a Round-Robin Arbiter | Vamsidhar Reddy Eraganeni</title>
-<meta name="description" content="An 8-requester round-robin arbiter I designed, then verified with SVA and formal proofs.">
+<meta name="description" content="An 8-requester round-robin arbiter, designed and then verified with formal proofs.">
 <meta property="og:title" content="Formal Verification of a Round-Robin Arbiter | Vamsidhar Reddy Eraganeni">
-<meta property="og:description" content="An 8-requester round-robin arbiter I designed, then verified with SVA and formal proofs.">
+<meta property="og:description" content="An 8-requester round-robin arbiter, designed and then verified with formal proofs.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://vamsireddysup.github.io/projects/arbiter.html">
 <meta property="og:image" content="https://vamsireddysup.github.io/img/headshot.jpg">
@@ -22,7 +22,7 @@
 <section class="phero band" style="--c:#e6261f;--t:#ffffff">
 <div><a class="back" href="../index.html#projects"><span aria-hidden="true">&larr;</span> All projects</a>
 <p class="kick">Formal <span>&middot;</span> Project 3 of 6</p>
-<h1>Formal Verification of a Round-Robin Arbiter</h1><p class="lede">An 8-requester round-robin arbiter I designed, then verified with SVA and formal proofs.</p><ul class="tags"><li>SVA</li><li>Formal</li><li>k-induction</li></ul></div>
+<h1>Formal Verification of a Round-Robin Arbiter</h1><p class="lede">An 8-requester round-robin arbiter, designed and then verified with formal proofs.</p><ul class="tags"><li>SVA</li><li>Formal</li><li>k-induction</li></ul></div>
 <div class="pfig"><svg class="mini" width="120" height="120" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" class="moff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="mon" fill="#e6261f"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg></div>
 </section>
 <section class="band pmain"><div><div class="diagram dg-wide"><svg viewBox="0 0 760 330" role="img" aria-label="Formal Verification of a Round-Robin Arbiter block diagram">
@@ -87,7 +87,7 @@
 <text x="272.5" y="453.0" class="bs">k-induction</text>
 </svg></div></div>
 <aside><h2>Reading the diagram</h2><p>The tool drives the request inputs freely, so the properties are checked for every request pattern, not only the ones a test would pick.</p></aside></section>
-<section class="band cols3"><div><h2>Design</h2><p>Rotates priority with a request mask after each grant, so the requester just served goes to the back.</p></div><div><h2>Checks</h2><ul><li>SVA for one-hot grants, fairness and no starvation.</li><li>Proved with bounded model checking and k-induction.</li></ul></div><div><h2>Bugs found and fixed</h2><p>Counterexamples pointed to bugs in the grant logic and the priority update. All proofs pass after the fixes.</p></div></section>
+<section class="band cols3"><div><h2>What I built</h2><p>After each grant, a request mask rotates priority so the requester that was just served goes to the back.</p></div><div><h2>How I checked it</h2><ul><li>SVA for one-hot grants, fairness and no starvation.</li><li>Proofs with bounded model checking and k-induction.</li></ul></div><div><h2>Bugs I found and fixed</h2><p>The counterexamples pointed to bugs in the grant logic and the priority update. All proofs pass after the fixes.</p></div></section>
 <section class="band nextp"><a href="router.html" style="--c:#14161a"><svg class="mini" width="56" height="56" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" class="moff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="mon" fill="#14161a"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg><span>Next project<strong>Assertion-Based Verification of a 16x16 Router</strong></span></a></section>
 </main>
 <footer class="band foot" id="contact">
