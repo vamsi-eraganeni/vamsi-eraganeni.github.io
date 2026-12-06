@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emulation on Siemens Veloce2 | Vamsidhar Reddy Eraganeni</title>
+<meta name="description" content="My first time on a hardware emulator: a RISC-V SoC bring-up and a SCE-MI testbench for an ALU on Siemens Veloce2.">
+<meta property="og:title" content="Emulation on Siemens Veloce2 | Vamsidhar Reddy Eraganeni">
+<meta property="og:description" content="My first time on a hardware emulator: a RISC-V SoC bring-up and a SCE-MI testbench for an ALU on Siemens Veloce2.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vamsireddysup.github.io/projects/emulation.html">
+<meta property="og:image" content="https://vamsireddysup.github.io/img/headshot.jpg">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=d82d436c">
+</head>
+<body>
+<header class="top band"><a class="me" href="../index.html"><svg class="mini" width="26" height="26" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" class="mon" fill="#0a5cff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg><span>Vamsidhar Reddy Eraganeni</span></a>
+<nav><a href="../index.html#about">About</a><a href="../index.html#projects">Projects</a><a href="../index.html#experience">Experience</a><a href="../Vamsidhar_Reddy_Eraganeni_Resume.pdf">Resume</a><a href="https://www.linkedin.com/in/vamsireddysup/">LinkedIn</a><a href="https://github.com/vamsireddysup">GitHub</a><a href="#contact">Contact</a></nav></header>
+
+<main>
+<section class="phero band" style="--c:#9cbcff;--t:#111318">
+<div><a class="back" href="../index.html#projects"><span aria-hidden="true">&larr;</span> All projects</a>
+<p class="kick">Emulation <span>&middot;</span> Project 5 of 6</p>
+<h1>Emulation on Siemens Veloce2</h1><p class="lede">My first time on a hardware emulator: a RISC-V SoC bring-up and a SCE-MI testbench for an ALU on Siemens Veloce2.</p><ul class="tags"><li>Veloce2</li><li>SCE-MI</li><li>DPI-C</li><li>RISC-V</li></ul></div>
+<div class="pfig"><svg class="mini" width="120" height="120" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" class="moff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="mon" fill="#9cbcff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg></div>
+</section>
+<section class="band pmain"><div><div class="diagram dg-wide"><svg viewBox="0 0 760 330" role="img" aria-label="Emulation on Siemens Veloce2 block diagram">
+<defs><marker id="ahw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<line x1="200" y1="165" x2="320" y2="165" class="ar" marker-end="url(#ahw)" marker-start="url(#ahw)"/>
+<circle r="4.5" class="pkt2" style="fill:#9cbcff"><animateMotion dur="1.33s" begin="-0.00s" repeatCount="indefinite" path="M200 165 L320 165"/></circle>
+<circle r="4.5" class="pkt2" style="fill:#9cbcff"><animateMotion dur="1.33s" begin="-0.67s" repeatCount="indefinite" path="M320 165 L200 165"/></circle>
+<text x="260.0" y="157.0" class="al">transactions</text>
+<line x1="470" y1="165" x2="580" y2="165" class="ar" marker-end="url(#ahw)" marker-start="url(#ahw)"/>
+<circle r="4.5" class="pkt2" style="fill:#9cbcff"><animateMotion dur="1.22s" begin="-0.35s" repeatCount="indefinite" path="M470 165 L580 165"/></circle>
+<circle r="4.5" class="pkt2" style="fill:#9cbcff"><animateMotion dur="1.22s" begin="-0.96s" repeatCount="indefinite" path="M580 165 L470 165"/></circle>
+<rect x="20" y="40" width="180" height="250" rx="6" class="b tb"/>
+<text x="110.0" y="143.0" class="bt">Host workstation</text>
+<text x="110.0" y="161.0" class="bs">UVM testbench</text>
+<text x="110.0" y="179.0" class="bs">C reference model</text>
+<text x="110.0" y="197.0" class="bs">DPI-C UART console</text>
+<rect x="320" y="125" width="150" height="80" rx="6" class="b seq"/>
+<text x="395.0" y="161.0" class="bt">SCE-MI pipes</text>
+<text x="395.0" y="179.0" class="bs">1 KB to 64 KB buffer</text>
+<rect x="580" y="40" width="160" height="250" rx="6" class="b dut" style="fill:#9cbcff"/>
+<text x="660.0" y="143.0" class="bt" style="fill:#111318">Veloce2 emulator</text>
+<text x="660.0" y="161.0" class="bs" style="fill:#111318">ALU DUT</text>
+<text x="660.0" y="179.0" class="bs" style="fill:#111318">RISC-V Rocket SoC</text>
+<text x="660.0" y="197.0" class="bs" style="fill:#111318">SRAM, UART</text>
+</svg></div><div class="diagram dg-tall"><svg viewBox="0 0 360 450" role="img" aria-label="Emulation on Siemens Veloce2 block diagram">
+<defs><marker id="aht" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<line x1="180" y1="120" x2="180" y2="190" class="ar" marker-end="url(#aht)" marker-start="url(#aht)"/>
+<circle r="4.5" class="pkt2" style="fill:#9cbcff"><animateMotion dur="0.90s" begin="-0.00s" repeatCount="indefinite" path="M180 120 L180 190"/></circle>
+<circle r="4.5" class="pkt2" style="fill:#9cbcff"><animateMotion dur="0.90s" begin="-0.45s" repeatCount="indefinite" path="M180 190 L180 120"/></circle>
+<text x="188" y="159.0" class="al" style="text-anchor:start">transactions</text>
+<line x1="180" y1="260" x2="180" y2="330" class="ar" marker-end="url(#aht)" marker-start="url(#aht)"/>
+<circle r="4.5" class="pkt2" style="fill:#9cbcff"><animateMotion dur="0.90s" begin="-0.35s" repeatCount="indefinite" path="M180 260 L180 330"/></circle>
+<circle r="4.5" class="pkt2" style="fill:#9cbcff"><animateMotion dur="0.90s" begin="-0.80s" repeatCount="indefinite" path="M180 330 L180 260"/></circle>
+<rect x="40" y="10" width="280" height="110" rx="6" class="b tb"/>
+<text x="180.0" y="43.0" class="bt">Host workstation</text>
+<text x="180.0" y="61.0" class="bs">UVM testbench</text>
+<text x="180.0" y="79.0" class="bs">C reference model</text>
+<text x="180.0" y="97.0" class="bs">DPI-C UART console</text>
+<rect x="100" y="190" width="160" height="70" rx="6" class="b seq"/>
+<text x="180.0" y="221.0" class="bt">SCE-MI pipes</text>
+<text x="180.0" y="239.0" class="bs">1 KB to 64 KB buffer</text>
+<rect x="40" y="330" width="280" height="110" rx="6" class="b dut" style="fill:#9cbcff"/>
+<text x="180.0" y="363.0" class="bt" style="fill:#111318">Veloce2 emulator</text>
+<text x="180.0" y="381.0" class="bs" style="fill:#111318">ALU DUT</text>
+<text x="180.0" y="399.0" class="bs" style="fill:#111318">RISC-V Rocket SoC</text>
+<text x="180.0" y="417.0" class="bs" style="fill:#111318">SRAM, UART</text>
+</svg></div></div>
+<aside><h2>Reading the diagram</h2><p>The testbench and C model stay on the host. The design runs on the emulator, and the two sides exchange transactions through SCE-MI pipes.</p><p>I wrote about this project: <a href="https://www.linkedin.com/pulse/from-simulation-emulation-my-first-hands-on-siemens-eraganeni-f6ypc/">my first time on Veloce2</a> and <a href="https://www.linkedin.com/pulse/when-emulator-fast-testbench-bottleneck-vamsidhar-reddy-eraganeni-w9bzc/">the testbench bottleneck</a>.</p></aside></section>
+<section class="band cols3"><div><h2>SoC bring-up</h2><ul><li>I brought up a RISC-V Rocket core SoC with a DPI-C UART on the host for console output.</li><li>I fixed partitioning, SRAM initialization and memory download errors, then booted the core and read its UART output.</li></ul></div><div><h2>ALU testbench</h2><ul><li>I wrote SCE-MI pipe transactors between a host-side UVM testbench and a multi-cycle ALU on the emulator.</li><li>I ran 1 million transactions against a C reference model with no mismatches, then ran the same test in QuestaSim.</li></ul></div><div><h2>Buffer tuning</h2><p>I swept the host-to-emulator buffer from 1 KB to 64 KB. 8 KB was best and kept the emulator running 93% of the time.</p></div></section>
+<section class="band nextp"><a href="llc.html" style="--c:#ffb400"><svg class="mini" width="56" height="56" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" class="moff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="mon" fill="#ffb400"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg><span>Next project<strong>Last-Level Cache Coherence Model</strong></span></a></section>
+</main>
+<footer class="band foot" id="contact">
+<div><h2>Questions about this project?</h2><p>Email me and I'll walk you through the testbench.</p><p class="updated">Last updated December 2026</p></div>
+<div class="links"><a class="btn acc" href="mailto:vamsi.eraganeni@gmail.com">vamsi.eraganeni@gmail.com</a><a class="btn ghost" href="../Vamsidhar_Reddy_Eraganeni_Resume.pdf">Resume</a><a class="btn ghost" href="https://www.linkedin.com/in/vamsireddysup/">LinkedIn</a></div>
+</footer>
+<div style="position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:50;background:#111318;color:#fff;border-radius:99px;padding:8px 10px 8px 18px;display:flex;align-items:center;gap:10px;box-shadow:0 8px 24px rgba(0,0,0,.3);font:600 14px Figtree,sans-serif;white-space:nowrap">New grad wording preview<a href="../flyer.png" style="color:#fff;padding:6px 8px">Flyer</a><a href="../../projects/emulation.html" style="color:#111318;background:#ffb400;border-radius:99px;padding:6px 12px;text-decoration:none">See live version</a></div>
+</body>
+</html>
