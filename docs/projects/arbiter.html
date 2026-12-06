@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Formal Verification of a Round-Robin Arbiter | Vamsidhar Reddy Eraganeni</title>
-<meta name="description" content="A round-robin arbiter proved one-hot, fair and free of starvation with BMC and k-induction.">
-<meta property="og:title" content="Formal Verification of a Round-Robin Arbiter | Vamsidhar Reddy Eraganeni">
-<meta property="og:description" content="A round-robin arbiter proved one-hot, fair and free of starvation with BMC and k-induction.">
+<title>Round-robin arbiter | Vamsidhar Reddy Eraganeni</title>
+<meta name="description" content="I wrote properties for an eight-requester arbiter to check grants, priority and fairness.">
+<meta property="og:title" content="Round-robin arbiter | Vamsidhar Reddy Eraganeni">
+<meta property="og:description" content="I wrote properties for an eight-requester arbiter to check grants, priority and fairness.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://vamsireddysup.github.io/projects/arbiter.html">
 <meta property="og:image" content="https://vamsireddysup.github.io/img/headshot.jpg">
@@ -15,50 +15,22 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header class="top band"><a class="me" href="../index.html"><svg class="mini" width="26" height="26" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" fill="#0a5cff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg><span>Vamsidhar Reddy Eraganeni</span></a>
+<header class="top band"><a class="me" href="../index.html"><svg class="mini" width="26" height="26" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" fill="#0a5cff" stroke="white" stroke-width=".15"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg><span>Vamsidhar Reddy Eraganeni</span></a>
 <nav><a href="../index.html#about">About</a><a href="../index.html#projects">Projects</a><a href="../index.html#experience">Experience</a><a href="../Vamsidhar_Reddy_Eraganeni_Resume.pdf">Resume</a><a href="https://www.linkedin.com/in/vamsireddysup/">LinkedIn</a><a href="https://github.com/vamsireddysup">GitHub</a><a href="#contact">Contact</a></nav></header>
 
-<main>
-<section class="phero band" style="--c:#e6261f;--t:#ffffff">
-<div><a class="back" href="../index.html#projects"><span aria-hidden="true">&larr;</span> All projects</a>
-<p class="kick">Formal proof <span>&middot;</span> Project 3 of 6</p>
-<h1>Formal Verification of a Round-Robin Arbiter</h1><p class="lede">An arbiter decides which of several requesters gets a shared resource next. Round-robin means everyone gets a turn.</p><p class="lede2">A round-robin arbiter proved one-hot, fair and free of starvation with BMC and k-induction.</p><ul class="tags"><li>SVA</li><li>Formal</li><li>k-induction</li></ul></div>
-<div class="pfig"><svg class="mini" width="120" height="120" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" class="moff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" fill="#e6261f"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg></div>
+<main style="--c:#b82e27;--t:#ffffff">
+<section class="band phero">
+<div><p class="kick">Formal verification</p>
+<h1>Round-robin arbiter</h1><p class="lede">I wrote properties for an eight-requester arbiter to check grants, priority and fairness.</p><ul class="tags"><li>SystemVerilog</li><li>SVA</li><li>k-induction</li></ul></div>
+<a class="map-return" href="../index.html#chip-map"><svg class="mini" width="80" height="80" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" class="moff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" fill="#b82e27" stroke="white" stroke-width=".15"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg>
+<span>You’re viewing Arbiter<strong>Back to chip map &rarr;</strong></span></a>
 </section>
-<section class="band pmain"><div class="scroll diagram"><svg viewBox="0 0 760 330" role="img" aria-label="Formal Verification of a Round-Robin Arbiter">
-<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
-<line x1="170" y1="165" x2="280" y2="165" class="ar" marker-end="url(#ah)"/>
-<text x="225.0" y="157.0" class="al">requests</text>
-<line x1="480" y1="165" x2="590" y2="165" class="ar" marker-end="url(#ah)"/>
-<text x="535.0" y="157.0" class="al">grants</text>
-<line x1="380" y1="60" x2="380" y2="80" class="ar" marker-end="url(#ah)"/>
-<line x1="380" y1="250" x2="380" y2="270" class="ar" marker-end="url(#ah)"/>
-<rect x="20" y="100" width="150" height="130" rx="6" class="b tb"/>
-<text x="95.0" y="152.0" class="bt">req[7:0]</text>
-<text x="95.0" y="170.0" class="bs">8 requesters</text>
-<text x="95.0" y="188.0" class="bs">free inputs</text>
-<rect x="280" y="80" width="200" height="170" rx="6" class="b dut" style="fill:#e6261f"/>
-<text x="380.0" y="143.0" class="bt" style="fill:#ffffff">DUT</text>
-<text x="380.0" y="161.0" class="bs" style="fill:#ffffff">round-robin arbiter</text>
-<text x="380.0" y="179.0" class="bs" style="fill:#ffffff">priority mask</text>
-<text x="380.0" y="197.0" class="bs" style="fill:#ffffff">rotates after grant</text>
-<rect x="590" y="100" width="150" height="130" rx="6" class="b tb"/>
-<text x="665.0" y="152.0" class="bt">gnt[7:0]</text>
-<text x="665.0" y="170.0" class="bs">one-hot</text>
-<text x="665.0" y="188.0" class="bs">one per cycle</text>
-<rect x="280" y="10" width="200" height="50" rx="6" class="b seq"/>
-<text x="380.0" y="31.0" class="bt">Properties</text>
-<text x="380.0" y="49.0" class="bs">one-hot, fair, no starvation</text>
-<rect x="280" y="270" width="200" height="50" rx="6" class="b seq"/>
-<text x="380.0" y="291.0" class="bt">Engines</text>
-<text x="380.0" y="309.0" class="bs">BMC + k-induction</text>
-</svg></div>
-<aside><h2>How it fits together</h2><p>Requests are left free, so the formal tool tries every request pattern instead of only the ones a test would pick.</p></aside></section>
-<section class="band cols3"><div><h2>What I built</h2><p>I designed an 8-requester round-robin arbiter in SystemVerilog. After each grant it rotates priority with a request mask, so the requester that was just served goes to the back.</p></div><div><h2>How I checked it</h2><ul><li>Wrote SVA for valid one-hot grants, fairness and no starvation.</li><li>Proved them with bounded model checking and k-induction.</li></ul></div><div><h2>What I found and fixed</h2><p>The counterexamples pointed to bugs in the grant logic and the priority update. I fixed them, and all the proofs pass.</p></div></section>
-<section class="band nextp"><a href="router.html" style="--c:#14161a"><svg class="mini" width="56" height="56" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" class="moff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" fill="#14161a"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg><span>Next project<strong>Assertion-Based Verification of a 16x16 Router</strong></span></a></section>
+<section class="band walkthrough" aria-labelledby="route"><h2 id="route">Follow one request</h2>
+<ol class="stages" style="--count:3"><li><h3>Request</h3><p>One requester holds its request high while other requesters compete.</p></li><li><h3>Arbitrate</h3><p>The current priority mask determines which eligible requester gets service.</p></li><li><h3>Grant and rotate</h3><p>The selected requester receives a grant. Priority rotates for the next decision.</p></li></ol></section>
+<section class="band cols3"><div><h2>What I checked</h2><p>I checked whether each grant belonged to a requester and whether a waiting requester could be starved.</p></div><div><h2>What I built</h2><p>I designed an eight-requester round-robin arbiter with a rotating priority mask.</p></div><div><h2>How I checked it</h2><p>I wrote SVA properties for grant validity, mutual exclusion and fairness, then examined them with bounded model checking and k-induction.</p></div></section>
 </main>
 <footer class="band foot" id="contact">
-<div><h2>Want to hear more about this project?</h2><p>Email me and I can walk you through the testbench and what I found.</p><p class="updated">Last updated December 2026</p></div>
+<div><h2>Get in touch</h2><p>I’m in Portland, Oregon, and available for full-time work. I’m open to relocating anywhere in the US.</p><p class="updated">Last updated December 2026</p></div>
 <div class="links"><a class="btn acc" href="mailto:vamsi.eraganeni@gmail.com">vamsi.eraganeni@gmail.com</a><a class="btn ghost" href="../Vamsidhar_Reddy_Eraganeni_Resume.pdf">Resume</a><a class="btn ghost" href="https://www.linkedin.com/in/vamsireddysup/">LinkedIn</a></div>
 </footer>
 </body>

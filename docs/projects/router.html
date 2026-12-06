@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Assertion-Based Verification of a 16x16 Router | Vamsidhar Reddy Eraganeni</title>
-<meta name="description" content="SVA checkers bound into a 16x16 packet router without touching its RTL.">
-<meta property="og:title" content="Assertion-Based Verification of a 16x16 Router | Vamsidhar Reddy Eraganeni">
-<meta property="og:description" content="SVA checkers bound into a 16x16 packet router without touching its RTL.">
+<title>16 × 16 packet router | Vamsidhar Reddy Eraganeni</title>
+<meta name="description" content="I attached assertions to a packet router to check its outputs and arbitration behavior.">
+<meta property="og:title" content="16 × 16 packet router | Vamsidhar Reddy Eraganeni">
+<meta property="og:description" content="I attached assertions to a packet router to check its outputs and arbitration behavior.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://vamsireddysup.github.io/projects/router.html">
 <meta property="og:image" content="https://vamsireddysup.github.io/img/headshot.jpg">
@@ -15,48 +15,22 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header class="top band"><a class="me" href="../index.html"><svg class="mini" width="26" height="26" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" fill="#0a5cff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg><span>Vamsidhar Reddy Eraganeni</span></a>
+<header class="top band"><a class="me" href="../index.html"><svg class="mini" width="26" height="26" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" fill="#0a5cff" stroke="white" stroke-width=".15"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg><span>Vamsidhar Reddy Eraganeni</span></a>
 <nav><a href="../index.html#about">About</a><a href="../index.html#projects">Projects</a><a href="../index.html#experience">Experience</a><a href="../Vamsidhar_Reddy_Eraganeni_Resume.pdf">Resume</a><a href="https://www.linkedin.com/in/vamsireddysup/">LinkedIn</a><a href="https://github.com/vamsireddysup">GitHub</a><a href="#contact">Contact</a></nav></header>
 
-<main>
-<section class="phero band" style="--c:#14161a;--t:#ffffff">
-<div><a class="back" href="../index.html#projects"><span aria-hidden="true">&larr;</span> All projects</a>
-<p class="kick">Assertions <span>&middot;</span> Project 4 of 6</p>
-<h1>Assertion-Based Verification of a 16x16 Router</h1><p class="lede">A router moves packets between 16 inputs and 16 outputs, with an arbiter deciding which packet goes next.</p><p class="lede2">SVA checkers bound into a 16x16 packet router without touching its RTL.</p><ul class="tags"><li>SVA</li><li>bind</li><li>VCS</li></ul></div>
-<div class="pfig"><svg class="mini" width="120" height="120" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" class="moff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" fill="#14161a"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg></div>
+<main style="--c:#14161a;--t:#ffffff">
+<section class="band phero">
+<div><p class="kick">Assertion-based verification</p>
+<h1>16 × 16 packet router</h1><p class="lede">I attached assertions to a packet router to check its outputs and arbitration behavior.</p><ul class="tags"><li>SystemVerilog</li><li>SVA</li><li>VCS</li></ul></div>
+<a class="map-return" href="../index.html#chip-map"><svg class="mini" width="80" height="80" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" class="moff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" fill="#14161a" stroke="white" stroke-width=".15"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg>
+<span>You’re viewing Router<strong>Back to chip map &rarr;</strong></span></a>
 </section>
-<section class="band pmain"><div class="scroll diagram"><svg viewBox="0 0 760 330" role="img" aria-label="Assertion-Based Verification of a 16x16 Router">
-<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
-<line x1="170" y1="165" x2="280" y2="165" class="ar" marker-end="url(#ah)"/>
-<text x="225.0" y="157.0" class="al">packets</text>
-<line x1="480" y1="165" x2="590" y2="165" class="ar" marker-end="url(#ah)"/>
-<text x="535.0" y="157.0" class="al">packets</text>
-<line x1="380" y1="60" x2="380" y2="90" class="ar" marker-end="url(#ah)"/>
-<line x1="380" y1="270" x2="380" y2="240" class="ar" marker-end="url(#ah)"/>
-<rect x="20" y="110" width="150" height="110" rx="6" class="b tb"/>
-<text x="95.0" y="152.0" class="bt">Packet driver</text>
-<text x="95.0" y="170.0" class="bs">16 input ports</text>
-<text x="95.0" y="188.0" class="bs">2,000 packets</text>
-<rect x="280" y="90" width="200" height="150" rx="6" class="b dut" style="fill:#14161a"/>
-<text x="380.0" y="152.0" class="bt" style="fill:#ffffff">DUT</text>
-<text x="380.0" y="170.0" class="bs" style="fill:#ffffff">16x16 packet router</text>
-<text x="380.0" y="188.0" class="bs" style="fill:#ffffff">crossbar + arbiter</text>
-<rect x="590" y="110" width="150" height="110" rx="6" class="b tb"/>
-<text x="665.0" y="161.0" class="bt">Output monitor</text>
-<text x="665.0" y="179.0" class="bs">16 output ports</text>
-<rect x="280" y="10" width="200" height="50" rx="6" class="b seq"/>
-<text x="380.0" y="31.0" class="bt">bind: X-prop checker</text>
-<text x="380.0" y="49.0" class="bs">on every output</text>
-<rect x="280" y="270" width="200" height="50" rx="6" class="b seq"/>
-<text x="380.0" y="291.0" class="bt">bind: fairness checker</text>
-<text x="380.0" y="309.0" class="bs">on the arbiter</text>
-</svg></div>
-<aside><h2>How it fits together</h2><p>The checkers are attached with bind, so the router RTL stayed untouched.</p></aside></section>
-<section class="band cols3"><div><h2>What I built</h2><p>I wrote SVA checkers for X-propagation and arbitration fairness and bound them into a 16x16 packet router, so its RTL stayed untouched.</p></div><div><h2>How I checked it</h2><p>I ran a 2,000-packet regression in VCS with the checkers attached.</p></div><div><h2>What the checkers caught</h2><p>An X on an output port and a fairness violation in the arbiter.</p></div></section>
-<section class="band nextp"><a href="emulation.html" style="--c:#9cbcff"><svg class="mini" width="56" height="56" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" class="moff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" fill="#9cbcff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg><span>Next project<strong>Emulation on Siemens Veloce2</strong></span></a></section>
+<section class="band walkthrough" aria-labelledby="route"><h2 id="route">Follow one packet</h2>
+<ol class="stages" style="--count:3"><li><h3>Input port</h3><p>A driver presents a packet on one of the sixteen inputs.</p></li><li><h3>Arbiter and crossbar</h3><p>The arbiter selects traffic for an output and the crossbar routes the packet.</p></li><li><h3>Output port</h3><p>A bound checker watches for unknown values on the outgoing interface.</p></li></ol></section>
+<section class="band cols3"><div><h2>What I checked</h2><p>I looked for unknown values at the outputs and checked how the arbiter served competing inputs.</p></div><div><h2>What I built</h2><p>I wrote separate output and fairness checkers and attached them with SystemVerilog bind.</p></div><div><h2>How I checked it</h2><p>I ran packet traffic in VCS with the assertions active and inspected the signals around a failing check.</p></div></section>
 </main>
 <footer class="band foot" id="contact">
-<div><h2>Want to hear more about this project?</h2><p>Email me and I can walk you through the testbench and what I found.</p><p class="updated">Last updated December 2026</p></div>
+<div><h2>Get in touch</h2><p>I’m in Portland, Oregon, and available for full-time work. I’m open to relocating anywhere in the US.</p><p class="updated">Last updated December 2026</p></div>
 <div class="links"><a class="btn acc" href="mailto:vamsi.eraganeni@gmail.com">vamsi.eraganeni@gmail.com</a><a class="btn ghost" href="../Vamsidhar_Reddy_Eraganeni_Resume.pdf">Resume</a><a class="btn ghost" href="https://www.linkedin.com/in/vamsireddysup/">LinkedIn</a></div>
 </footer>
 </body>

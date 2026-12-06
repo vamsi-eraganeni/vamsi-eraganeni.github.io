@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Asynchronous FIFO: UVM and Formal | Vamsidhar Reddy Eraganeni</title>
-<meta name="description" content="A clock domain crossing FIFO checked two ways, in UVM simulation and with VC Formal proofs.">
-<meta property="og:title" content="Asynchronous FIFO: UVM and Formal | Vamsidhar Reddy Eraganeni">
-<meta property="og:description" content="A clock domain crossing FIFO checked two ways, in UVM simulation and with VC Formal proofs.">
+<title>Asynchronous FIFO | Vamsidhar Reddy Eraganeni</title>
+<meta name="description" content="I used simulation and formal checks to study a FIFO with independent read and write clocks.">
+<meta property="og:title" content="Asynchronous FIFO | Vamsidhar Reddy Eraganeni">
+<meta property="og:description" content="I used simulation and formal checks to study a FIFO with independent read and write clocks.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://vamsireddysup.github.io/projects/fifo.html">
 <meta property="og:image" content="https://vamsireddysup.github.io/img/headshot.jpg">
@@ -15,50 +15,22 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header class="top band"><a class="me" href="../index.html"><svg class="mini" width="26" height="26" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" fill="#0a5cff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg><span>Vamsidhar Reddy Eraganeni</span></a>
+<header class="top band"><a class="me" href="../index.html"><svg class="mini" width="26" height="26" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" fill="#0a5cff" stroke="white" stroke-width=".15"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg><span>Vamsidhar Reddy Eraganeni</span></a>
 <nav><a href="../index.html#about">About</a><a href="../index.html#projects">Projects</a><a href="../index.html#experience">Experience</a><a href="../Vamsidhar_Reddy_Eraganeni_Resume.pdf">Resume</a><a href="https://www.linkedin.com/in/vamsireddysup/">LinkedIn</a><a href="https://github.com/vamsireddysup">GitHub</a><a href="#contact">Contact</a></nav></header>
 
-<main>
-<section class="phero band" style="--c:#00a05a;--t:#ffffff">
-<div><a class="back" href="../index.html#projects"><span aria-hidden="true">&larr;</span> All projects</a>
-<p class="kick">UVM and formal <span>&middot;</span> Project 2 of 6</p>
-<h1>Asynchronous FIFO: UVM and Formal</h1><p class="lede">An asynchronous FIFO passes data between two parts of a chip that run on different clocks. Clock crossings are a common place for bugs that are hard to hit in simulation.</p><p class="lede2">A clock domain crossing FIFO checked two ways, in UVM simulation and with VC Formal proofs.</p><ul class="tags"><li>UVM</li><li>SVA</li><li>VC Formal</li><li>CDC</li></ul></div>
-<div class="pfig"><svg class="mini" width="120" height="120" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" class="moff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" fill="#00a05a"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg></div>
+<main style="--c:#006944;--t:#ffffff">
+<section class="band phero">
+<div><p class="kick">Clock domain crossing</p>
+<h1>Asynchronous FIFO</h1><p class="lede">I used simulation and formal checks to study a FIFO with independent read and write clocks.</p><ul class="tags"><li>UVM</li><li>SVA</li><li>VC Formal</li></ul></div>
+<a class="map-return" href="../index.html#chip-map"><svg class="mini" width="80" height="80" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" class="moff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" fill="#006944" stroke="white" stroke-width=".15"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg>
+<span>You’re viewing Async FIFO<strong>Back to chip map &rarr;</strong></span></a>
 </section>
-<section class="band pmain"><div class="scroll diagram"><svg viewBox="0 0 760 330" role="img" aria-label="Asynchronous FIFO: UVM and Formal">
-<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
-<line x1="180" y1="165" x2="290" y2="165" class="ar" marker-end="url(#ah)"/>
-<text x="235.0" y="157.0" class="al">wdata</text>
-<line x1="470" y1="165" x2="580" y2="165" class="ar" marker-end="url(#ah)"/>
-<text x="525.0" y="157.0" class="al">rdata</text>
-<line x1="380" y1="60" x2="380" y2="90" class="ar" marker-end="url(#ah)"/>
-<line x1="380" y1="240" x2="380" y2="270" class="ar" marker-end="url(#ah)"/>
-<rect x="20" y="120" width="160" height="90" rx="6" class="b tb"/>
-<text x="100.0" y="152.0" class="bt">Write agent</text>
-<text x="100.0" y="170.0" class="bs">wclk domain</text>
-<text x="100.0" y="188.0" class="bs">random bursts</text>
-<rect x="290" y="90" width="180" height="150" rx="6" class="b dut" style="fill:#00a05a"/>
-<text x="380.0" y="143.0" class="bt" style="fill:#ffffff">DUT</text>
-<text x="380.0" y="161.0" class="bs" style="fill:#ffffff">async FIFO 32x64</text>
-<text x="380.0" y="179.0" class="bs" style="fill:#ffffff">Gray pointers</text>
-<text x="380.0" y="197.0" class="bs" style="fill:#ffffff">2-flop sync</text>
-<rect x="580" y="120" width="160" height="90" rx="6" class="b tb"/>
-<text x="660.0" y="152.0" class="bt">Read agent</text>
-<text x="660.0" y="170.0" class="bs">rclk domain</text>
-<text x="660.0" y="188.0" class="bs">random pauses</text>
-<rect x="290" y="10" width="180" height="50" rx="6" class="b seq"/>
-<text x="380.0" y="31.0" class="bt">SVA + coverage</text>
-<text x="380.0" y="49.0" class="bs">full, empty, wrap</text>
-<rect x="290" y="270" width="180" height="50" rx="6" class="b seq"/>
-<text x="380.0" y="291.0" class="bt">Reference model</text>
-<text x="380.0" y="309.0" class="bs">data order check</text>
-</svg></div>
-<aside><h2>How it fits together</h2><p>Write and read sides run on separate clocks. The same RTL went through UVM simulation and formal proofs.</p></aside></section>
-<section class="band cols3"><div><h2>What I built</h2><p>Designed a 32-bit, 64-entry asynchronous FIFO with Gray-code pointers and two-flop synchronizers for clock domain crossing.</p></div><div><h2>How I checked it</h2><ul><li>Built a UVM testbench with read and write agents, constrained-random sequences and a reference model to check data order.</li><li>Added SVA and coverage for full, empty, overflow, underflow and pointer wraparound across different clock ratios.</li><li>Proved the Gray-code pointer, full/empty flag and data-ordering properties across 2 independent clocks in VC Formal.</li><li>Used cover properties to confirm full and empty were reachable.</li></ul></div><div><h2>What I found and fixed</h2><p>VC Formal gave a counterexample for the full-flag property. I traced it to a full-flag bug, fixed the RTL, and the property proved after the fix.</p></div></section>
-<section class="band nextp"><a href="arbiter.html" style="--c:#e6261f"><svg class="mini" width="56" height="56" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" class="moff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" fill="#e6261f"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg><span>Next project<strong>Formal Verification of a Round-Robin Arbiter</strong></span></a></section>
+<section class="band walkthrough" aria-labelledby="route"><h2 id="route">Across two clocks</h2>
+<ol class="stages domains" style="--count:2"><li><h3>Write clock · wclk</h3><p>Write data into the FIFO and advance the write pointer when a write is accepted.</p></li><li><h3>Read clock · rclk</h3><p>Read the oldest entry and advance the read pointer when a read is accepted.</p></li></ol><p class="bridge"><strong>Clock crossing</strong>The data stays in shared FIFO storage. Each Gray-coded pointer passes through a two-flop synchronizer into the other clock domain, where it helps determine full or empty.</p></section>
+<section class="band cols3"><div><h2>What I checked</h2><p>I checked data order and the full and empty flags when the two sides ran at different rates.</p></div><div><h2>What I built</h2><p>I designed a 32-bit, 64-entry FIFO and built separate UVM agents for reads and writes.</p></div><div><h2>How I checked it</h2><p>I varied the clocks and burst lengths, checked reads against a reference queue, and used SVA and VC Formal to examine pointer changes, ordering and flag behavior.</p></div></section>
 </main>
 <footer class="band foot" id="contact">
-<div><h2>Want to hear more about this project?</h2><p>Email me and I can walk you through the testbench and what I found.</p><p class="updated">Last updated December 2026</p></div>
+<div><h2>Get in touch</h2><p>I’m in Portland, Oregon, and available for full-time work. I’m open to relocating anywhere in the US.</p><p class="updated">Last updated December 2026</p></div>
 <div class="links"><a class="btn acc" href="mailto:vamsi.eraganeni@gmail.com">vamsi.eraganeni@gmail.com</a><a class="btn ghost" href="../Vamsidhar_Reddy_Eraganeni_Resume.pdf">Resume</a><a class="btn ghost" href="https://www.linkedin.com/in/vamsireddysup/">LinkedIn</a></div>
 </footer>
 </body>

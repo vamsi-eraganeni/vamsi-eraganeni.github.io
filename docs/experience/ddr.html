@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DDR3/DDR4 silicon validation | Vamsidhar Reddy Eraganeni</title>
+<meta name="description" content="At Tata Elxsi, I tested an SoC’s DDR memory subsystem on silicon and automated daily checks.">
+<meta property="og:title" content="DDR3/DDR4 silicon validation | Vamsidhar Reddy Eraganeni">
+<meta property="og:description" content="At Tata Elxsi, I tested an SoC’s DDR memory subsystem on silicon and automated daily checks.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vamsireddysup.github.io/experience/ddr.html">
+<meta property="og:image" content="https://vamsireddysup.github.io/img/headshot.jpg">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top band"><a class="me" href="../index.html"><svg class="mini" width="26" height="26" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" fill="#0a5cff" stroke="white" stroke-width=".15"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg><span>Vamsidhar Reddy Eraganeni</span></a>
+<nav><a href="../index.html#about">About</a><a href="../index.html#projects">Projects</a><a href="../index.html#experience">Experience</a><a href="../Vamsidhar_Reddy_Eraganeni_Resume.pdf">Resume</a><a href="https://www.linkedin.com/in/vamsireddysup/">LinkedIn</a><a href="https://github.com/vamsireddysup">GitHub</a><a href="#contact">Contact</a></nav></header>
+
+<main style="--c:#d6dae0;--t:#111318">
+<section class="band phero">
+<div><p class="kick">Tata Elxsi · Bangalore</p>
+<h1>DDR3/DDR4 silicon validation</h1><p class="lede">At Tata Elxsi, I tested an SoC’s DDR memory subsystem on silicon and automated daily checks.</p><ul class="tags"><li>Linux</li><li>Python</li><li>Jenkins</li></ul></div>
+<a class="map-return" href="../index.html#chip-map"><svg class="mini" width="80" height="80" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" class="moff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" fill="#d6dae0" stroke="white" stroke-width=".15"/></svg>
+<span>You’re viewing DDR3/DDR4<strong>Back to chip map &rarr;</strong></span></a>
+</section>
+<section class="band walkthrough" aria-labelledby="route"><h2 id="route">From a stress pattern to a reproducible test</h2>
+<ol class="stages" style="--count:4"><li><h3>Choose a pattern</h3><p>Use walking ones, checkerboard or a pseudorandom bit sequence to exercise the memory.</p></li><li><h3>Run on silicon</h3><p>Run memory stress on Linux. Use Python and Jenkins for daily sanity and regression checks.</p></li><li><h3>Inspect read-back</h3><p>Compare read-back data with the expected pattern and reproduce a mismatch.</p></li><li><h3>Hand off the case</h3><p>Record logs and steps in JIRA for RTL debug and directed tests in pre-silicon DV.</p></li></ol></section>
+<section class="band cols3"><div><h2>What I checked</h2><p>I worked on the DDR3/DDR4 memory controller and AXI traffic paths on real silicon.</p></div><div><h2>What I built</h2><p>I automated initialization, sanity and regression checks with Python and Jenkins.</p></div><div><h2>How I checked it</h2><p>I exercised memory with directed patterns, memtester and stressapptest, and checked the behavior against the JEDEC specifications.</p></div></section>
+</main>
+<footer class="band foot" id="contact">
+<div><h2>Get in touch</h2><p>I’m in Portland, Oregon, and available for full-time work. I’m open to relocating anywhere in the US.</p><p class="updated">Last updated December 2026</p></div>
+<div class="links"><a class="btn acc" href="mailto:vamsi.eraganeni@gmail.com">vamsi.eraganeni@gmail.com</a><a class="btn ghost" href="../Vamsidhar_Reddy_Eraganeni_Resume.pdf">Resume</a><a class="btn ghost" href="https://www.linkedin.com/in/vamsireddysup/">LinkedIn</a></div>
+</footer>
+</body>
+</html>

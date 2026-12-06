@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Last-Level Cache Coherence Model | Vamsidhar Reddy Eraganeni</title>
-<meta name="description" content="A last-level cache model with MESI coherence, pseudo-LRU replacement and snoops from 3 other processors.">
-<meta property="og:title" content="Last-Level Cache Coherence Model | Vamsidhar Reddy Eraganeni">
-<meta property="og:description" content="A last-level cache model with MESI coherence, pseudo-LRU replacement and snoops from 3 other processors.">
+<title>Last-level cache coherence | Vamsidhar Reddy Eraganeni</title>
+<meta name="description" content="I modeled a shared cache and checked how snoops affected its tags and coherence state.">
+<meta property="og:title" content="Last-level cache coherence | Vamsidhar Reddy Eraganeni">
+<meta property="og:description" content="I modeled a shared cache and checked how snoops affected its tags and coherence state.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://vamsireddysup.github.io/projects/llc.html">
 <meta property="og:image" content="https://vamsireddysup.github.io/img/headshot.jpg">
@@ -15,51 +15,22 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header class="top band"><a class="me" href="../index.html"><svg class="mini" width="26" height="26" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" fill="#0a5cff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg><span>Vamsidhar Reddy Eraganeni</span></a>
+<header class="top band"><a class="me" href="../index.html"><svg class="mini" width="26" height="26" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" fill="#0a5cff" stroke="white" stroke-width=".15"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg><span>Vamsidhar Reddy Eraganeni</span></a>
 <nav><a href="../index.html#about">About</a><a href="../index.html#projects">Projects</a><a href="../index.html#experience">Experience</a><a href="../Vamsidhar_Reddy_Eraganeni_Resume.pdf">Resume</a><a href="https://www.linkedin.com/in/vamsireddysup/">LinkedIn</a><a href="https://github.com/vamsireddysup">GitHub</a><a href="#contact">Contact</a></nav></header>
 
-<main>
-<section class="phero band" style="--c:#ffb400;--t:#111318">
-<div><a class="back" href="../index.html#projects"><span aria-hidden="true">&larr;</span> All projects</a>
-<p class="kick">Cache model <span>&middot;</span> Project 6 of 6</p>
-<h1>Last-Level Cache Coherence Model</h1><p class="lede">The last-level cache is the big shared cache between the CPU cores and main memory. MESI is the set of rules that keeps each core&#x27;s copy of the data in agreement.</p><p class="lede2">A last-level cache model with MESI coherence, pseudo-LRU replacement and snoops from 3 other processors.</p><ul class="tags"><li>SystemVerilog</li><li>MESI</li><li>Python</li></ul></div>
-<div class="pfig"><svg class="mini" width="120" height="120" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" class="moff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" fill="#ffb400"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg></div>
+<main style="--c:#ffb400;--t:#111318">
+<section class="band phero">
+<div><p class="kick">Architecture modeling</p>
+<h1>Last-level cache coherence</h1><p class="lede">I modeled a shared cache and checked how snoops affected its tags and coherence state.</p><ul class="tags"><li>SystemVerilog</li><li>MESI</li><li>Python</li></ul></div>
+<a class="map-return" href="../index.html#chip-map"><svg class="mini" width="80" height="80" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" class="moff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" fill="#ffb400" stroke="white" stroke-width=".15"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg>
+<span>You’re viewing LLC<strong>Back to chip map &rarr;</strong></span></a>
 </section>
-<section class="band pmain"><div class="scroll diagram"><svg viewBox="0 0 760 330" role="img" aria-label="Last-Level Cache Coherence Model">
-<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
-<line x1="100" y1="80" x2="290" y2="140" class="ar" marker-end="url(#ah)"/>
-<text x="195.0" y="102.0" class="al">L1 messages</text>
-<line x1="180" y1="280" x2="290" y2="195" class="ar" marker-end="url(#ah)"/>
-<text x="235.0" y="229.5" class="al">requests</text>
-<line x1="600" y1="50" x2="490" y2="140" class="ar" marker-end="url(#ah)"/>
-<text x="545.0" y="87.0" class="al">snoop</text>
-<line x1="600" y1="165" x2="490" y2="165" class="ar" marker-end="url(#ah)"/>
-<text x="545.0" y="157.0" class="al">snoop</text>
-<line x1="600" y1="280" x2="490" y2="195" class="ar" marker-end="url(#ah)"/>
-<text x="545.0" y="229.5" class="al">snoop</text>
-<rect x="20" y="20" width="160" height="60" rx="6" class="b tb"/>
-<text x="100.0" y="46.0" class="bt">Our processor</text>
-<text x="100.0" y="64.0" class="bs">L1 above LLC</text>
-<rect x="20" y="250" width="160" height="60" rx="6" class="b seq"/>
-<text x="100.0" y="276.0" class="bt">Trace file</text>
-<text x="100.0" y="294.0" class="bs">directed traces</text>
-<rect x="290" y="110" width="200" height="110" rx="6" class="b dut" style="fill:#ffb400"/>
-<text x="390.0" y="152.0" class="bt" style="fill:#111318">LLC model</text>
-<text x="390.0" y="170.0" class="bs" style="fill:#111318">16 MB, 16-way</text>
-<text x="390.0" y="188.0" class="bs" style="fill:#111318">MESI + pseudo-LRU</text>
-<rect x="600" y="20" width="140" height="60" rx="6" class="b tb"/>
-<text x="670.0" y="55.0" class="bt">Processor 2</text>
-<rect x="600" y="135" width="140" height="60" rx="6" class="b tb"/>
-<text x="670.0" y="170.0" class="bt">Processor 3</text>
-<rect x="600" y="250" width="140" height="60" rx="6" class="b tb"/>
-<text x="670.0" y="285.0" class="bt">Processor 4</text>
-</svg></div>
-<aside><h2>How it fits together</h2><p>The model keeps tags and MESI state, since hits, misses and state changes do not depend on the data itself.</p></aside></section>
-<section class="band cols3"><div><h2>What I built</h2><ul><li>Modeled a 16 MB, 16-way last-level cache in SystemVerilog with MESI coherence and pseudo-LRU replacement.</li><li>Handled snoops from the other 3 processors, including RWIM, INVALIDATE and HITM cases, and kept the L1 inclusive.</li></ul></div><div><h2>How I checked it</h2><p>Checked it against a Python reference model on directed traces.</p></div><div><h2>What it reports</h2><p>Hits, misses and the hit ratio for each directed trace.</p></div></section>
-<section class="band nextp"><a href="pcie.html" style="--c:#0a5cff"><svg class="mini" width="56" height="56" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" fill="#0a5cff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg><span>Next project<strong>PCIe Transaction Layer Verification with UVM</strong></span></a></section>
+<section class="band walkthrough" aria-labelledby="route"><h2 id="route">Follow an invalidate snoop</h2>
+<ol class="stages" style="--count:3"><li><h3>Snoop arrives</h3><p>Another processor issues an invalidate for a cache line.</p></li><li><h3>Tag and state lookup</h3><p>The model looks up the address and examines the line’s MESI state.</p></li><li><h3>Coherence update</h3><p>A matching valid copy becomes invalid. The model also accounts for the inclusive L1.</p></li></ol></section>
+<section class="band cols3"><div><h2>What I checked</h2><p>I checked how a last-level cache handled local accesses and snoops from three other processors.</p></div><div><h2>What I built</h2><p>I modeled a 16 MB, 16-way inclusive cache with MESI states and pseudo-LRU replacement in SystemVerilog.</p></div><div><h2>How I checked it</h2><p>I ran directed traces through the cache and compared its behavior with a Python reference model.</p></div></section>
 </main>
 <footer class="band foot" id="contact">
-<div><h2>Want to hear more about this project?</h2><p>Email me and I can walk you through the testbench and what I found.</p><p class="updated">Last updated December 2026</p></div>
+<div><h2>Get in touch</h2><p>I’m in Portland, Oregon, and available for full-time work. I’m open to relocating anywhere in the US.</p><p class="updated">Last updated December 2026</p></div>
 <div class="links"><a class="btn acc" href="mailto:vamsi.eraganeni@gmail.com">vamsi.eraganeni@gmail.com</a><a class="btn ghost" href="../Vamsidhar_Reddy_Eraganeni_Resume.pdf">Resume</a><a class="btn ghost" href="https://www.linkedin.com/in/vamsireddysup/">LinkedIn</a></div>
 </footer>
 </body>
