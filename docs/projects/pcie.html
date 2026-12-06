@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PCIe Transaction Layer Verification with UVM | Vamsidhar Reddy Eraganeni</title>
-<meta name="description" content="A UVM testbench for a PCIe Transaction Layer, with a scoreboard that checks the TLP payloads byte by byte.">
+<meta name="description" content="A UVM environment for a PCIe Transaction Layer, from configuration through memory reads and writes.">
 <meta property="og:title" content="PCIe Transaction Layer Verification with UVM | Vamsidhar Reddy Eraganeni">
-<meta property="og:description" content="A UVM testbench for a PCIe Transaction Layer, with a scoreboard that checks the TLP payloads byte by byte.">
+<meta property="og:description" content="A UVM environment for a PCIe Transaction Layer, from configuration through memory reads and writes.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://vamsireddysup.github.io/projects/pcie.html">
 <meta property="og:image" content="https://vamsireddysup.github.io/img/headshot.jpg">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=d62903ee">
+<link rel="stylesheet" href="../style.css?v=77bd0cf1">
 </head>
 <body>
 <header class="top band"><a class="me" href="../index.html"><svg class="mini" width="26" height="26" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" class="mon" fill="#0a5cff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg><span>Vamsidhar Reddy Eraganeni</span></a>
@@ -21,51 +21,56 @@
 <main>
 <section class="phero band" style="--c:#0a5cff;--t:#ffffff">
 <div><a class="back" href="../index.html#projects"><span aria-hidden="true">&larr;</span> All projects</a>
-<p class="kick">UVM testbench <span>&middot;</span> Project 1 of 6</p>
-<h1>PCIe Transaction Layer Verification with UVM</h1><p class="lede">PCIe is the link a CPU uses to talk to devices like SSDs and GPUs. The Transaction Layer builds and checks the packets that cross that link.</p><p class="lede2">A UVM testbench for a PCIe Transaction Layer, with a scoreboard that checks the TLP payloads byte by byte.</p><ul class="tags"><li>UVM</li><li>PCIe</li><li>AXI4</li><li>QuestaSim</li></ul></div>
+<p class="kick">Protocol <span>&middot;</span> Project 1 of 6</p>
+<h1>PCIe Transaction Layer Verification with UVM</h1><p class="lede">A UVM environment for a PCIe Transaction Layer, from configuration through memory reads and writes.</p><ul class="tags"><li>UVM</li><li>PCIe</li><li>AXI4</li><li>QuestaSim</li></ul></div>
 <div class="pfig"><svg class="mini" width="120" height="120" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" class="mon" fill="#0a5cff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg></div>
 </section>
-<section class="band pmain"><div class="scroll diagram"><svg viewBox="0 0 760 330" role="img" aria-label="PCIe Transaction Layer Verification with UVM">
+<section class="band pmain"><div class="scroll diagram"><svg viewBox="0 0 760 330" role="img" aria-label="PCIe Transaction Layer Verification with UVM block diagram">
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
-<line x1="190" y1="65" x2="295" y2="140" class="ar" marker-end="url(#ah)"/>
-<circle r="4.5" class="pkt2" style="fill:#0a5cff"><animateMotion dur="1.43s" begin="-0.00s" repeatCount="indefinite" path="M190 65 L295 140"/></circle>
-<text x="242.5" y="94.5" class="al">AXI4</text>
-<line x1="190" y1="265" x2="295" y2="195" class="ar" marker-end="url(#ah)"/>
-<circle r="4.5" class="pkt2" style="fill:#0a5cff"><animateMotion dur="1.40s" begin="-0.35s" repeatCount="indefinite" path="M190 265 L295 195"/></circle>
-<text x="242.5" y="222.0" class="al">AXI4</text>
-<line x1="465" y1="165" x2="570" y2="165" class="ar" marker-end="url(#ah)"/>
-<circle r="4.5" class="pkt2" style="fill:#0a5cff"><animateMotion dur="1.17s" begin="-0.70s" repeatCount="indefinite" path="M465 165 L570 165"/></circle>
-<text x="517.5" y="157.0" class="al">TLPs</text>
-<line x1="380" y1="70" x2="380" y2="110" class="ar" marker-end="url(#ah)"/>
-<circle r="4.5" class="pkt2" style="fill:#0a5cff"><animateMotion dur="0.90s" begin="-1.05s" repeatCount="indefinite" path="M380 70 L380 110"/></circle>
-<line x1="655" y1="220" x2="655" y2="250" class="ar" marker-end="url(#ah)"/>
-<circle r="4.5" class="pkt2" style="fill:#0a5cff"><animateMotion dur="0.90s" begin="-1.40s" repeatCount="indefinite" path="M655 220 L655 250"/></circle>
-<rect x="20" y="30" width="170" height="70" rx="6" class="b tb"/>
-<text x="105.0" y="61.0" class="bt">Processor AXI4 agent</text>
-<text x="105.0" y="79.0" class="bs">register writes, descriptors</text>
-<rect x="20" y="230" width="170" height="70" rx="6" class="b tb"/>
-<text x="105.0" y="261.0" class="bt">Memory AXI4 agent</text>
-<text x="105.0" y="279.0" class="bs">system memory side</text>
-<rect x="295" y="110" width="170" height="110" rx="6" class="b dut" style="fill:#0a5cff"/>
-<text x="380.0" y="152.0" class="bt" style="fill:#ffffff">DUT</text>
-<text x="380.0" y="170.0" class="bs" style="fill:#ffffff">PCIe Transaction</text>
-<text x="380.0" y="188.0" class="bs" style="fill:#ffffff">Layer</text>
-<rect x="570" y="110" width="170" height="110" rx="6" class="b tb"/>
-<text x="655.0" y="161.0" class="bt">Data link agent</text>
-<text x="655.0" y="179.0" class="bs">TLP TX and RX</text>
-<rect x="295" y="10" width="170" height="60" rx="6" class="b seq"/>
-<text x="380.0" y="36.0" class="bt">Virtual sequences</text>
-<text x="380.0" y="54.0" class="bs">enum, BAR, mem rd/wr</text>
-<rect x="570" y="250" width="170" height="60" rx="6" class="b seq"/>
-<text x="655.0" y="276.0" class="bt">Scoreboard</text>
-<text x="655.0" y="294.0" class="bs">byte-level compare</text>
+<line x1="190" y1="125" x2="295" y2="125" class="ar" marker-end="url(#ah)" marker-start="url(#ah)"/>
+<circle r="4.5" class="pkt2" style="fill:#0a5cff"><animateMotion dur="1.17s" begin="-0.00s" repeatCount="indefinite" path="M190 125 L295 125"/></circle>
+<circle r="4.5" class="pkt2" style="fill:#0a5cff"><animateMotion dur="1.17s" begin="-0.58s" repeatCount="indefinite" path="M295 125 L190 125"/></circle>
+<text x="242.5" y="117.0" class="al">AXI4</text>
+<line x1="190" y1="215" x2="295" y2="215" class="ar" marker-end="url(#ah)" marker-start="url(#ah)"/>
+<circle r="4.5" class="pkt2" style="fill:#0a5cff"><animateMotion dur="1.17s" begin="-0.35s" repeatCount="indefinite" path="M190 215 L295 215"/></circle>
+<circle r="4.5" class="pkt2" style="fill:#0a5cff"><animateMotion dur="1.17s" begin="-0.93s" repeatCount="indefinite" path="M295 215 L190 215"/></circle>
+<text x="242.5" y="207.0" class="al">AXI4</text>
+<line x1="465" y1="145" x2="570" y2="145" class="ar" marker-end="url(#ah)"/>
+<circle r="4.5" class="pkt2" style="fill:#0a5cff"><animateMotion dur="1.17s" begin="-0.70s" repeatCount="indefinite" path="M465 145 L570 145"/></circle>
+<text x="517.5" y="137.0" class="al">TX TLPs</text>
+<line x1="570" y1="195" x2="465" y2="195" class="ar" marker-end="url(#ah)"/>
+<circle r="4.5" class="pkt2" style="fill:#0a5cff"><animateMotion dur="1.17s" begin="-1.05s" repeatCount="indefinite" path="M570 195 L465 195"/></circle>
+<text x="517.5" y="187.0" class="al">RX TLPs</text>
+<line x1="295" y1="35" x2="120" y2="95" class="ar dash" marker-end="url(#ah)"/>
+<line x1="465" y1="35" x2="640" y2="100" class="ar dash" marker-end="url(#ah)"/>
+<line x1="105" y1="245" x2="295" y2="297" class="ar dash" marker-end="url(#ah)"/>
+<line x1="655" y1="240" x2="465" y2="297" class="ar dash" marker-end="url(#ah)"/>
+<rect x="20" y="95" width="170" height="60" rx="6" class="b tb"/>
+<text x="105.0" y="121.0" class="bt">Processor AXI4 agent</text>
+<text x="105.0" y="139.0" class="bs">config and requests</text>
+<rect x="20" y="185" width="170" height="60" rx="6" class="b tb"/>
+<text x="105.0" y="211.0" class="bt">Memory AXI4 agent</text>
+<text x="105.0" y="229.0" class="bs">system memory side</text>
+<rect x="295" y="100" width="170" height="140" rx="6" class="b dut" style="fill:#0a5cff"/>
+<text x="380.0" y="157.0" class="bt" style="fill:#ffffff">DUT</text>
+<text x="380.0" y="175.0" class="bs" style="fill:#ffffff">PCIe Transaction</text>
+<text x="380.0" y="193.0" class="bs" style="fill:#ffffff">Layer</text>
+<rect x="570" y="100" width="170" height="140" rx="6" class="b tb"/>
+<text x="655.0" y="166.0" class="bt">Data link agent</text>
+<text x="655.0" y="184.0" class="bs">TLPs out and in</text>
+<rect x="295" y="10" width="170" height="50" rx="6" class="b seq"/>
+<text x="380.0" y="31.0" class="bt">Virtual sequence</text>
+<text x="380.0" y="49.0" class="bs">enum, BAR, mem rd/wr</text>
+<rect x="295" y="272" width="170" height="50" rx="6" class="b seq"/>
+<text x="380.0" y="293.0" class="bt">Scoreboard</text>
+<text x="380.0" y="311.0" class="bs">byte-level compare</text>
 </svg></div>
-<aside><h2>How it fits together</h2><p>Two AXI4 agents and a data link agent surround the Transaction Layer. A byte-level scoreboard compares the AXI4 memory data with the TLP payloads.</p></aside></section>
-<section class="band cols3"><div><h2>What I built</h2><ul><li>Built a UVM testbench for a PCIe Transaction Layer, with agents for the processor AXI4, memory AXI4 and data link interfaces.</li><li>Wrote constrained-random sequences for enumeration, BAR programming and memory read and write TLPs of different sizes.</li></ul></div><div><h2>How I checked it</h2><ul><li>Compared AXI4 memory data against TLP payloads in a byte-level scoreboard.</li><li>Closed coverage on all 7 TLP types.</li></ul></div><div><h2>What I found and fixed</h2><p>The scoreboard showed a requester ID error in the TLP header and a completion byte count mismatch that left memory reads hanging. I fixed both.</p></div></section>
+<aside><h2>Reading the diagram</h2><p>Two-headed arrows carry traffic both ways. The data link side has separate TX and RX paths. Dashed lines are sequence control and monitor paths into the scoreboard.</p></aside></section>
+<section class="band cols3"><div><h2>Testbench</h2><ul><li>Agents on the processor AXI4, memory AXI4 and data link interfaces.</li><li>Constrained-random sequences for enumeration, BAR programming and memory reads and writes of different sizes.</li></ul></div><div><h2>Checks</h2><ul><li>Byte-level scoreboard comparing AXI4 memory data with TLP payloads.</li><li>Functional coverage closed on all 7 TLP types.</li></ul></div><div><h2>Bugs found and fixed</h2><ul><li>Requester ID error in the TLP header.</li><li>Completion byte count mismatch that left memory reads hanging.</li></ul></div></section>
 <section class="band nextp"><a href="fifo.html" style="--c:#00a05a"><svg class="mini" width="56" height="56" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" class="moff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="mon" fill="#00a05a"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg><span>Next project<strong>Asynchronous FIFO: UVM and Formal</strong></span></a></section>
 </main>
 <footer class="band foot" id="contact">
-<div><h2>Want to hear more about this project?</h2><p>Email me and I can walk you through the testbench and what I found.</p><p class="updated">Last updated December 2026</p></div>
+<div><h2>Questions about this project?</h2><p>Email me and I'll walk you through the testbench.</p><p class="updated">Last updated December 2026</p></div>
 <div class="links"><a class="btn acc" href="mailto:vamsi.eraganeni@gmail.com">vamsi.eraganeni@gmail.com</a><a class="btn ghost" href="../Vamsidhar_Reddy_Eraganeni_Resume.pdf">Resume</a><a class="btn ghost" href="https://www.linkedin.com/in/vamsireddysup/">LinkedIn</a></div>
 </footer>
 </body>

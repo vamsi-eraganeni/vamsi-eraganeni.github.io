@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://vamsireddysup.github.io/img/headshot.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=d62903ee">
+<link rel="stylesheet" href="style.css?v=77bd0cf1">
 </head>
 <body>
 <header class="top band"><a class="me" href="index.html"><svg class="mini" width="26" height="26" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" class="mon" fill="#0a5cff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg><span>Vamsidhar Reddy Eraganeni</span></a>
@@ -24,54 +24,53 @@
 <div class="idrow"><img class="photo" src="img/headshot.jpg" alt="Photo of Vamsidhar Reddy Eraganeni" width="900" height="1350">
 <div><p class="kicker">M.S. ECE, Portland State University<br>December 2026</p><h1><span>Vamsidhar Reddy</span> <span>Eraganeni</span></h1></div></div>
 <p class="role">Design verification engineer, new M.S. grad</p>
-<p class="lede">I write UVM testbenches, assertions and formal proofs. Before my M.S., I spent a year at Tata Elxsi validating DDR memory on real silicon.</p>
+<p class="lede">I write UVM testbenches, assertions and formal proofs. Before my M.S. I spent a year at Tata Elxsi validating DDR memory on silicon.</p>
 <div class="links"><a class="btn dark" href="Vamsidhar_Reddy_Eraganeni_Resume.pdf">Download resume</a><a class="btn line" href="mailto:vamsi.eraganeni@gmail.com">Email me</a></div>
 <dl class="facts">
-<div><dt>Focus</dt><dd>UVM, SVA, formal proofs, emulation, DDR validation</dd></div>
-<div><dt>Looking for</dt><dd>Full-time ASIC/SoC design verification or silicon validation roles in the US</dd></div>
-<div><dt>Based in</dt><dd>Portland, OR. Open to relocating anywhere in the US.</dd></div>
-<div><dt>Available</dt><dd>Now, full-time</dd></div>
+<div><dt>Focus</dt><dd>UVM, SVA, formal, emulation, DDR validation</dd></div>
+<div><dt>Looking for</dt><dd>Full-time DV or silicon validation roles in the US</dd></div>
+<div><dt>Based in</dt><dd>Portland, OR. Open to relocating.</dd></div>
+<div><dt>Available</dt><dd>Now</dd></div>
 </dl>
 </div>
 <figure class="chip"><div class="die" id="die"></div>
-<figcaption id="cap"><em>How to read this chip</em><strong>Each colored block is one of my projects.</strong><span>The gray block is where I started, testing DDR memory on real silicon. The gold line runs from there to the work it led to. Pick a block to open it.</span></figcaption></figure>
+<figcaption id="cap"><strong>Each colored block is a project.</strong><span>The gray one is my DDR work at Tata Elxsi. Hover or tap a block to open it.</span></figcaption></figure>
 </section>
 
 <section class="band grey about" id="about">
 <h2>About me</h2>
 <div class="prose">
-<p>I got into verification through silicon. At Tata Elxsi I spent a year validating the DDR3/DDR4 memory subsystem of an SoC. When I found a failure I could reproduce, I sent it to the RTL team with logs and steps. I also passed it to the pre-silicon DV team so they could add it as a directed test in simulation. I wanted to be on that side and catch the bug before the chip is made. That is why I did my M.S. at Portland State.</p>
-<p>There I took SystemVerilog for Verification, Formal Verification of HW/SW Systems, Pre-Silicon Validation, Post-Silicon Validation and Emulation, and I finished in December 2026.</p>
-<p>The part I like most is debug: reading a waveform or a counterexample until I know why a check failed. I'm looking for a full-time DV or silicon validation job. I'm in Portland, OR, open to relocating, and I can start now.</p>
+<p>For a year I worked at Tata Elxsi in Bangalore on post-silicon validation of an SoC's DDR3/DDR4 memory subsystem. When I could reproduce a failure, I wrote it up for the RTL team, and the same case went to the pre-silicon DV team as a directed test. I wanted to be on that side, catching the bug in simulation instead of on silicon, so I came to Portland State for my M.S. in ECE.</p>
+<p>At PSU I took SystemVerilog for Verification, Pre-Silicon Validation, Formal Verification of HW/SW Systems and Emulation. Before Tata Elxsi I did a DV internship at Vyorius and verification training at Maven Silicon.</p>
 </div>
 </section>
 
 <section class="band" id="projects">
-<div class="sechead"><h2>Verification projects</h2><p>Six projects, from UVM testbenches to formal proofs and emulation. Each one has its own page with a block diagram, how I checked the design and what I found.</p></div>
+<div class="sechead"><h2>Verification projects</h2><p>Each page has a block diagram, how I checked the design and what I found.</p></div>
 <div class="cards"><a class="card" href="projects/pcie.html" style="--c:#0a5cff;--t:#ffffff">
-<div class="cband"><div class="crow"><span class="kick">UVM testbench</span><svg class="mini" width="34" height="34" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" class="mon" fill="#0a5cff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg></div>
-<h3>PCIe Transaction Layer Verification with UVM</h3></div><p class="short">A UVM testbench for a PCIe Transaction Layer, with a scoreboard that checks the TLP payloads byte by byte.</p>
-<p class="found"><b>Found and fixed</b> A requester ID error in the TLP header and a completion byte count mismatch that left memory reads hanging.</p>
+<div class="cband"><div class="crow"><span class="kick">Protocol</span><svg class="mini" width="34" height="34" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" class="mon" fill="#0a5cff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg></div>
+<h3>PCIe Transaction Layer Verification with UVM</h3></div><p class="short">A UVM environment for a PCIe Transaction Layer, from configuration through memory reads and writes.</p>
+<p class="found"><b>Bugs found</b> A requester ID error in the TLP header, and a completion byte count mismatch that hung memory reads.</p>
 <div class="cfoot"><ul class="tags"><li>UVM</li><li>PCIe</li><li>AXI4</li><li>QuestaSim</li></ul><span class="go">Read the project <span aria-hidden="true">&rarr;</span></span></div></a><a class="card" href="projects/fifo.html" style="--c:#00a05a;--t:#ffffff">
-<div class="cband"><div class="crow"><span class="kick">UVM and formal</span><svg class="mini" width="34" height="34" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" class="moff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="mon" fill="#00a05a"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg></div>
-<h3>Asynchronous FIFO: UVM and Formal</h3></div><p class="short">A clock domain crossing FIFO checked two ways, in UVM simulation and with VC Formal proofs.</p>
-<p class="found"><b>Found and fixed</b> A full-flag bug from a formal counterexample.</p>
+<div class="cband"><div class="crow"><span class="kick">Clock domain crossing</span><svg class="mini" width="34" height="34" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" class="moff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="mon" fill="#00a05a"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg></div>
+<h3>Asynchronous FIFO: UVM and Formal</h3></div><p class="short">A 32-bit, 64-entry FIFO across two clock domains that I designed, simulated in UVM and proved in VC Formal.</p>
+<p class="found"><b>Bug found</b> A full-flag bug, from a formal counterexample.</p>
 <div class="cfoot"><ul class="tags"><li>UVM</li><li>SVA</li><li>VC Formal</li><li>CDC</li></ul><span class="go">Read the project <span aria-hidden="true">&rarr;</span></span></div></a><a class="card" href="projects/arbiter.html" style="--c:#e6261f;--t:#ffffff">
-<div class="cband"><div class="crow"><span class="kick">Formal proof</span><svg class="mini" width="34" height="34" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" class="moff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="mon" fill="#e6261f"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg></div>
-<h3>Formal Verification of a Round-Robin Arbiter</h3></div><p class="short">A round-robin arbiter proved one-hot, fair and free of starvation with BMC and k-induction.</p>
-<p class="found"><b>Found and fixed</b> Grant and priority-update bugs from counterexamples, then closed every proof.</p>
+<div class="cband"><div class="crow"><span class="kick">Formal</span><svg class="mini" width="34" height="34" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" class="moff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="mon" fill="#e6261f"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg></div>
+<h3>Formal Verification of a Round-Robin Arbiter</h3></div><p class="short">An 8-requester round-robin arbiter I designed, then verified with SVA and formal proofs.</p>
+<p class="found"><b>Bugs found</b> Grant and priority-update bugs, traced from counterexamples.</p>
 <div class="cfoot"><ul class="tags"><li>SVA</li><li>Formal</li><li>k-induction</li></ul><span class="go">Read the project <span aria-hidden="true">&rarr;</span></span></div></a><a class="card" href="projects/router.html" style="--c:#14161a;--t:#ffffff">
 <div class="cband"><div class="crow"><span class="kick">Assertions</span><svg class="mini" width="34" height="34" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" class="moff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="mon" fill="#14161a"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg></div>
-<h3>Assertion-Based Verification of a 16x16 Router</h3></div><p class="short">SVA checkers bound into a 16x16 packet router without touching its RTL.</p>
-<p class="found"><b>Caught</b> An X on an output port and a fairness violation in the arbiter.</p>
+<h3>Assertion-Based Verification of a 16x16 Router</h3></div><p class="short">Assertion checkers added to a 16x16 packet router without changing its RTL.</p>
+<p class="found"><b>Caught</b> An X on an output port and an arbiter fairness violation, in a 2,000-packet regression.</p>
 <div class="cfoot"><ul class="tags"><li>SVA</li><li>bind</li><li>VCS</li></ul><span class="go">Read the project <span aria-hidden="true">&rarr;</span></span></div></a><a class="card" href="projects/emulation.html" style="--c:#9cbcff;--t:#111318">
 <div class="cband"><div class="crow"><span class="kick">Emulation</span><svg class="mini" width="34" height="34" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" class="moff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="mon" fill="#9cbcff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg></div>
-<h3>Emulation on Siemens Veloce2</h3></div><p class="short">A RISC-V SoC booted on Veloce2, and a host-side UVM testbench that drives an ALU on the emulator through SCE-MI.</p>
-<p class="found"><b>Result</b> Swept the host buffer from 1 KB to 64 KB. 8 KB kept the emulator running 93% of the time.</p>
+<h3>Emulation on Siemens Veloce2</h3></div><p class="short">A RISC-V Rocket SoC bring-up and a SCE-MI testbench for an ALU running on the emulator.</p>
+<p class="found"><b>Result</b> 1 million ALU transactions against a C reference model with no mismatches.</p>
 <div class="cfoot"><ul class="tags"><li>Veloce2</li><li>SCE-MI</li><li>DPI-C</li><li>RISC-V</li></ul><span class="go">Read the project <span aria-hidden="true">&rarr;</span></span></div></a><a class="card" href="projects/llc.html" style="--c:#ffb400;--t:#111318">
-<div class="cband"><div class="crow"><span class="kick">Cache model</span><svg class="mini" width="34" height="34" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" class="moff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="mon" fill="#ffb400"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg></div>
-<h3>Last-Level Cache Coherence Model</h3></div><p class="short">A last-level cache model with MESI coherence, pseudo-LRU replacement and snoops from 3 other processors.</p>
-<p class="found"><b>Result</b> Checked against a Python reference model, with the hit ratio reported for each trace.</p>
+<div class="cband"><div class="crow"><span class="kick">Architecture</span><svg class="mini" width="34" height="34" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" class="moff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="mon" fill="#ffb400"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg></div>
+<h3>Last-Level Cache Coherence Model</h3></div><p class="short">A 16 MB, 16-way last-level cache model in SystemVerilog, shared by 4 processors.</p>
+<p class="found"><b>Checked</b> Against a Python reference model on directed traces.</p>
 <div class="cfoot"><ul class="tags"><li>SystemVerilog</li><li>MESI</li><li>Python</li></ul><span class="go">Read the project <span aria-hidden="true">&rarr;</span></span></div></a></div>
 </section>
 
@@ -81,7 +80,7 @@
 </section>
 
 <section class="band" id="experience">
-<div class="sechead"><h2>Experience</h2><p>I started with a DV internship at Vyorius and a verification traineeship at Maven Silicon, then spent a year on post-silicon DDR validation at Tata Elxsi. That year pulled me toward pre-silicon DV, so I did my M.S. at Portland State and finished in December 2026.</p></div>
+<div class="sechead"><h2>Experience</h2></div>
 <div class="timeline" aria-hidden="true"><div class="trow"><div class="tlabel"><strong>Portland State University</strong><span>M.S. ECE</span></div>
 <div class="ttrack"><i class="school" style="left:47.06%;width:52.94%"></i></div></div><div class="trow"><div class="tlabel"><strong>Tata Elxsi</strong><span>Silicon Validation Engineer</span></div>
 <div class="ttrack"><i class="work" style="left:17.65%;width:25.49%"></i></div></div><div class="trow"><div class="tlabel"><strong>Maven Silicon</strong><span>ASIC Verification Trainee</span></div>
@@ -105,7 +104,7 @@
 </section>
 </main>
 <script>
-const BLOCKS=[{"id": "pcie", "x": 0, "y": 0, "w": 7, "h": 5, "c": "#0a5cff", "t": "#ffffff", "label": "PCIe TL", "sub": "UVM", "title": "PCIe Transaction Layer Verification with UVM", "kick": "UVM testbench", "plain": "PCIe is the link a CPU uses to talk to devices like SSDs and GPUs. The Transaction Layer builds and checks the packets that cross that link.", "href": "projects/pcie.html"}, {"id": "llc", "x": 7, "y": 0, "w": 5, "h": 5, "c": "#ffb400", "t": "#111318", "label": "LLC", "sub": "MESI", "title": "Last-Level Cache Coherence Model", "kick": "Cache model", "plain": "The last-level cache is the big shared cache between the CPU cores and main memory. MESI is the set of rules that keeps each core's copy of the data in agreement.", "href": "projects/llc.html"}, {"id": "fifo", "x": 0, "y": 5, "w": 4, "h": 4, "c": "#00a05a", "t": "#ffffff", "label": "Async FIFO", "sub": "UVM, formal", "title": "Asynchronous FIFO: UVM and Formal", "kick": "UVM and formal", "plain": "An asynchronous FIFO passes data between two parts of a chip that run on different clocks. Clock crossings are a common place for bugs that are hard to hit in simulation.", "href": "projects/fifo.html"}, {"id": "arbiter", "x": 4, "y": 5, "w": 4, "h": 4, "c": "#e6261f", "t": "#ffffff", "label": "Arbiter", "sub": "formal", "title": "Formal Verification of a Round-Robin Arbiter", "kick": "Formal proof", "plain": "An arbiter decides which of several requesters gets a shared resource next. Round-robin means everyone gets a turn.", "href": "projects/arbiter.html"}, {"id": "router", "x": 8, "y": 5, "w": 4, "h": 4, "c": "#14161a", "t": "#ffffff", "label": "Router", "sub": "SVA", "title": "Assertion-Based Verification of a 16x16 Router", "kick": "Assertions", "plain": "A router moves packets between 16 inputs and 16 outputs, with an arbiter deciding which packet goes next.", "href": "projects/router.html"}, {"id": "emulation", "x": 0, "y": 9, "w": 7, "h": 3, "c": "#9cbcff", "t": "#111318", "label": "Veloce2", "sub": "emulation", "title": "Emulation on Siemens Veloce2", "kick": "Emulation", "plain": "An emulator runs a chip design on special hardware, much faster than simulation, so you can boot real software on it.", "href": "projects/emulation.html"}, {"id": "ddr", "x": 7, "y": 9, "w": 5, "h": 3, "c": "#d6dae0", "t": "#111318", "label": "DDR3/DDR4", "sub": "Tata Elxsi", "title": "Silicon Validation Engineer at Tata Elxsi", "kick": "Where I started", "plain": "A year testing DDR3/DDR4 memory on real chips. The failures I could reproduce went to the pre-silicon DV team as new tests.", "href": "#experience"}];
+const BLOCKS=[{"id": "pcie", "x": 0, "y": 0, "w": 7, "h": 5, "c": "#0a5cff", "t": "#ffffff", "label": "PCIe TL", "sub": "UVM", "title": "PCIe Transaction Layer Verification with UVM", "kick": "Protocol", "short": "A UVM environment for a PCIe Transaction Layer, from configuration through memory reads and writes.", "href": "projects/pcie.html"}, {"id": "llc", "x": 7, "y": 0, "w": 5, "h": 5, "c": "#ffb400", "t": "#111318", "label": "LLC", "sub": "MESI", "title": "Last-Level Cache Coherence Model", "kick": "Architecture", "short": "A 16 MB, 16-way last-level cache model in SystemVerilog, shared by 4 processors.", "href": "projects/llc.html"}, {"id": "fifo", "x": 0, "y": 5, "w": 4, "h": 4, "c": "#00a05a", "t": "#ffffff", "label": "Async FIFO", "sub": "UVM, formal", "title": "Asynchronous FIFO: UVM and Formal", "kick": "Clock domain crossing", "short": "A 32-bit, 64-entry FIFO across two clock domains that I designed, simulated in UVM and proved in VC Formal.", "href": "projects/fifo.html"}, {"id": "arbiter", "x": 4, "y": 5, "w": 4, "h": 4, "c": "#e6261f", "t": "#ffffff", "label": "Arbiter", "sub": "formal", "title": "Formal Verification of a Round-Robin Arbiter", "kick": "Formal", "short": "An 8-requester round-robin arbiter I designed, then verified with SVA and formal proofs.", "href": "projects/arbiter.html"}, {"id": "router", "x": 8, "y": 5, "w": 4, "h": 4, "c": "#14161a", "t": "#ffffff", "label": "Router", "sub": "SVA", "title": "Assertion-Based Verification of a 16x16 Router", "kick": "Assertions", "short": "Assertion checkers added to a 16x16 packet router without changing its RTL.", "href": "projects/router.html"}, {"id": "emulation", "x": 0, "y": 9, "w": 7, "h": 3, "c": "#9cbcff", "t": "#111318", "label": "Veloce2", "sub": "emulation", "title": "Emulation on Siemens Veloce2", "kick": "Emulation", "short": "A RISC-V Rocket SoC bring-up and a SCE-MI testbench for an ALU running on the emulator.", "href": "projects/emulation.html"}, {"id": "ddr", "x": 7, "y": 9, "w": 5, "h": 3, "c": "#d6dae0", "t": "#111318", "label": "DDR3/DDR4", "sub": "Tata Elxsi", "title": "Silicon Validation Engineer, Tata Elxsi", "kick": "Experience", "short": "A year of post-silicon validation on an SoC's DDR3/DDR4 memory subsystem.", "href": "#experience"}];
 
 {
 const box=document.getElementById('die'),cap=document.getElementById('cap');
@@ -183,7 +182,7 @@ function show(id,quiet){
   if(quiet)return;
   if(!id){cap.innerHTML=capDefault;return;}
   const b=BLOCKS.find(z=>z.id===id);
-  cap.innerHTML=`<em>${esc(b.kick)}</em><strong>${esc(b.title)}</strong><span>${esc(b.plain)}</span>`;
+  cap.innerHTML=`<em>${esc(b.kick)}</em><strong>${esc(b.title)}</strong><span>${esc(b.short)}</span>`;
 }
 let ti=0;
 function startTour(){ if(calm||touched||tour||!visible)return; tour=setInterval(()=>{ if(touched||!visible){stopTour();return;} show(TOUR[ti%TOUR.length]); ti++; },3200); }
@@ -206,7 +205,7 @@ if(!calm&&'IntersectionObserver' in window){
 
 </script>
 <footer class="band foot" id="contact">
-<div><h2>Let's talk</h2><p>I'm looking for a full-time design verification or silicon validation job in the US. I finished my M.S. ECE at Portland State in December 2026 and I can start now. I'm in Portland, OR, and open to relocating. Email is the fastest way to reach me.</p><p class="updated">Last updated December 2026</p></div>
+<div><h2>Let's talk</h2><p>I'm looking for a full-time DV or silicon validation job in the US. Email is the fastest way to reach me.</p><p class="updated">Last updated December 2026</p></div>
 <div class="links"><a class="btn acc" href="mailto:vamsi.eraganeni@gmail.com">vamsi.eraganeni@gmail.com</a><a class="btn ghost" href="Vamsidhar_Reddy_Eraganeni_Resume.pdf">Resume</a><a class="btn ghost" href="https://www.linkedin.com/in/vamsireddysup/">LinkedIn</a></div>
 </footer>
 </body>

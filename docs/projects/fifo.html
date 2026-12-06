@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Asynchronous FIFO: UVM and Formal | Vamsidhar Reddy Eraganeni</title>
-<meta name="description" content="A clock domain crossing FIFO checked two ways, in UVM simulation and with VC Formal proofs.">
+<meta name="description" content="A 32-bit, 64-entry FIFO across two clock domains that I designed, simulated in UVM and proved in VC Formal.">
 <meta property="og:title" content="Asynchronous FIFO: UVM and Formal | Vamsidhar Reddy Eraganeni">
-<meta property="og:description" content="A clock domain crossing FIFO checked two ways, in UVM simulation and with VC Formal proofs.">
+<meta property="og:description" content="A 32-bit, 64-entry FIFO across two clock domains that I designed, simulated in UVM and proved in VC Formal.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://vamsireddysup.github.io/projects/fifo.html">
 <meta property="og:image" content="https://vamsireddysup.github.io/img/headshot.jpg">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=d62903ee">
+<link rel="stylesheet" href="../style.css?v=77bd0cf1">
 </head>
 <body>
 <header class="top band"><a class="me" href="../index.html"><svg class="mini" width="26" height="26" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" class="mon" fill="#0a5cff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg><span>Vamsidhar Reddy Eraganeni</span></a>
@@ -21,48 +21,51 @@
 <main>
 <section class="phero band" style="--c:#00a05a;--t:#ffffff">
 <div><a class="back" href="../index.html#projects"><span aria-hidden="true">&larr;</span> All projects</a>
-<p class="kick">UVM and formal <span>&middot;</span> Project 2 of 6</p>
-<h1>Asynchronous FIFO: UVM and Formal</h1><p class="lede">An asynchronous FIFO passes data between two parts of a chip that run on different clocks. Clock crossings are a common place for bugs that are hard to hit in simulation.</p><p class="lede2">A clock domain crossing FIFO checked two ways, in UVM simulation and with VC Formal proofs.</p><ul class="tags"><li>UVM</li><li>SVA</li><li>VC Formal</li><li>CDC</li></ul></div>
+<p class="kick">Clock domain crossing <span>&middot;</span> Project 2 of 6</p>
+<h1>Asynchronous FIFO: UVM and Formal</h1><p class="lede">A 32-bit, 64-entry FIFO across two clock domains that I designed, simulated in UVM and proved in VC Formal.</p><ul class="tags"><li>UVM</li><li>SVA</li><li>VC Formal</li><li>CDC</li></ul></div>
 <div class="pfig"><svg class="mini" width="120" height="120" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" class="moff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="mon" fill="#00a05a"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg></div>
 </section>
-<section class="band pmain"><div class="scroll diagram"><svg viewBox="0 0 760 330" role="img" aria-label="Asynchronous FIFO: UVM and Formal">
+<section class="band pmain"><div class="scroll diagram"><svg viewBox="0 0 760 330" role="img" aria-label="Asynchronous FIFO: UVM and Formal block diagram">
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
-<line x1="180" y1="165" x2="290" y2="165" class="ar" marker-end="url(#ah)"/>
-<circle r="4.5" class="pkt2" style="fill:#00a05a"><animateMotion dur="1.22s" begin="-0.00s" repeatCount="indefinite" path="M180 165 L290 165"/></circle>
-<text x="235.0" y="157.0" class="al">wdata</text>
-<line x1="470" y1="165" x2="580" y2="165" class="ar" marker-end="url(#ah)"/>
-<circle r="4.5" class="pkt2" style="fill:#00a05a"><animateMotion dur="1.22s" begin="-0.35s" repeatCount="indefinite" path="M470 165 L580 165"/></circle>
-<text x="525.0" y="157.0" class="al">rdata</text>
-<line x1="380" y1="60" x2="380" y2="90" class="ar" marker-end="url(#ah)"/>
-<circle r="4.5" class="pkt2" style="fill:#00a05a"><animateMotion dur="0.90s" begin="-0.70s" repeatCount="indefinite" path="M380 60 L380 90"/></circle>
-<line x1="380" y1="240" x2="380" y2="270" class="ar" marker-end="url(#ah)"/>
-<circle r="4.5" class="pkt2" style="fill:#00a05a"><animateMotion dur="0.90s" begin="-1.05s" repeatCount="indefinite" path="M380 240 L380 270"/></circle>
-<rect x="20" y="120" width="160" height="90" rx="6" class="b tb"/>
-<text x="100.0" y="152.0" class="bt">Write agent</text>
-<text x="100.0" y="170.0" class="bs">wclk domain</text>
-<text x="100.0" y="188.0" class="bs">random bursts</text>
+<line x1="180" y1="140" x2="290" y2="140" class="ar" marker-end="url(#ah)"/>
+<circle r="4.5" class="pkt2" style="fill:#00a05a"><animateMotion dur="1.22s" begin="-0.00s" repeatCount="indefinite" path="M180 140 L290 140"/></circle>
+<text x="235.0" y="132.0" class="al">wdata, winc</text>
+<line x1="290" y1="190" x2="180" y2="190" class="ar" marker-end="url(#ah)"/>
+<circle r="4.5" class="pkt2" style="fill:#00a05a"><animateMotion dur="1.22s" begin="-0.35s" repeatCount="indefinite" path="M290 190 L180 190"/></circle>
+<text x="235.0" y="182.0" class="al">full</text>
+<line x1="470" y1="140" x2="580" y2="140" class="ar" marker-end="url(#ah)"/>
+<circle r="4.5" class="pkt2" style="fill:#00a05a"><animateMotion dur="1.22s" begin="-0.70s" repeatCount="indefinite" path="M470 140 L580 140"/></circle>
+<text x="525.0" y="132.0" class="al">rdata, empty</text>
+<line x1="580" y1="190" x2="470" y2="190" class="ar" marker-end="url(#ah)"/>
+<circle r="4.5" class="pkt2" style="fill:#00a05a"><animateMotion dur="1.22s" begin="-1.05s" repeatCount="indefinite" path="M580 190 L470 190"/></circle>
+<text x="525.0" y="182.0" class="al">rinc</text>
+<line x1="380" y1="60" x2="380" y2="90" class="ar dash" marker-end="url(#ah)"/>
+<line x1="100" y1="220" x2="290" y2="290" class="ar dash" marker-end="url(#ah)"/>
+<line x1="660" y1="220" x2="470" y2="290" class="ar dash" marker-end="url(#ah)"/>
+<rect x="20" y="110" width="160" height="110" rx="6" class="b tb"/>
+<text x="100.0" y="161.0" class="bt">Write agent</text>
+<text x="100.0" y="179.0" class="bs">wclk domain</text>
 <rect x="290" y="90" width="180" height="150" rx="6" class="b dut" style="fill:#00a05a"/>
 <text x="380.0" y="143.0" class="bt" style="fill:#ffffff">DUT</text>
 <text x="380.0" y="161.0" class="bs" style="fill:#ffffff">async FIFO 32x64</text>
 <text x="380.0" y="179.0" class="bs" style="fill:#ffffff">Gray pointers</text>
 <text x="380.0" y="197.0" class="bs" style="fill:#ffffff">2-flop sync</text>
-<rect x="580" y="120" width="160" height="90" rx="6" class="b tb"/>
-<text x="660.0" y="152.0" class="bt">Read agent</text>
-<text x="660.0" y="170.0" class="bs">rclk domain</text>
-<text x="660.0" y="188.0" class="bs">random pauses</text>
+<rect x="580" y="110" width="160" height="110" rx="6" class="b tb"/>
+<text x="660.0" y="161.0" class="bt">Read agent</text>
+<text x="660.0" y="179.0" class="bs">rclk domain</text>
 <rect x="290" y="10" width="180" height="50" rx="6" class="b seq"/>
 <text x="380.0" y="31.0" class="bt">SVA + coverage</text>
-<text x="380.0" y="49.0" class="bs">full, empty, wrap</text>
+<text x="380.0" y="49.0" class="bs">also proved in VC Formal</text>
 <rect x="290" y="270" width="180" height="50" rx="6" class="b seq"/>
 <text x="380.0" y="291.0" class="bt">Reference model</text>
 <text x="380.0" y="309.0" class="bs">data order check</text>
 </svg></div>
-<aside><h2>How it fits together</h2><p>Write and read sides run on separate clocks. The same RTL went through UVM simulation and formal proofs.</p></aside></section>
-<section class="band cols3"><div><h2>What I built</h2><p>I designed a 32-bit, 64-entry asynchronous FIFO with Gray-code pointers and two-flop synchronizers for clock domain crossing.</p></div><div><h2>How I checked it</h2><ul><li>Built a UVM testbench with read and write agents, constrained-random sequences and a reference model to check data order.</li><li>Added SVA and coverage for full, empty, overflow, underflow and pointer wraparound across different clock ratios.</li><li>Proved the Gray-code pointer, full/empty flag and data-ordering properties across 2 independent clocks in VC Formal.</li><li>Used cover properties to confirm full and empty were reachable.</li></ul></div><div><h2>What I found and fixed</h2><p>VC Formal gave a counterexample for the full-flag property. I traced it to a full-flag bug, fixed the RTL, and the property proved after the fix.</p></div></section>
+<aside><h2>Reading the diagram</h2><p>Each agent runs in its own clock domain. Dashed lines are the SVA attached to the FIFO and the monitor paths into the reference model.</p></aside></section>
+<section class="band cols3"><div><h2>Design</h2><ul><li>Gray-code read and write pointers.</li><li>Two-flop synchronizers for the clock crossing.</li></ul></div><div><h2>Checks</h2><ul><li>UVM read and write agents with constrained-random sequences and a reference model for data order.</li><li>SVA and coverage for full, empty, overflow, underflow and pointer wraparound at different clock ratios.</li><li>VC Formal proofs of the Gray-code pointer, full/empty flag and data-ordering properties.</li><li>Cover properties to confirm full and empty are reachable.</li></ul></div><div><h2>Bug found and fixed</h2><p>VC Formal found a counterexample for the full-flag property. The cause was a bug in the full-flag logic. I fixed it and the property passed.</p></div></section>
 <section class="band nextp"><a href="arbiter.html" style="--c:#e6261f"><svg class="mini" width="56" height="56" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" class="moff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="mon" fill="#e6261f"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg><span>Next project<strong>Formal Verification of a Round-Robin Arbiter</strong></span></a></section>
 </main>
 <footer class="band foot" id="contact">
-<div><h2>Want to hear more about this project?</h2><p>Email me and I can walk you through the testbench and what I found.</p><p class="updated">Last updated December 2026</p></div>
+<div><h2>Questions about this project?</h2><p>Email me and I'll walk you through the testbench.</p><p class="updated">Last updated December 2026</p></div>
 <div class="links"><a class="btn acc" href="mailto:vamsi.eraganeni@gmail.com">vamsi.eraganeni@gmail.com</a><a class="btn ghost" href="../Vamsidhar_Reddy_Eraganeni_Resume.pdf">Resume</a><a class="btn ghost" href="https://www.linkedin.com/in/vamsireddysup/">LinkedIn</a></div>
 </footer>
 </body>

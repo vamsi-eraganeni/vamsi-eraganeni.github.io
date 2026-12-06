@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Emulation on Siemens Veloce2 | Vamsidhar Reddy Eraganeni</title>
-<meta name="description" content="A RISC-V SoC booted on Veloce2, and a host-side UVM testbench that drives an ALU on the emulator through SCE-MI.">
+<meta name="description" content="A RISC-V Rocket SoC bring-up and a SCE-MI testbench for an ALU running on the emulator.">
 <meta property="og:title" content="Emulation on Siemens Veloce2 | Vamsidhar Reddy Eraganeni">
-<meta property="og:description" content="A RISC-V SoC booted on Veloce2, and a host-side UVM testbench that drives an ALU on the emulator through SCE-MI.">
+<meta property="og:description" content="A RISC-V Rocket SoC bring-up and a SCE-MI testbench for an ALU running on the emulator.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://vamsireddysup.github.io/projects/emulation.html">
 <meta property="og:image" content="https://vamsireddysup.github.io/img/headshot.jpg">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=d62903ee">
+<link rel="stylesheet" href="../style.css?v=77bd0cf1">
 </head>
 <body>
 <header class="top band"><a class="me" href="../index.html"><svg class="mini" width="26" height="26" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" class="mon" fill="#0a5cff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg><span>Vamsidhar Reddy Eraganeni</span></a>
@@ -22,21 +22,18 @@
 <section class="phero band" style="--c:#9cbcff;--t:#111318">
 <div><a class="back" href="../index.html#projects"><span aria-hidden="true">&larr;</span> All projects</a>
 <p class="kick">Emulation <span>&middot;</span> Project 5 of 6</p>
-<h1>Emulation on Siemens Veloce2</h1><p class="lede">An emulator runs a chip design on special hardware, much faster than simulation, so you can boot real software on it.</p><p class="lede2">A RISC-V SoC booted on Veloce2, and a host-side UVM testbench that drives an ALU on the emulator through SCE-MI.</p><ul class="tags"><li>Veloce2</li><li>SCE-MI</li><li>DPI-C</li><li>RISC-V</li></ul></div>
+<h1>Emulation on Siemens Veloce2</h1><p class="lede">A RISC-V Rocket SoC bring-up and a SCE-MI testbench for an ALU running on the emulator.</p><ul class="tags"><li>Veloce2</li><li>SCE-MI</li><li>DPI-C</li><li>RISC-V</li></ul></div>
 <div class="pfig"><svg class="mini" width="120" height="120" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" class="moff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="moff"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="mon" fill="#9cbcff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg></div>
 </section>
-<section class="band pmain"><div class="scroll diagram"><svg viewBox="0 0 760 330" role="img" aria-label="Emulation on Siemens Veloce2">
+<section class="band pmain"><div class="scroll diagram"><svg viewBox="0 0 760 330" role="img" aria-label="Emulation on Siemens Veloce2 block diagram">
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
-<line x1="200" y1="145" x2="320" y2="145" class="ar" marker-end="url(#ah)"/>
-<circle r="4.5" class="pkt2" style="fill:#9cbcff"><animateMotion dur="1.33s" begin="-0.00s" repeatCount="indefinite" path="M200 145 L320 145"/></circle>
-<text x="260.0" y="137.0" class="al">transactions</text>
-<line x1="470" y1="145" x2="580" y2="145" class="ar" marker-end="url(#ah)"/>
-<circle r="4.5" class="pkt2" style="fill:#9cbcff"><animateMotion dur="1.22s" begin="-0.35s" repeatCount="indefinite" path="M470 145 L580 145"/></circle>
-<line x1="580" y1="190" x2="470" y2="190" class="ar" marker-end="url(#ah)"/>
-<circle r="4.5" class="pkt2" style="fill:#9cbcff"><animateMotion dur="1.22s" begin="-0.70s" repeatCount="indefinite" path="M580 190 L470 190"/></circle>
-<line x1="320" y1="190" x2="200" y2="190" class="ar" marker-end="url(#ah)"/>
-<circle r="4.5" class="pkt2" style="fill:#9cbcff"><animateMotion dur="1.33s" begin="-1.05s" repeatCount="indefinite" path="M320 190 L200 190"/></circle>
-<text x="260.0" y="182.0" class="al">results</text>
+<line x1="200" y1="165" x2="320" y2="165" class="ar" marker-end="url(#ah)" marker-start="url(#ah)"/>
+<circle r="4.5" class="pkt2" style="fill:#9cbcff"><animateMotion dur="1.33s" begin="-0.00s" repeatCount="indefinite" path="M200 165 L320 165"/></circle>
+<circle r="4.5" class="pkt2" style="fill:#9cbcff"><animateMotion dur="1.33s" begin="-0.67s" repeatCount="indefinite" path="M320 165 L200 165"/></circle>
+<text x="260.0" y="157.0" class="al">transactions</text>
+<line x1="470" y1="165" x2="580" y2="165" class="ar" marker-end="url(#ah)" marker-start="url(#ah)"/>
+<circle r="4.5" class="pkt2" style="fill:#9cbcff"><animateMotion dur="1.22s" begin="-0.35s" repeatCount="indefinite" path="M470 165 L580 165"/></circle>
+<circle r="4.5" class="pkt2" style="fill:#9cbcff"><animateMotion dur="1.22s" begin="-0.96s" repeatCount="indefinite" path="M580 165 L470 165"/></circle>
 <rect x="20" y="40" width="180" height="250" rx="6" class="b tb"/>
 <text x="110.0" y="143.0" class="bt">Host workstation</text>
 <text x="110.0" y="161.0" class="bs">UVM testbench</text>
@@ -44,19 +41,19 @@
 <text x="110.0" y="197.0" class="bs">DPI-C UART console</text>
 <rect x="320" y="125" width="150" height="80" rx="6" class="b seq"/>
 <text x="395.0" y="161.0" class="bt">SCE-MI pipes</text>
-<text x="395.0" y="179.0" class="bs">buffer 1 KB to 64 KB</text>
+<text x="395.0" y="179.0" class="bs">1 KB to 64 KB buffer</text>
 <rect x="580" y="40" width="160" height="250" rx="6" class="b dut" style="fill:#9cbcff"/>
 <text x="660.0" y="143.0" class="bt" style="fill:#111318">Veloce2 emulator</text>
 <text x="660.0" y="161.0" class="bs" style="fill:#111318">ALU DUT</text>
 <text x="660.0" y="179.0" class="bs" style="fill:#111318">RISC-V Rocket SoC</text>
 <text x="660.0" y="197.0" class="bs" style="fill:#111318">SRAM, UART</text>
 </svg></div>
-<aside><h2>How it fits together</h2><p>The testbench and models stay on the host, the design runs on the emulator, and the two talk through SCE-MI pipes.</p></aside></section>
-<section class="band cols3"><div><h2>What I built</h2><ul><li>Brought up a RISC-V Rocket core SoC on Veloce2, with a DPI-C UART on the host side for console output.</li><li>Fixed partitioning, SRAM initialization and memory download errors, then booted the core and read its UART output.</li><li>Wrote SCE-MI pipe transactors connecting a host-side UVM testbench to a multi-cycle ALU running on the emulator.</li></ul></div><div><h2>How I checked it</h2><p>I ran 1 million ALU transactions against a C reference model with no mismatches, then repeated the run in QuestaSim.</p></div><div><h2>Results</h2><p>I swept the host-to-emulator buffer from 1 KB to 64 KB. 8 KB worked best and kept the emulator running 93% of the time.</p></div></section>
+<aside><h2>Reading the diagram</h2><p>The testbench and C model stay on the host. The design runs on the emulator, and the two sides exchange transactions through SCE-MI pipes.</p></aside></section>
+<section class="band cols3"><div><h2>SoC bring-up</h2><ul><li>RISC-V Rocket core SoC with a DPI-C UART on the host for console output.</li><li>Fixed partitioning, SRAM initialization and memory download errors, then booted the core and read its UART output.</li></ul></div><div><h2>ALU testbench</h2><ul><li>SCE-MI pipe transactors between a host-side UVM testbench and a multi-cycle ALU on the emulator.</li><li>Same 1 million transactions repeated in QuestaSim.</li></ul></div><div><h2>Buffer tuning</h2><p>Swept the host-to-emulator buffer from 1 KB to 64 KB. 8 KB was best, with the emulator running 93% of the time.</p></div></section>
 <section class="band nextp"><a href="llc.html" style="--c:#ffb400"><svg class="mini" width="56" height="56" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="6.7" height="4.7" class="moff"/><rect x="7.15" y="0.15" width="4.7" height="4.7" class="mon" fill="#ffb400"/><rect x="0.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="5.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="9.15" width="6.7" height="2.7" class="moff"/><rect x="7.15" y="9.15" width="4.7" height="2.7" class="moff"/></svg><span>Next project<strong>Last-Level Cache Coherence Model</strong></span></a></section>
 </main>
 <footer class="band foot" id="contact">
-<div><h2>Want to hear more about this project?</h2><p>Email me and I can walk you through the testbench and what I found.</p><p class="updated">Last updated December 2026</p></div>
+<div><h2>Questions about this project?</h2><p>Email me and I'll walk you through the testbench.</p><p class="updated">Last updated December 2026</p></div>
 <div class="links"><a class="btn acc" href="mailto:vamsi.eraganeni@gmail.com">vamsi.eraganeni@gmail.com</a><a class="btn ghost" href="../Vamsidhar_Reddy_Eraganeni_Resume.pdf">Resume</a><a class="btn ghost" href="https://www.linkedin.com/in/vamsireddysup/">LinkedIn</a></div>
 </footer>
 </body>
