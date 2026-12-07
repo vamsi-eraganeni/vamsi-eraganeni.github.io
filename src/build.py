@@ -343,7 +343,11 @@ def index():
         seen = ('<p class="seen">Shown in ' + ", ".join(f'<a href="{h}">{e(t)}</a>' for t, h in where) + "</p>") if where else '<p class="seen">Used across the projects</p>'
         return f'<div class="srow"><h3>{e(k)}</h3><ul class="chips">{"".join(f"<li>{e(x)}</li>" for x in items)}</ul>{seen}</div>'
     skills = "".join(srow(*s) for s in SKILLS)
-    certs = "".join(f'<a class="badge" href="https://www.credly.com/badges/{i}/public_url"><img src="{img}" alt="" width="64" height="64" loading="lazy"{' style="transform:scale(1.55)"' if 'RTL Design' in n else ''}><span><strong>{e(n)}</strong>{e(o)} exam, {e(d)}</span></a>' for n, o, d, i, img in BADGES)
+    def badge(n, o, d, i, img):
+        big = ' style="transform:scale(1.55)"' if "RTL Design" in n else ""
+        return (f'<a class="badge" href="https://www.credly.com/badges/{i}/public_url"><img src="{img}" alt="" width="64" height="64" loading="lazy"{big}>'
+                f'<span><strong>{e(n)}</strong>{e(o)} exam, {e(d)}</span></a>')
+    certs = "".join(badge(*b) for b in BADGES)
     DDR = dict(title="Silicon Validation Engineer, Tata Elxsi", kick="Experience",
                short="A year of post-silicon validation on an SoC's DDR3/DDR4 memory subsystem.")
     blocks = json.dumps([dict(b, **({k: FBY[b['id']][k] for k in ("title", "kick", "short")} if b['id'] in FBY else DDR),
