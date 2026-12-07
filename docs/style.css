@@ -270,4 +270,5 @@ a:focus-visible{outline:3px solid #0a5cff;outline-offset:3px;border-radius:4px}
   .axis>div:first-child{display:none}
   .photo{width:88px}
 }
+@media(max-width:360px){.top nav{gap:2px 12px}.top nav a{font-size:14px}.badge{gap:10px;padding:8px 10px}.badge img,.certicon{width:56px;height:56px}}
 @media(prefers-reduced-motion:reduce){.pkt,.pkt2{display:none}.flow{animation:none}html{scroll-behavior:auto}.card,.btn,.blk .bk{transition:none}.card:hover{transform:none}}
