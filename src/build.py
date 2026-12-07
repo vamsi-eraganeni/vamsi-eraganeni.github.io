@@ -275,6 +275,15 @@ BADGES = [
   ("Essential SystemVerilog for UVM", "Cadence", "Mar 2025", "f3e7f7a6-8bf7-4f9a-b6a2-dca8b75be7c9", "https://images.credly.com/images/e5d83252-20b1-4515-98df-5b7d0c46ab35/image.png"),
   ("C++ Language Fundamentals", "Cadence", "Jan 2024", "64b7bb07-2a15-4820-a32c-303149d3d660", "https://images.credly.com/images/2359c07c-9fc2-4b56-a362-90161cc59906/C_Language_Fundamentals_for_Design_and_Verification_v12.2.png"),
 ]
+# Synopsys course certificates with no Credly badge; the owner shares them from Google Drive (same links as on LinkedIn)
+COURSE_CERTS = [
+  ("VCS: RTL and Gate Level Simulation", "Aug 2025", "https://drive.google.com/file/d/1Zcu8rU8rne6Zmm6h8lJQvZXvunIEB6mM/view"),
+  ("Verdi: Debugging with Verdi I", "Aug 2025", "https://drive.google.com/file/d/1KsaDElKRVUFKKk6eUA8CDq7p1_hr6sj4/view"),
+  ("Verdi: Debugging with Verdi II", "Aug 2025", "https://drive.google.com/file/d/1UmvHQNDF9JYZ5c-TVFXvvx48IG8xmShg/view"),
+]
+CERT_ICON = ('<svg class="certicon" viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="6" width="40" height="52" rx="4" fill="none" stroke="currentColor" stroke-width="3"/>'
+             '<path d="M20 18h24M20 26h24M20 34h14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>'
+             '<circle cx="42" cy="44" r="7" fill="#ffb400"/><path d="M38 50l-2 8 6-3 6 3-2-8" fill="#ffb400"/></svg>')
 
 FONT = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
         '<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">')
@@ -344,10 +353,11 @@ def index():
         return f'<div class="srow"><h3>{e(k)}</h3><ul class="chips">{"".join(f"<li>{e(x)}</li>" for x in items)}</ul>{seen}</div>'
     skills = "".join(srow(*s) for s in SKILLS)
     def badge(n, o, d, i, img):
-        big = ' style="transform:scale(1.55)"' if "RTL Design" in n else ""
+        big = ""
         return (f'<a class="badge" href="https://www.credly.com/badges/{i}/public_url"><img src="{img}" alt="" width="64" height="64" loading="lazy"{big}>'
                 f'<span><strong>{e(n)}</strong>{e(o)} exam, {e(d)}</span></a>')
-    certs = "".join(badge(*b) for b in BADGES)
+    certs = "".join(badge(*b) for b in BADGES) + "".join(
+        f'<a class="badge" href="{u}">{CERT_ICON}<span><strong>{e(n)}</strong>Synopsys course, {e(d)}</span></a>' for n, d, u in COURSE_CERTS)
     DDR = dict(title="Silicon Validation Engineer, Tata Elxsi", kick="Experience",
                short="A year of post-silicon validation on an SoC's DDR3/DDR4 memory subsystem.")
     blocks = json.dumps([dict(b, **({k: FBY[b['id']][k] for k in ("title", "kick", "short")} if b['id'] in FBY else DDR),
@@ -409,7 +419,7 @@ def index():
 <p><strong>B.Tech., Electronics and Communication Engineering</strong><br>SASTRA University, India, May 2023, GPA 3.67/4.0</p>
 <p><strong>Honors</strong><br>ELSA Merit Scholarship, Portland State University, 2025</p></div>
 </div>
-<div><h2>Certifications</h2><p class="mute certnote">Exam badges from Synopsys and Cadence. Each one links to its verification page on <a href="{CREDLY}">Credly</a>.</p><div class="badges">{certs}</div></div>
+<div><h2>Certifications</h2><p class="mute certnote">Exam badges link to their verification pages on <a href="{CREDLY}">Credly</a>. Course certificates open as PDFs.</p><div class="badges">{certs}</div></div>
 </section>
 </main>
 <script>
