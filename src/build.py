@@ -186,10 +186,10 @@ FEATURED = [
              ("How I checked it", ["SVA for one-hot grants, fairness and no starvation.", "Proofs with bounded model checking and k-induction."]),
              ("Bugs I found and fixed", ["The counterexamples pointed to bugs in the grant logic and the priority update. All proofs pass after the fixes."])]),
   dict(slug="router", kick="Assertions", title="Assertion-Based Verification of a 16x16 Router", short="SVA checkers added to a 16x16 packet router without changing its RTL.", foundl="Caught", found="An X on an output port and an arbiter fairness violation, in a 2,000-packet regression.", tags=["SVA", "bind", "VCS"], note="Packets flow one way through the router. The checkers are attached with bind and only observe.",
-       secs=[("What I built", ["An X-propagation checker on every output port.", "A fairness checker on the arbiter.", "Both attach with bind, so the router RTL stayed the same."]),
+       secs=[("What I built", ["An X-propagation checker on every output port.", "A fairness checker on the arbiter."]),
              ("How I checked it", ["A 2,000-packet regression in VCS with the checkers attached."]),
              ("What the checkers caught", ["An X on an output port.", "A fairness violation in the arbiter."])]),
-  dict(slug="emulation", kick="Emulation", title="Emulation on Siemens Veloce2", short="My first time on a hardware emulator: a RISC-V SoC bring-up and a SCE-MI testbench for an ALU on Siemens Veloce2.", foundl="Result", found="1 million ALU transactions against a C reference model with no mismatches.", tags=["Veloce2", "SCE-MI", "DPI-C", "RISC-V"], note="The testbench and C model stay on the host. The design runs on the emulator, and the two sides exchange transactions through SCE-MI pipes.",
+  dict(slug="emulation", kick="Emulation", title="Emulation on Siemens Veloce2", short="My first time on a hardware emulator: a RISC-V SoC bring-up and a SCE-MI testbench for an ALU.", foundl="Result", found="1 million ALU transactions against a C reference model with no mismatches.", tags=["Veloce2", "SCE-MI", "DPI-C", "RISC-V"], note="The testbench and C model stay on the host. The design runs on the emulator, and the two sides exchange transactions through SCE-MI pipes.",
        secs=[("SoC bring-up", ["A RISC-V Rocket core SoC, with a DPI-C UART on the host for console output.", "After fixing partitioning, SRAM initialization and memory download errors, the core booted and printed to the UART."]),
              ("ALU testbench", ["SCE-MI pipe transactors connect a host-side UVM testbench to a multi-cycle ALU on the emulator.", "1 million transactions ran against a C reference model with no mismatches, and the same test passed in QuestaSim."]),
              ("Buffer tuning", ["Sweeping the host-to-emulator buffer from 1 KB to 64 KB showed 8 KB was best, keeping the emulator running 93% of the time."])]),
@@ -340,7 +340,7 @@ def index():
                short="A year of post-silicon validation on an SoC's DDR3/DDR4 memory subsystem.")
     blocks = json.dumps([dict(b, **({k: FBY[b['id']][k] for k in ("title", "kick", "short")} if b['id'] in FBY else DDR),
                               href=(f"projects/{b['id']}.html" if b['id'] in FBY else '#experience')) for b in BLOCKS])
-    return head("Vamsidhar Reddy Eraganeni | Design Verification", "Design verification engineer with an M.S. ECE from Portland State (December 2026). UVM, SVA, formal and emulation projects, and a year of DDR silicon validation at Tata Elxsi.", "", "") + f"""
+    return head("Vamsidhar Reddy Eraganeni | Design Verification", "New grad in design verification and silicon validation. M.S. ECE, Portland State, December 2026. UVM, SVA, formal and emulation projects, and a year of DDR validation on silicon at Tata Elxsi.", "", "") + f"""
 <main>
 <section class="hero band">
 <div class="who">
@@ -362,14 +362,14 @@ def index():
 <section class="band grey about" id="about">
 <h2>About me</h2>
 <div class="prose">
-<p>My first DV job was an internship at Vyorius, where I started using UVM. I wrote the UART verification plan there and closed the last code coverage holes. Then I did verification training at Maven Silicon, writing UVM sequences for a CPU ALU and an AXI4 interconnect.</p>
+<p>My first DV job was an internship at Vyorius, where I started using UVM. I wrote the UART verification plan there and raised code coverage from 95% to 98.5%. Then I did verification training at Maven Silicon, writing UVM sequences for a CPU ALU and an AXI4 interconnect.</p>
 <p>Next I spent a year at Tata Elxsi validating DDR3/DDR4 memory on real silicon. I ran stress tests, automated the daily checks in Python and Jenkins, and tracked every failure in JIRA. Failures I could reproduce went back to the pre-silicon team as directed tests, and that made me want to work on that side.</p>
 <p>That is why I came to Portland State for my M.S. in ECE, where I took SystemVerilog for Verification, Pre-Silicon Validation, Formal Verification and Emulation. I graduated in December 2026 with a 3.72 GPA. The emulation course was my first time on real emulator hardware, and I wrote two articles about it.</p>
 </div>
 </section>
 
 <section class="band" id="projects">
-<div class="sechead"><h2>Verification projects</h2><p>My six main projects. Each page has a block diagram, how I checked the design and the bugs I found.</p></div>
+<div class="sechead"><h2>Verification projects</h2><p>My six main projects. Each page has a block diagram, how I checked the design and what I found.</p></div>
 <div class="cards">{cards}</div>
 </section>
 
