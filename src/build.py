@@ -264,9 +264,17 @@ SKILLS = [
   ("Languages", ["SystemVerilog", "Verilog", "C", "Python"], []),
   ("Tools", ["VCS", "Verdi", "QuestaSim", "Verilator", "OpenLane", "Git", "Linux"], []),
 ]
-CERTS = ["Synopsys: SystemVerilog for RTL Design, SystemVerilog Testbench, SystemVerilog Assertions, SV Verification using UVM, VCS, Verdi I and II, VC Formal FRV exam",
-         "Cadence: Essential SystemVerilog for UVM",
-         "ELSA Merit Scholarship, Portland State University, 2025"]
+# Credly badges (public profile: CREDLY). Images load from Credly; each card links to its verification page.
+CREDLY = "https://www.credly.com/users/vamsidhar-reddy-eraganeni/badges"
+BADGES = [
+  ("SystemVerilog Verification using UVM", "Synopsys", "Mar 2025", "699b9c48-2963-4804-8dfc-f517c36ebcd4", "https://images.credly.com/images/4a8e695c-7a47-4052-adc6-da4ba1e57ee0/blob"),
+  ("SystemVerilog Assertions", "Synopsys", "Aug 2025", "8e4be0da-32df-4050-8147-233c830b5c9e", "https://images.credly.com/images/2f56fd33-3687-479b-8463-0bc9c5949123/image.png"),
+  ("SystemVerilog Testbench", "Synopsys", "Aug 2025", "f50cc5d9-cadb-4f77-972e-257681e7a699", "https://images.credly.com/images/79f3cadc-548f-4148-a99c-7a7ae173393a/image.png"),
+  ("SystemVerilog for RTL Design", "Synopsys", "Aug 2025", "8cc7c5c4-5abd-41a9-90fb-e1b87c4eb729", "https://images.credly.com/images/d524365e-6f7b-4d81-a02c-b75c1a8d3f47/image.png"),
+  ("VC Formal Register Verification (FRV)", "Synopsys", "Mar 2025", "98662863-ab4c-42bc-9f9e-45124b1b14c8", "https://images.credly.com/images/df677077-40f3-4b9e-bc9d-3faa303f2062/blob"),
+  ("Essential SystemVerilog for UVM", "Cadence", "Mar 2025", "f3e7f7a6-8bf7-4f9a-b6a2-dca8b75be7c9", "https://images.credly.com/images/e5d83252-20b1-4515-98df-5b7d0c46ab35/image.png"),
+  ("C++ Language Fundamentals", "Cadence", "Jan 2024", "64b7bb07-2a15-4820-a32c-303149d3d660", "https://images.credly.com/images/2359c07c-9fc2-4b56-a362-90161cc59906/C_Language_Fundamentals_for_Design_and_Verification_v12.2.png"),
+]
 
 FONT = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
         '<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">')
@@ -335,7 +343,7 @@ def index():
         seen = ('<p class="seen">Shown in ' + ", ".join(f'<a href="{h}">{e(t)}</a>' for t, h in where) + "</p>") if where else '<p class="seen">Used across the projects</p>'
         return f'<div class="srow"><h3>{e(k)}</h3><ul class="chips">{"".join(f"<li>{e(x)}</li>" for x in items)}</ul>{seen}</div>'
     skills = "".join(srow(*s) for s in SKILLS)
-    certs = "".join(f"<li>{e(c)}</li>" for c in CERTS)
+    certs = "".join(f'<a class="badge" href="https://www.credly.com/badges/{i}/public_url"><img src="{img}" alt="" width="64" height="64" loading="lazy"{' style="transform:scale(1.55)"' if 'RTL Design' in n else ''}><span><strong>{e(n)}</strong>{e(o)} exam, {e(d)}</span></a>' for n, o, d, i, img in BADGES)
     DDR = dict(title="Silicon Validation Engineer, Tata Elxsi", kick="Experience",
                short="A year of post-silicon validation on an SoC's DDR3/DDR4 memory subsystem.")
     blocks = json.dumps([dict(b, **({k: FBY[b['id']][k] for k in ("title", "kick", "short")} if b['id'] in FBY else DDR),
@@ -390,13 +398,14 @@ def index():
 <div class="skillrows">{skills}</div>
 </section>
 
-<section class="band split">
+<section class="band split edcert">
 <div><h2>Education</h2>
 <div class="edu"><p><strong>M.S., Electrical and Computer Engineering</strong><br>Portland State University, December 2026, GPA 3.72/4.0</p>
 <p class="mute">Courses: SystemVerilog for Verification, Pre-Silicon Validation, Post-Silicon Validation, Formal Verification of HW/SW Systems, Emulation, Computer Architecture</p>
-<p><strong>B.Tech., Electronics and Communication Engineering</strong><br>SASTRA University, India, May 2023, GPA 3.67/4.0</p></div>
+<p><strong>B.Tech., Electronics and Communication Engineering</strong><br>SASTRA University, India, May 2023, GPA 3.67/4.0</p>
+<p><strong>Honors</strong><br>ELSA Merit Scholarship, Portland State University, 2025</p></div>
 </div>
-<div><h2>Certifications and honors</h2><ul class="plain">{certs}</ul></div>
+<div><h2>Certifications</h2><p class="mute certnote">Exam badges from Synopsys and Cadence. Each one links to its verification page on <a href="{CREDLY}">Credly</a>.</p><div class="badges">{certs}</div></div>
 </section>
 </main>
 <script>

@@ -161,6 +161,14 @@ a:focus-visible{outline:3px solid #0a5cff;outline-offset:3px;border-radius:4px}
 .edu{display:grid;gap:16px}
 .edu .mute{font-size:15px;margin-top:-8px}
 .split .plain{margin-top:0}
+.edcert{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+.certnote{font-size:15px;margin:-8px 0 16px}
+.badges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.badge{display:flex;align-items:center;gap:14px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;text-decoration:none;transition:border-color .15s}
+.badge:hover{border-color:var(--ink)}
+.badge img{width:64px;height:64px;flex:none;object-fit:contain}
+.badge span{display:grid;gap:2px;font-size:14px;color:var(--mute);line-height:1.3}
+.badge strong{color:var(--ink);font-size:15px}
 .plain li{font-size:16px}
 
 /* footer */
@@ -252,6 +260,7 @@ a:focus-visible{outline:3px solid #0a5cff;outline-offset:3px;border-radius:4px}
   .dg-tall{display:block}
   .prose{font-size:17px}
   .srow{grid-template-columns:minmax(0,1fr);gap:10px}
+  .badges{grid-template-columns:minmax(0,1fr)}
   .seen{grid-column:auto}
   .chips li{font-size:14px}
   .trow{grid-template-columns:minmax(0,1fr);gap:4px}
