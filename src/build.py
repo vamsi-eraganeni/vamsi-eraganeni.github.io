@@ -8,7 +8,7 @@ GH = "https://github.com/vamsireddysup"
 LI = "https://www.linkedin.com/in/vamsireddysup/"
 EMAIL = "vamsi.eraganeni@gmail.com"
 RESUME = "Vamsidhar_Reddy_Eraganeni_Resume.pdf"
-URL = "https://vamsireddysup.github.io"
+URL = "https://vamsi-eraganeni.github.io"
 e = html.escape
 import hashlib
 CSSV = hashlib.md5((Path(__file__).parent / "style.css").read_bytes()).hexdigest()[:8]  # cache-bust: browsers keep style.css for 10 minutes
