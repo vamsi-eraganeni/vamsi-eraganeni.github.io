@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FP4 Attention Accelerator on Sky130 | Vamsidhar Reddy Eraganeni</title>
-<meta name="description" content="A 4x4 FP4 engine for transformer attention scores, taken from RTL to a Sky130 layout.">
-<meta property="og:title" content="FP4 Attention Accelerator on Sky130 | Vamsidhar Reddy Eraganeni">
-<meta property="og:description" content="A 4x4 FP4 engine for transformer attention scores, taken from RTL to a Sky130 layout.">
+<title>FP4 Systolic Array Accelerator on Sky130 | Vamsidhar Reddy Eraganeni</title>
+<meta name="description" content="A 4x4 FP4 systolic array for transformer attention scores, taken from RTL to a Sky130 layout.">
+<meta property="og:title" content="FP4 Systolic Array Accelerator on Sky130 | Vamsidhar Reddy Eraganeni">
+<meta property="og:description" content="A 4x4 FP4 systolic array for transformer attention scores, taken from RTL to a Sky130 layout.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://vamsi-eraganeni.github.io/projects/fp4.html">
 <meta property="og:image" content="https://vamsi-eraganeni.github.io/img/headshot.jpg">
@@ -22,10 +22,10 @@
 <section class="phero band" style="--c:#ff6a00;--t:#111318">
 <div><a class="back" href="../index.html#projects"><span aria-hidden="true">&larr;</span> All projects</a>
 <p class="kick">RTL to layout <span>&middot;</span> Project 7 of 9</p>
-<h1>FP4 Attention Accelerator on Sky130</h1><p class="lede">A 4x4 FP4 engine for transformer attention scores, taken from RTL to a Sky130 layout.</p><ul class="tags"><li>SystemVerilog</li><li>Verilator</li><li>OpenLane</li><li>Sky130</li></ul></div>
+<h1>FP4 Systolic Array Accelerator on Sky130</h1><p class="lede">A 4x4 FP4 systolic array for transformer attention scores, taken from RTL to a Sky130 layout.</p><ul class="tags"><li>SystemVerilog</li><li>Verilator</li><li>OpenLane</li><li>Sky130</li></ul></div>
 <div class="pfig"><svg class="mini" width="120" height="120" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="4.7" height="3.7" class="moff"/><rect x="5.15" y="0.15" width="3.7" height="3.7" class="moff"/><rect x="9.15" y="0.15" width="2.7" height="3.7" class="moff"/><rect x="0.15" y="4.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="4.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="4.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="8.15" width="2.7" height="3.7" class="mon" fill="#ff6a00"/><rect x="3.15" y="8.15" width="2.7" height="3.7" class="moff"/><rect x="6.15" y="8.15" width="2.7" height="3.7" class="moff"/><rect x="9.15" y="8.15" width="2.7" height="3.7" class="moff"/></svg></div>
 </section>
-<section class="band pmain"><div><div class="diagram dg-wide"><svg viewBox="0 0 760 330" role="img" aria-label="FP4 Attention Accelerator on Sky130 block diagram">
+<section class="band pmain"><div><div class="diagram dg-wide"><svg viewBox="0 0 760 330" role="img" aria-label="FP4 Systolic Array Accelerator on Sky130 block diagram">
 <defs><marker id="ahw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
 <line x1="170" y1="120" x2="270" y2="120" class="ar" marker-end="url(#ahw)"/>
 <circle r="4.5" class="pkt2" style="fill:#ff6a00"><animateMotion dur="1.11s" begin="-0.00s" repeatCount="indefinite" path="M170 120 L270 120"/></circle>
@@ -45,10 +45,10 @@
 <text x="95.0" y="197.0" class="bs">AXI4-Stream out</text>
 <rect x="270" y="60" width="230" height="210" rx="6" class="b dut" style="fill:#ff6a00"/>
 <text x="385.0" y="134.0" class="bt" style="fill:#111318">DUT</text>
-<text x="385.0" y="152.0" class="bs" style="fill:#111318">FP4 attention engine</text>
-<text x="385.0" y="170.0" class="bs" style="fill:#111318">4x4 dot products</text>
-<text x="385.0" y="188.0" class="bs" style="fill:#111318">block scales</text>
-<text x="385.0" y="206.0" class="bs" style="fill:#111318">exact sum, FP32 out</text>
+<text x="385.0" y="152.0" class="bs" style="fill:#111318">4x4 FP4 systolic array</text>
+<text x="385.0" y="170.0" class="bs" style="fill:#111318">block scales</text>
+<text x="385.0" y="188.0" class="bs" style="fill:#111318">exact sums</text>
+<text x="385.0" y="206.0" class="bs" style="fill:#111318">FP32 scores out</text>
 <rect x="600" y="40" width="140" height="90" rx="6" class="b seq"/>
 <text x="670.0" y="81.0" class="bt">Python model</text>
 <text x="670.0" y="99.0" class="bs">bit-exact compare</text>
@@ -56,7 +56,7 @@
 <text x="670.0" y="232.0" class="bt">OpenLane</text>
 <text x="670.0" y="250.0" class="bs">Sky130 layout</text>
 <text x="670.0" y="268.0" class="bs">9 corners</text>
-</svg></div><div class="diagram dg-tall"><svg viewBox="0 0 360 490" role="img" aria-label="FP4 Attention Accelerator on Sky130 block diagram">
+</svg></div><div class="diagram dg-tall"><svg viewBox="0 0 360 490" role="img" aria-label="FP4 Systolic Array Accelerator on Sky130 block diagram">
 <defs><marker id="aht" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
 <line x1="130" y1="100" x2="130" y2="160" class="ar" marker-end="url(#aht)"/>
 <circle r="4.5" class="pkt2" style="fill:#ff6a00"><animateMotion dur="0.90s" begin="-0.00s" repeatCount="indefinite" path="M130 100 L130 160"/></circle>
@@ -74,10 +74,10 @@
 <text x="180.0" y="78.0" class="bs">AXI4-Stream in, out</text>
 <rect x="80" y="160" width="200" height="170" rx="6" class="b dut" style="fill:#ff6a00"/>
 <text x="180.0" y="214.0" class="bt" style="fill:#111318">DUT</text>
-<text x="180.0" y="232.0" class="bs" style="fill:#111318">FP4 attention engine</text>
-<text x="180.0" y="250.0" class="bs" style="fill:#111318">4x4 dot products</text>
-<text x="180.0" y="268.0" class="bs" style="fill:#111318">block scales</text>
-<text x="180.0" y="286.0" class="bs" style="fill:#111318">exact sum, FP32 out</text>
+<text x="180.0" y="232.0" class="bs" style="fill:#111318">4x4 FP4 systolic array</text>
+<text x="180.0" y="250.0" class="bs" style="fill:#111318">block scales</text>
+<text x="180.0" y="268.0" class="bs" style="fill:#111318">exact sums</text>
+<text x="180.0" y="286.0" class="bs" style="fill:#111318">FP32 scores out</text>
 <rect x="5" y="400" width="165" height="80" rx="6" class="b seq"/>
 <text x="87.5" y="436.0" class="bt">Python model</text>
 <text x="87.5" y="454.0" class="bs">bit-exact compare</text>
@@ -86,7 +86,7 @@
 <text x="272.5" y="454.0" class="bs">Sky130 layout</text>
 </svg></div></div>
 <aside><h2>Reading the diagram</h2><p>The host sends control over AXI4-Lite and streams Q and K tiles in over AXI4-Stream. Scores come back on the output stream. Dashed lines are the checks.</p></aside></section>
-<section class="band cols3"><div><h2>What I built</h2><ul><li>A 4x4 array of FP4 E2M1 dot products, with one scale for each block of 16 values.</li><li>Exact integer sums across blocks, rounded once to FP32 scores.</li></ul></div><div><h2>How I checked it</h2><ul><li>A Python reference model, matched bit for bit in simulation on attention data from a real LLM.</li><li>A regression over many RTL parameter sets on every change.</li></ul></div><div><h2>Physical design</h2><ul><li>OpenLane flow on Sky130 to a DRC/LVS-clean layout.</li><li>Setup and hold met across 9 corners.</li></ul></div></section>
+<section class="band cols3"><div><h2>What I built</h2><ul><li>A 4x4 systolic array of FP4 E2M1 processing elements, with one scale for each block of 16 values.</li><li>Exact integer sums across blocks, rounded once to FP32 scores.</li></ul></div><div><h2>How I checked it</h2><ul><li>A Python reference model, matched bit for bit in simulation on attention data from a real LLM.</li><li>A regression over many RTL parameter sets on every change.</li></ul></div><div><h2>Physical design</h2><ul><li>OpenLane flow on Sky130 to a DRC/LVS-clean layout.</li><li>Setup and hold met across 9 corners.</li></ul></div></section>
 <section class="band nextp"><a href="dft.html" style="--c:#14161a"><svg class="mini" width="56" height="56" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="4.7" height="3.7" class="moff"/><rect x="5.15" y="0.15" width="3.7" height="3.7" class="moff"/><rect x="9.15" y="0.15" width="2.7" height="3.7" class="moff"/><rect x="0.15" y="4.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="4.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="4.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="8.15" width="2.7" height="3.7" class="moff"/><rect x="3.15" y="8.15" width="2.7" height="3.7" class="moff"/><rect x="6.15" y="8.15" width="2.7" height="3.7" class="mon" fill="#14161a"/><rect x="9.15" y="8.15" width="2.7" height="3.7" class="moff"/></svg><span>Next project<strong>Hierarchical DFT with Siemens Tessent</strong></span></a></section>
 </main>
 <footer class="band foot" id="contact">
