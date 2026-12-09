@@ -15,13 +15,16 @@ CSSV = hashlib.md5((Path(__file__).parent / "style.css").read_bytes()).hexdigest
 
 # ---------- the die: every block is a project (12 x 12 grid units) ----------
 BLOCKS = [
-    dict(id="pcie", x=0, y=0, w=7, h=5, c="#0a5cff", t="#ffffff", label="PCIe TL", sub="UVM"),
-    dict(id="llc", x=7, y=0, w=5, h=5, c="#ffb400", t="#111318", label="LLC", sub="MESI"),
-    dict(id="fifo", x=0, y=5, w=4, h=4, c="#00a05a", t="#ffffff", label="Async FIFO", sub="UVM, formal"),
-    dict(id="arbiter", x=4, y=5, w=4, h=4, c="#e6261f", t="#ffffff", label="Arbiter", sub="formal"),
-    dict(id="router", x=8, y=5, w=4, h=4, c="#14161a", t="#ffffff", label="Router", sub="SVA"),
-    dict(id="emulation", x=0, y=9, w=7, h=3, c="#9cbcff", t="#111318", label="Veloce2", sub="emulation"),
-    dict(id="ddr", x=7, y=9, w=5, h=3, c="#d6dae0", t="#111318", label="DDR3/DDR4", sub="Tata Elxsi"),
+    dict(id="pcie", x=0, y=0, w=5, h=4, c="#0a5cff", t="#ffffff", label="PCIe TL", sub="UVM"),
+    dict(id="fifo", x=5, y=0, w=4, h=4, c="#00a05a", t="#ffffff", label="Async FIFO", sub="UVM, formal"),
+    dict(id="arbiter", x=9, y=0, w=3, h=4, c="#e6261f", t="#ffffff", label="Arbiter", sub="formal"),
+    dict(id="dma", x=0, y=4, w=4, h=4, c="#6a3fd8", t="#ffffff", label="AXI4 DMA", sub="RTL"),
+    dict(id="cache", x=4, y=4, w=4, h=4, c="#ffb400", t="#111318", label="Cache", sub="4-way"),
+    dict(id="rv32", x=8, y=4, w=4, h=4, c="#007f99", t="#ffffff", label="RV32I", sub="5-stage"),
+    dict(id="fp4", x=0, y=8, w=3, h=4, c="#ff6a00", t="#111318", label="FP4", sub="Sky130"),
+    dict(id="emulation", x=3, y=8, w=3, h=4, c="#9cbcff", t="#111318", label="Veloce2", sub="emulation"),
+    dict(id="dft", x=6, y=8, w=3, h=4, c="#14161a", t="#ffffff", label="DFT", sub="Tessent"),
+    dict(id="ddr", x=9, y=8, w=3, h=4, c="#d6dae0", t="#111318", label="DDR4", sub="Tata Elxsi"),
 ]
 BY = {b["id"]: b for b in BLOCKS}
 
@@ -77,142 +80,200 @@ def diagram(title, color, tcol, boxes, arrows, w=760, h=330, uid="w"):
     return "\n".join(s)
 
 DIAG = {
- "pcie": ([(20, 95, 170, 60, "Processor AXI4 agent|config and requests", "tb"),
-           (20, 185, 170, 60, "Memory AXI4 agent|system memory side", "tb"),
-           (295, 100, 170, 140, "DUT|PCIe Transaction|Layer", "dut"),
-           (570, 100, 170, 140, "Data link agent|TLPs out and in", "tb"),
-           (295, 10, 170, 50, "Virtual sequence|enum, BAR, mem rd/wr", "seq"),
-           (295, 272, 170, 50, "Scoreboard|byte-level compare", "seq")],
-          [(190, 125, 295, 125, "AXI4", "two"), (190, 215, 295, 215, "AXI4", "two"),
-           (465, 145, 570, 145, "TX TLPs", "one"), (570, 195, 465, 195, "RX TLPs", "one"),
-           (295, 35, 120, 95, "", "dash"), (465, 35, 640, 100, "", "dash"),
-           (105, 245, 295, 297, "", "dash"), (655, 240, 465, 297, "", "dash")]),
- "fifo": ([(20, 110, 160, 110, "Write agent|wclk domain", "tb"),
+ "pcie": ([(20, 95, 160, 60, "Processor agent|AXI4 command registers", "tb"),
+           (20, 185, 160, 60, "Memory agent|local AXI4 memory", "tb"),
+           (290, 90, 180, 150, "DUT|PCIe requester|builds TLPs|checks completions", "dut"),
+           (580, 75, 160, 70, "Fabric model|routes config, injects|bad completions", "tb"),
+           (580, 205, 160, 60, "Endpoint|config space, BAR", "tb"),
+           (290, 10, 180, 50, "Link monitor|TLP type coverage", "seq"),
+           (290, 272, 180, 50, "Scoreboard|byte-level compare", "seq")],
+          [(180, 125, 290, 125, "AXI4", "two"), (180, 215, 290, 215, "AXI4", "two"),
+           (470, 100, 580, 100, "TLPs out", "one"), (580, 130, 470, 130, "TLPs in", "one"),
+           (660, 145, 660, 205, "", "two"),
+           (380, 60, 380, 90, "", "dash"), (100, 245, 290, 297, "", "dash"), (660, 265, 470, 297, "", "dash")]),
+ "fifo": ([(20, 110, 160, 110, "Write agent|write clock", "tb"),
            (290, 90, 180, 150, "DUT|async FIFO 32x64|Gray pointers|2-flop sync", "dut"),
-           (580, 110, 160, 110, "Read agent|rclk domain", "tb"),
-           (290, 10, 180, 50, "SVA + coverage|also proved in VC Formal", "seq"),
-           (290, 270, 180, 50, "Reference model|data order check", "seq")],
-          [(180, 140, 290, 140, "wdata, winc", "one"), (290, 190, 180, 190, "full", "one"),
-           (470, 140, 580, 140, "rdata, empty", "one"), (580, 190, 470, 190, "rinc", "one"),
+           (580, 110, 160, 110, "Read agent|read clock", "tb"),
+           (290, 10, 180, 50, "SVA|also proved in VC Formal", "seq"),
+           (290, 270, 180, 50, "Shared scoreboard|order and coverage", "seq")],
+          [(180, 140, 290, 140, "wr_en, wr_data", "one"), (290, 190, 180, 190, "full", "one"),
+           (470, 140, 580, 140, "rd_data, empty", "one"), (580, 190, 470, 190, "rd_en", "one"),
            (380, 60, 380, 90, "", "dash"),
            (100, 220, 290, 290, "", "dash"), (660, 220, 470, 290, "", "dash")]),
- "arbiter": ([(20, 100, 160, 130, "Requesters|req[7:0]|left unconstrained", "tb"),
-              (290, 80, 180, 170, "DUT|round-robin arbiter|request mask|rotates after grant", "dut"),
-              (580, 30, 160, 100, "SVA properties|one-hot grant|fairness|no starvation", "seq"),
-              (580, 200, 160, 100, "Formal tool|BMC|k-induction", "seq")],
-             [(180, 140, 290, 140, "req[7:0]", "one"), (290, 190, 180, 190, "gnt[7:0]", "one"),
-              (580, 80, 470, 130, "checks", "dash"), (580, 250, 470, 200, "proves", "dash")]),
- "router": ([(20, 110, 150, 110, "Packet driver|16 input ports", "tb"),
-             (280, 90, 200, 150, "DUT|16x16 packet router|crossbar + arbiter", "dut"),
-             (590, 110, 150, 110, "Output monitor|16 output ports", "tb"),
-             (280, 10, 200, 50, "X-prop checker|every output port", "seq"),
-             (280, 270, 200, 50, "Fairness checker|on the arbiter", "seq")],
-            [(170, 165, 280, 165, "packets", "one"), (480, 165, 590, 165, "packets", "one"),
-             (380, 60, 380, 90, "bind", "dash"), (380, 270, 380, 240, "bind", "dash")]),
+ "arbiter": ([(20, 100, 160, 130, "Requesters|req[7:0]|free every cycle", "tb"),
+              (290, 80, 180, 170, "DUT|round-robin arbiter|priority moves to|the next requester", "dut"),
+              (580, 30, 160, 100, "SVA properties|one winner, valid winner|bounded wait", "seq"),
+              (580, 200, 160, 100, "One file, two tools|VCS simulation|VC Formal proofs", "seq")],
+             [(180, 140, 290, 140, "req[7:0]", "one"), (290, 190, 180, 190, "grant[7:0]", "one"),
+              (580, 80, 470, 130, "bind", "dash"), (580, 250, 470, 200, "proves", "dash")]),
+ "dma": ([(20, 95, 150, 110, "Command|source, destination|length, start", "tb"),
+          (260, 60, 220, 190, "DUT|AXI4 DMA|burst planner, 4 KB limits|read FSM, write FSM|burst buffer", "dut"),
+          (580, 60, 160, 190, "AXI memory model|checks every burst|strobes applied|stall mode", "tb"),
+          (20, 255, 190, 60, "Checker|guard bytes, burst counts", "seq")],
+         [(170, 130, 260, 130, "start", "one"), (260, 170, 170, 170, "done, error", "one"),
+          (480, 95, 580, 95, "AR", "one"), (580, 135, 480, 135, "R", "one"),
+          (480, 175, 580, 175, "AW, W", "one"), (580, 215, 480, 215, "B", "one"),
+          (660, 250, 210, 285, "", "dash")]),
+ "cache": ([(20, 110, 160, 110, "CPU side|random loads and|partial stores", "tb"),
+            (290, 60, 190, 190, "DUT|16 KB, 4-way cache|tags, valid, dirty|pseudo-LRU|miss FSM", "dut"),
+            (590, 110, 150, 110, "Memory model|stalls and|late replies", "tb"),
+            (290, 272, 190, 50, "Reference memory|checks every load", "seq")],
+           [(180, 140, 290, 140, "load, store", "one"), (290, 190, 180, 190, "data", "one"),
+            (480, 165, 590, 165, "refill, writeback", "two"),
+            (100, 220, 290, 297, "", "dash")]),
+ "rv32": ([(20, 15, 260, 50, "Branch predictor|2-bit counters in fetch", "seq"),
+           (20, 120, 110, 80, "IF", "dut"), (170, 120, 110, 80, "ID", "dut"), (320, 120, 110, 80, "EX", "dut"),
+           (470, 120, 110, 80, "MEM", "dut"), (620, 120, 110, 80, "WB", "dut"),
+           (20, 255, 150, 55, "Test program|instruction memory", "tb"),
+           (200, 255, 230, 55, "Hazard unit|forwarding, load-use stall", "seq"),
+           (470, 255, 110, 55, "Data|memory", "tb")],
+          [(130, 160, 170, 160, "", "one"), (280, 160, 320, 160, "", "one"), (430, 160, 470, 160, "", "one"), (580, 160, 620, 160, "", "one"),
+           (75, 65, 75, 120, "", "dash"), (75, 255, 75, 200, "", "one"),
+           (225, 255, 225, 200, "", "dash"), (375, 255, 375, 200, "", "dash"), (525, 200, 525, 255, "", "two")]),
+ "fp4": ([(20, 90, 150, 150, "Host|AXI4-Lite control|AXI4-Stream in|AXI4-Stream out", "tb"),
+          (270, 60, 230, 210, "DUT|FP4 attention engine|4x4 dot products|block scales|exact sum, FP32 out", "dut"),
+          (600, 40, 140, 90, "Python model|bit-exact compare", "seq"),
+          (600, 200, 140, 90, "OpenLane|Sky130 layout|9 corners", "seq")],
+         [(170, 120, 270, 120, "control", "one"), (170, 165, 270, 165, "Q, K tiles", "one"), (270, 210, 170, 210, "scores", "one"),
+          (600, 85, 500, 120, "", "dash"), (600, 245, 500, 220, "", "dash")]),
+ "dft": ([(20, 110, 140, 110, "Top level|TAP and IJTAG|scan pins per core", "tb"),
+          (270, 15, 200, 62, "Core 0|EDT, OCC, wrapper, MBIST", "dut"), (270, 92, 200, 62, "Core 1|EDT, OCC, wrapper, MBIST", "dut"),
+          (270, 169, 200, 62, "Core 2|EDT, OCC, wrapper, MBIST", "dut"), (270, 246, 200, 62, "Core 3|EDT, OCC, wrapper, MBIST", "dut"),
+          (580, 50, 160, 90, "Block ATPG|run once on|one core", "seq"),
+          (580, 190, 160, 90, "Retargeted|to all 4 cores|at the top", "seq")],
+         [(160, 140, 270, 46, "", "one"), (160, 155, 270, 123, "", "one"), (160, 175, 270, 200, "", "one"), (160, 190, 270, 277, "", "one"),
+          (660, 140, 660, 190, "", "dash"), (580, 235, 470, 200, "", "dash")]),
  "emulation": ([(20, 40, 180, 250, "Host workstation|UVM testbench|C reference model|DPI-C UART console", "tb"),
                 (320, 125, 150, 80, "SCE-MI pipes|1 KB to 64 KB buffer", "seq"),
                 (580, 40, 160, 250, "Veloce2 emulator|ALU DUT|RISC-V Rocket SoC|SRAM, UART", "dut")],
                [(200, 165, 320, 165, "transactions", "two"), (470, 165, 580, 165, "", "two")]),
- "llc": ([(20, 105, 160, 60, "Our processor|L1 above LLC", "tb"),
-          (20, 250, 160, 60, "Trace file|directed traces", "seq"),
-          (290, 100, 200, 100, "LLC model|16 MB, 16-way|MESI + pseudo-LRU", "dut"),
-          (290, 260, 200, 55, "Python reference|model", "seq"),
-          (600, 20, 140, 60, "Processor 2", "tb"), (600, 135, 140, 60, "Processor 3", "tb"),
-          (600, 250, 140, 60, "Processor 4", "tb")],
-         [(180, 135, 290, 135, "L1 messages", "two"), (180, 275, 290, 180, "requests", "one"),
-          (600, 50, 490, 125, "snoops", "two"), (600, 165, 490, 150, "snoops", "two"), (600, 280, 490, 180, "snoops", "two"),
-          (390, 200, 390, 260, "compare", "dash"), (180, 290, 290, 290, "", "dash")]),
 }
 
 # portrait versions for phones (360 wide): same boxes and arrows, stacked top to bottom
 DIAGT = {
- "pcie": ([(100, 10, 160, 50, "Virtual sequence|enum, BAR, mem rd/wr", "seq"),
-           (5, 95, 165, 60, "Processor AXI4 agent|config and requests", "tb"),
-           (190, 95, 165, 60, "Memory AXI4 agent|system memory side", "tb"),
-           (100, 225, 160, 100, "DUT|PCIe Transaction|Layer", "dut"),
-           (100, 385, 160, 60, "Data link agent|TLPs out and in", "tb"),
-           (100, 495, 160, 50, "Scoreboard|byte-level compare", "seq")],
-          [(88, 155, 140, 225, "AXI4", "two"), (272, 155, 220, 225, "AXI4", "two"),
-           (150, 325, 150, 385, "TX TLPs", "one"), (210, 385, 210, 325, "RX TLPs", "one"),
-           (100, 40, 70, 95, "", "dash"), (180, 445, 180, 495, "", "dash"), (300, 155, 262, 515, "", "dash")], 555),
- "fifo": ([(100, 10, 160, 60, "Write agent|wclk domain", "tb"),
+ "pcie": ([(100, 10, 160, 50, "Link monitor|TLP type coverage", "seq"),
+           (5, 95, 165, 60, "Processor agent|AXI4 registers", "tb"),
+           (190, 95, 165, 60, "Memory agent|local AXI4 memory", "tb"),
+           (100, 215, 160, 110, "DUT|PCIe requester|builds TLPs|checks completions", "dut"),
+           (100, 385, 160, 60, "Fabric model|injects bad completions", "tb"),
+           (100, 505, 160, 50, "Endpoint|config space, BAR", "tb"),
+           (100, 615, 160, 50, "Scoreboard|byte-level compare", "seq")],
+          [(88, 155, 140, 215, "AXI4", "two"), (272, 155, 220, 215, "AXI4", "two"),
+           (150, 325, 150, 385, "TLPs out", "one"), (210, 385, 210, 325, "TLPs in", "one"),
+           (180, 445, 180, 505, "", "two"),
+           (180, 60, 180, 215, "", "dash"), (180, 555, 180, 615, "", "dash"), (330, 155, 262, 630, "", "dash")], 675),
+ "fifo": ([(100, 10, 160, 60, "Write agent|write clock", "tb"),
            (90, 130, 180, 130, "DUT|async FIFO 32x64|Gray pointers|2-flop sync", "dut"),
-           (100, 320, 160, 60, "Read agent|rclk domain", "tb"),
-           (5, 440, 165, 60, "SVA + coverage|also in VC Formal", "seq"),
-           (190, 440, 165, 60, "Reference model|data order check", "seq")],
-          [(150, 70, 150, 130, "wdata, winc", "one"), (210, 130, 210, 70, "full", "one"),
-           (150, 260, 150, 320, "rdata, empty", "one"), (210, 320, 210, 260, "rinc", "one"),
+           (100, 320, 160, 60, "Read agent|read clock", "tb"),
+           (5, 440, 165, 60, "SVA|also in VC Formal", "seq"),
+           (190, 440, 165, 60, "Shared scoreboard|order and coverage", "seq")],
+          [(150, 70, 150, 130, "wr_en, wr_data", "one"), (210, 130, 210, 70, "full", "one"),
+           (150, 260, 150, 320, "rd_data, empty", "one"), (210, 320, 210, 260, "rd_en", "one"),
            (60, 440, 95, 258, "", "dash"), (230, 380, 250, 440, "", "dash"), (260, 40, 330, 440, "", "dash")], 510),
- "arbiter": ([(100, 10, 160, 80, "Requesters|req[7:0]|left unconstrained", "tb"),
-              (90, 150, 180, 140, "DUT|round-robin arbiter|request mask|rotates after grant", "dut"),
-              (5, 380, 165, 100, "SVA properties|one-hot grant|fairness|no starvation", "seq"),
-              (190, 380, 165, 100, "Formal tool|BMC|k-induction", "seq")],
-             [(150, 90, 150, 150, "req[7:0]", "one"), (210, 150, 210, 90, "gnt[7:0]", "one"),
-              (88, 380, 140, 290, "checks", "dash"), (272, 380, 220, 290, "proves", "dash")], 490),
- "router": ([(100, 10, 160, 60, "Packet driver|16 input ports", "tb"),
-             (90, 130, 180, 130, "DUT|16x16 packet router|crossbar + arbiter", "dut"),
-             (100, 320, 160, 60, "Output monitor|16 output ports", "tb"),
-             (5, 440, 165, 60, "X-prop checker|every output port", "seq"),
-             (190, 440, 165, 60, "Fairness checker|on the arbiter", "seq")],
-            [(180, 70, 180, 130, "packets", "one"), (180, 260, 180, 320, "packets", "one"),
-             (60, 440, 95, 258, "bind", "dash"), (300, 440, 265, 258, "bind", "dash")], 510),
+ "arbiter": ([(100, 10, 160, 80, "Requesters|req[7:0]|free every cycle", "tb"),
+              (90, 150, 180, 140, "DUT|round-robin arbiter|priority moves to|the next requester", "dut"),
+              (5, 380, 165, 100, "SVA properties|one winner|valid winner|bounded wait", "seq"),
+              (190, 380, 165, 100, "One file, two tools|VCS simulation|VC Formal proofs", "seq")],
+             [(150, 90, 150, 150, "req[7:0]", "one"), (210, 150, 210, 90, "grant[7:0]", "one"),
+              (88, 380, 140, 290, "bind", "dash"), (272, 380, 220, 290, "proves", "dash")], 490),
+ "dma": ([(100, 10, 160, 70, "Command|source, destination|length, start", "tb"),
+          (70, 140, 220, 170, "DUT|AXI4 DMA|burst planner, 4 KB limits|read FSM, write FSM|burst buffer", "dut"),
+          (70, 390, 220, 130, "AXI memory model|checks every burst|strobes applied|stall mode", "tb"),
+          (90, 580, 180, 50, "Checker|guard bytes, burst counts", "seq")],
+         [(150, 80, 150, 140, "start", "one"), (210, 140, 210, 80, "done, error", "one"),
+          (100, 310, 100, 390, "read", "one"), (140, 390, 140, 310, "", "one"),
+          (220, 310, 220, 390, "", "one"), (260, 390, 260, 310, "write", "one"),
+          (180, 520, 180, 580, "", "dash")], 640),
+ "cache": ([(100, 10, 160, 70, "CPU side|loads and stores", "tb"),
+            (90, 140, 180, 170, "DUT|16 KB, 4-way cache|tags, valid, dirty|pseudo-LRU|miss FSM", "dut"),
+            (100, 370, 160, 60, "Memory model|stalls, late replies", "tb"),
+            (100, 490, 160, 50, "Reference memory|checks every load", "seq")],
+           [(150, 80, 150, 140, "load, store", "one"), (210, 140, 210, 80, "data", "one"),
+            (180, 310, 180, 370, "refill, writeback", "two"),
+            (300, 60, 262, 505, "", "dash")], 550),
+ "rv32": ([(100, 10, 160, 45, "Branch predictor|2-bit counters", "seq"),
+           (100, 85, 160, 50, "IF", "dut"), (100, 165, 160, 50, "ID", "dut"), (100, 245, 160, 50, "EX", "dut"),
+           (100, 325, 160, 50, "MEM", "dut"), (100, 405, 160, 50, "WB", "dut"),
+           (275, 85, 80, 50, "Instr|memory", "tb"), (5, 165, 80, 130, "Hazard|unit", "seq"), (275, 325, 80, 50, "Data|memory", "tb")],
+          [(180, 135, 180, 165, "", "one"), (180, 215, 180, 245, "", "one"), (180, 295, 180, 325, "", "one"), (180, 375, 180, 405, "", "one"),
+           (180, 55, 180, 85, "", "dash"), (275, 110, 260, 110, "", "one"),
+           (85, 190, 100, 190, "", "dash"), (85, 270, 100, 270, "", "dash"), (260, 350, 275, 350, "", "two")], 465),
+ "fp4": ([(100, 10, 160, 90, "Host|AXI4-Lite control|AXI4-Stream in, out", "tb"),
+          (80, 160, 200, 170, "DUT|FP4 attention engine|4x4 dot products|block scales|exact sum, FP32 out", "dut"),
+          (5, 400, 165, 80, "Python model|bit-exact compare", "seq"),
+          (190, 400, 165, 80, "OpenLane|Sky130 layout", "seq")],
+         [(130, 100, 130, 160, "control", "one"), (180, 100, 180, 160, "", "one"), (230, 160, 230, 100, "scores", "one"),
+          (88, 400, 140, 330, "", "dash"), (272, 400, 220, 330, "", "dash")], 490),
+ "dft": ([(100, 10, 160, 60, "Top level|TAP, scan pins", "tb"),
+          (5, 130, 165, 70, "Core 0|EDT, OCC, MBIST", "dut"), (190, 130, 165, 70, "Core 1|EDT, OCC, MBIST", "dut"),
+          (5, 215, 165, 70, "Core 2|EDT, OCC, MBIST", "dut"), (190, 215, 165, 70, "Core 3|EDT, OCC, MBIST", "dut"),
+          (5, 350, 165, 80, "Block ATPG|run once", "seq"), (190, 350, 165, 80, "Retargeted|to all 4 cores", "seq")],
+         [(150, 70, 88, 130, "", "one"), (210, 70, 272, 130, "", "one"), (180, 70, 180, 250, "", "one"),
+          (170, 390, 190, 390, "", "dash"), (272, 350, 272, 285, "", "dash")], 440),
  "emulation": ([(40, 10, 280, 110, "Host workstation|UVM testbench|C reference model|DPI-C UART console", "tb"),
                 (100, 190, 160, 70, "SCE-MI pipes|1 KB to 64 KB buffer", "seq"),
                 (40, 330, 280, 110, "Veloce2 emulator|ALU DUT|RISC-V Rocket SoC|SRAM, UART", "dut")],
                [(180, 120, 180, 190, "transactions", "two"), (180, 260, 180, 330, "", "two")], 450),
- "llc": ([(5, 10, 165, 60, "Our processor|L1 above LLC", "tb"),
-          (190, 10, 165, 60, "Trace file|directed traces", "seq"),
-          (80, 150, 200, 100, "LLC model|16 MB, 16-way|MESI + pseudo-LRU", "dut"),
-          (5, 330, 100, 50, "Processor 2", "tb"), (130, 330, 100, 50, "Processor 3", "tb"), (255, 330, 100, 50, "Processor 4", "tb"),
-          (60, 450, 240, 55, "Python reference|model", "seq")],
-         [(88, 70, 130, 150, "L1 messages", "two"), (272, 70, 230, 150, "requests", "one"),
-          (55, 330, 100, 250, "", "two"), (180, 330, 180, 250, "snoops", "two"), (305, 330, 260, 250, "", "two"),
-          (118, 250, 118, 450, "", "dash")], 515),
 }
 
-# ---------- projects (all complete; facts only from the approved resume lines) ----------
+# ---------- projects (all complete; facts from the GitHub repos and the resume lines) ----------
 # lede: one line, also the card text. secs: three short columns that add detail, never repeat the lede.
 FEATURED = [
-  dict(slug="pcie", kick="Protocol", title="PCIe Transaction Layer Verification with UVM", short="A UVM testbench for a PCIe Transaction Layer, from configuration through memory reads and writes.", foundl="Bugs found", found="A requester ID error in the TLP header, and a completion byte count mismatch that hung memory reads.", tags=["UVM", "PCIe", "AXI4", "QuestaSim"], note="Two-headed arrows carry traffic both ways. The data link side has separate TX and RX paths. Dashed lines are sequence control and monitor paths into the scoreboard.",
-       secs=[("What I built", ["Agents for the processor AXI4, memory AXI4 and data link interfaces.", "Constrained-random sequences for enumeration, BAR programming and memory reads and writes of different sizes."]),
-             ("How I checked it", ["The scoreboard compares AXI4 memory data with the TLP payloads byte by byte.", "Functional coverage closed on all 7 TLP types."]),
-             ("Bugs I found and fixed", ["A requester ID error in the TLP header.", "A completion byte count mismatch that left memory reads hanging."])]),
-  dict(slug="fifo", kick="Clock domain crossing", title="Asynchronous FIFO: UVM and Formal", short="My own 32-bit, 64-entry async FIFO, tested in UVM and then proved in VC Formal.", foundl="Bug found", found="A full-flag bug, from a formal counterexample.", tags=["UVM", "SVA", "VC Formal", "CDC"], note="Each agent runs in its own clock domain. Dashed lines are the SVA attached to the FIFO and the monitor paths into the reference model.",
-       secs=[("What I built", ["Gray-code read and write pointers.", "Two-flop synchronizers for the clock crossing."]),
-             ("How I checked it", ["Read and write UVM agents with constrained-random sequences, plus a reference model for data order.", "SVA and coverage for full, empty, overflow, underflow and pointer wraparound at different clock ratios.", "VC Formal proofs of the Gray-code pointer, full/empty flag and data-ordering properties.", "Cover properties to confirm full and empty are reachable."]),
-             ("Bug I found and fixed", ["VC Formal returned a counterexample for the full-flag property. The cause was a bug in my full-flag logic, and the property passed after the fix."])]),
-  dict(slug="arbiter", kick="Formal", title="Formal Verification of a Round-Robin Arbiter", short="An 8-requester round-robin arbiter, designed and then verified with formal proofs.", foundl="Bugs found", found="Grant and priority-update bugs, from counterexamples.", tags=["SVA", "Formal", "k-induction"], note="The tool drives the request inputs freely, so the properties are checked for every request pattern, not only the ones a test would pick.",
-       secs=[("What I built", ["After each grant, a request mask rotates priority so the requester that was just served goes to the back."]),
-             ("How I checked it", ["SVA for one-hot grants, fairness and no starvation.", "Proofs with bounded model checking and k-induction."]),
-             ("Bugs I found and fixed", ["The counterexamples pointed to bugs in the grant logic and the priority update. All proofs pass after the fixes."])]),
-  dict(slug="router", kick="Assertions", title="Assertion-Based Verification of a 16x16 Router", short="SVA checkers added to a 16x16 packet router without changing its RTL.", foundl="Caught", found="An X on an output port and an arbiter fairness violation, in a 2,000-packet regression.", tags=["SVA", "bind", "VCS"], note="Packets flow one way through the router. The checkers are attached with bind and only observe.",
-       secs=[("What I built", ["An X-propagation checker on every output port.", "A fairness checker on the arbiter."]),
-             ("How I checked it", ["A 2,000-packet regression in VCS with the checkers attached."]),
-             ("What the checkers caught", ["An X on an output port.", "A fairness violation in the arbiter."])]),
+  dict(slug="pcie", kick="Protocol", title="PCIe Transaction Layer Verification with UVM", short="A UVM testbench in VCS for a PCIe requester that a processor drives over AXI4 registers.", foundl="Fault tests", found="Completions with a wrong requester ID or a bad byte count, both rejected by the design.", tags=["UVM", "PCIe", "AXI4", "VCS"], note="Two-headed arrows carry traffic both ways. TLPs go out and come back on separate paths. Dashed lines are monitor paths into the coverage and the scoreboard.",
+       secs=[("What I built", ["Processor, memory and link agents around a PCIe requester that builds TLPs and checks completions.", "A fabric model and an endpoint on the far side, so enumeration and BAR setup run end to end."]),
+             ("How I checked it", ["Constrained-random tests for device enumeration, BAR setup and memory reads and writes.", "A byte-level scoreboard checks data in both directions, and coverage closed on all 7 TLP types."]),
+             ("Fault tests", ["The fabric model sends completions with a wrong requester ID or a bad byte count.", "The design rejected both, and nothing wrong reached local memory."])]),
+  dict(slug="fifo", kick="Clock domain crossing", title="Asynchronous FIFO: UVM and Formal", short="My own 32-bit, 64-entry async FIFO, tested in UVM and proved in VC Formal.", foundl="Fault test", found="An injected full-flag bug, caught in both simulation and formal.", tags=["UVM", "SVA", "VC Formal", "CDC"], note="Each agent runs on its own clock. Dashed lines are the SVA bound to the FIFO and the monitor paths into the shared scoreboard.",
+       secs=[("What I built", ["Gray-code read and write pointers that cross clock domains through two-flop synchronizers.", "Full and empty flags that update on the same edge as the last write or read."]),
+             ("How I checked it", ["Write and read UVM agents with a shared scoreboard, reaching full coverage at different clock speeds.", "SVA for pointer steps and flags, and VC Formal proofs of the flags and data order on a small instance."]),
+             ("Fault tests", ["An injected full-flag bug failed the directed test, and VC Formal showed a write going into a full FIFO.", "A wrong read address was caught by the scoreboard on the first read."])]),
+  dict(slug="arbiter", kick="Formal", title="Formal Verification of a Round-Robin Arbiter", short="An 8-requester round-robin arbiter, with one set of SVA run in both simulation and formal.", foundl="Result", found="Every assertion proven, and injected priority bugs caught.", tags=["SVA", "VC Formal", "VCS"], note="The formal tool leaves all 8 request lines free every cycle, so the properties hold for every request pattern. The same property file is bound into both tools.",
+       secs=[("What I built", ["After each grant, priority moves to the next requester, and it holds through idle cycles."]),
+             ("How I checked it", ["SVA that only one requester wins, only active requesters win and every request is granted within 8 cycles.", "The same file ran in a VCS directed test and as the proof targets in VC Formal."]),
+             ("Fault tests", ["A priority bug added on purpose gave a counterexample where one requester was starved.", "A grant on the wrong bit was caught by the valid-grant check, which a one-hot check alone would miss."])]),
+  dict(slug="dma", kick="RTL design", title="AXI4 DMA Controller", short="A memory-to-memory DMA with a 64-bit AXI4 master, designed and tested in SystemVerilog.", foundl="Tested", found="Backpressure, 4 KB splits, partial writes and bus errors, all passing in VCS.", tags=["SystemVerilog", "AXI4", "VCS"], note="The read and write channels run as separate state machines. The memory model checks every burst and can stall the bus.",
+       secs=[("What I built", ["A planner that sizes each burst so it never crosses a 4 KB page on the source or the destination.", "Read and write FSMs sharing a burst buffer, with write strobes for copies that end mid-word."]),
+             ("How I checked it", ["A byte-addressed AXI memory model that checks burst size, alignment, 4 KB crossings and the last-beat flag.", "Guard bytes around each destination, and SVA that address and data hold steady while the bus is stalled."]),
+             ("Fault tests", ["Removing the destination page check made the memory model reject a burst that crossed 4 KB.", "Turning on every write strobe overwrote guard bytes on a partial copy."])]),
+  dict(slug="cache", kick="RTL design", title="Set-Associative Cache Controller", short="A 16 KB, 4-way write-back data cache in SystemVerilog with pseudo-LRU replacement.", foundl="Checked", found="Every load against a byte-level reference memory, with lines evicted all the time.", tags=["SystemVerilog", "Caches", "VCS"], note="The CPU side sends loads and stores. On a miss the cache writes back a dirty line first, then refills from a slow memory model.",
+       secs=[("What I built", ["Tag, valid and dirty arrays with a tree pseudo-LRU in each set.", "A miss FSM for dirty writeback and line refill, with store bytes merged into the refilled line."]),
+             ("How I checked it", ["Directed tests for write-allocate, dirty eviction and replacement order.", "Random loads and partial stores over a few addresses, so lines kept getting evicted."]),
+             ("Fault tests", ["Zeroed writeback data showed up as a wrong value when the line was read back.", "A wrong pseudo-LRU branch evicted the wrong way and failed the refill check."])]),
+  dict(slug="rv32", kick="Processor", title="Five-Stage Pipelined RISC-V Processor", short="An RV32I core with forwarding, stalls and a 2-bit branch predictor, in SystemVerilog.", foundl="Result", found="Lower CPI and far fewer mispredictions with the predictor on.", tags=["SystemVerilog", "RISC-V", "VCS"], note="Instructions flow left to right. The hazard unit forwards results and stalls on load-use. The predictor steers fetch, and execute corrects it on a miss.",
+       secs=[("What I built", ["Forwarding from the memory and writeback stages, and a one-cycle stall for load-use hazards.", "2-bit saturating counters in fetch, with a flush of the younger stages on a wrong guess."]),
+             ("How I checked it", ["A RISC-V assembly program covering forwarding, load-use, a loop, a taken branch, a jump and writes to x0.", "Checks at the end on registers, memory and branch counts, with prediction off and on."]),
+             ("What came out", ["With the predictor on, CPI dropped from 1.75 to 1.36.", "Removing the stall or the flush made the test fail right away."])]),
+  dict(slug="fp4", kick="AI hardware", title="FP4 Attention Accelerator on Sky130", short="A 4x4 FP4 engine for transformer attention scores, taken from RTL to a Sky130 layout.", foundl="Result", found="Bit-exact with a Python model on real LLM data, and a DRC/LVS-clean layout.", tags=["SystemVerilog", "Verilator", "OpenLane", "Sky130"], note="The host sends control over AXI4-Lite and streams Q and K tiles in over AXI4-Stream. Scores come back on the output stream. Dashed lines are the checks.",
+       secs=[("What I built", ["A 4x4 array of FP4 E2M1 dot products, with one scale for each block of 16 values.", "Exact integer sums across blocks, rounded once to FP32 scores."]),
+             ("How I checked it", ["A Python reference model, matched bit for bit in simulation on attention data from a real LLM.", "A regression over many RTL parameter sets on every change."]),
+             ("Physical design", ["OpenLane flow on Sky130 to a DRC/LVS-clean layout.", "Setup and hold met across 9 corners."])]),
+  dict(slug="dft", kick="DFT", title="Hierarchical DFT with Siemens Tessent", short="Test logic inserted in one block, then the block and its patterns reused 4 times at the top.", foundl="Result", found="Retargeted patterns passed on all 4 cores in VCS.", tags=["Tessent", "MBIST", "EDT", "ATPG"], note="Each core carries its own EDT, OCC, wrapper chains and MBIST. The top adds a TAP and scan pins for each core, so all four test in parallel.",
+       secs=[("Block level", ["MBIST for the memory, connected through IJTAG.", "EDT compression, an on-chip clock controller and wrapper chains, then internal and external stuck-at ATPG."]),
+             ("Top level", ["The block placed 4 times, with its patterns retargeted instead of rerunning ATPG on the full chip.", "Every pattern simulated in VCS with no miscompares."]),
+             ("Problems I fixed", ["Design Compiler had removed clock mux cells that Tessent needed, so I kept them as size-only.", "Clock-sequential patterns failed at the top, and setting the capture to 5 clock pulses fixed them."])]),
   dict(slug="emulation", kick="Emulation", title="Emulation on Siemens Veloce2", short="My first time on a hardware emulator: a RISC-V SoC bring-up and a SCE-MI testbench for an ALU.", foundl="Result", found="1 million ALU transactions against a C reference model with no mismatches.", tags=["Veloce2", "SCE-MI", "DPI-C", "RISC-V"], note="The testbench and C model stay on the host. The design runs on the emulator, and the two sides exchange transactions through SCE-MI pipes.",
        secs=[("SoC bring-up", ["A RISC-V Rocket core SoC, with a DPI-C UART on the host for console output.", "After fixing partitioning, SRAM initialization and memory download errors, the core booted and printed to the UART."]),
              ("ALU testbench", ["SCE-MI pipe transactors connect a host-side UVM testbench to a multi-cycle ALU on the emulator.", "1 million transactions ran against a C reference model with no mismatches, and the same test passed in QuestaSim."]),
              ("Buffer tuning", ["Sweeping the host-to-emulator buffer from 1 KB to 64 KB showed 8 KB was best, keeping the emulator running 93% of the time."])]),
-  dict(slug="llc", kick="Architecture", title="Last-Level Cache Coherence Model", short="A 16 MB, 16-way last-level cache model in SystemVerilog, shared by 4 processors.", foundl="Checked", found="Against a Python reference model on directed traces.", tags=["SystemVerilog", "MESI", "Python"], note="The model keeps tags and MESI state, not data, since hits, misses and state changes don't depend on the data. Dashed lines are the compare path to the Python model.",
-       secs=[("What I built", ["MESI coherence and pseudo-LRU replacement.", "Snoop handling for the other 3 processors, including RWIM, INVALIDATE and HITM.", "An inclusive L1 above it."]),
-             ("How I checked it", ["The same directed traces ran through a Python reference model for comparison."]),
-             ("What it reports", ["Hits, misses and the hit ratio for each trace."])]),
 ]
 FBY = {p["slug"]: p for p in FEATURED}
 
 MORE = [
-  ("Design", [
-    ("FP4 Systolic Array AI Accelerator", "A 4x4 systolic array that multiplies 4-bit floating-point numbers. It matched a Python model in Verilator and made it to a clean Sky130 layout in OpenLane.", ["SystemVerilog", "Verilator", "OpenLane"]),
-    ("Five-Stage Pipelined RISC-V Processor", "RV32I core with forwarding, hazard detection and a 2-bit branch predictor, tested with assembly programs.", ["SystemVerilog", "RISC-V"]),
-    ("AXI4 DMA Controller", "Copies memory over AXI4 and splits bursts at 4 KB boundaries. Its self-checking testbench injects AXI response errors.", ["SystemVerilog", "AXI4"]),
-  ]),
-  ("DFT and test", [
-    ("Hierarchical DFT with Siemens Tessent", "MBIST, scan compression and wrapper chains on a lab core. When the core was placed 4 times at the top level, its test patterns were reused instead of regenerated.", ["Tessent", "MBIST", "IJTAG"]),
-    ("Scan ATPG Coverage Closure", "Stuck-at coverage went from 96.62% to 99.79% after adding a second EDT channel. Observe points reached faults that were untestable before.", ["Tessent", "ATPG", "QuestaSim"]),
+  ("Verification and DFT", [
+    ("Assertion-Based Verification of a 16x16 Router", "SVA checkers bound into a 16x16 packet router. A 2,000-packet regression in VCS caught an X on an output port and an arbiter fairness violation.", ["SVA", "bind", "VCS"]),
+    ("I2C Master Verification", "Layered SystemVerilog testbench for an I2C master, run at 100 kHz, 400 kHz and 1 MHz, with assertions for ACK errors.", ["SystemVerilog", "SVA"]),
+    ("Scan ATPG with Tessent", "EDT, OCC and scan insertion on a small design. An observe point on logic hidden behind a test-mode mux raised stuck-at coverage from 71.4% to 79.2%.", ["Tessent", "ATPG", "VCS"]),
     ("JTAG TAP Controller on Raspberry Pi", "A Python model of the JTAG state machine, driving test scan chains through the Pi's GPIO pins. It measured chains up to 1,000 bits.", ["Python", "JTAG"]),
   ]),
-  ("Verification and architecture", [
-    ("I2C Master Verification", "Layered SystemVerilog testbench for an I2C master, run at 100 kHz, 400 kHz and 1 MHz, with assertions for ACK errors.", ["SystemVerilog", "SVA"]),
+  ("Design, low power and FPGA", [
+    ("Power-Gated Arithmetic Unit with UPF", "A 16-bit adder in its own switchable power domain, with isolation and a power controller. Power-aware simulation in VCS ran with no low-power errors.", ["UPF", "VCS"]),
+    ("Programmable FIR Filter on FPGA", "A 16-tap fixed-point FIR filter driven over UART. It met 100 MHz on an Artix-7 and matched a Python model after routing.", ["SystemVerilog", "Vivado"]),
+    ("Radix-4 Booth and Approximate Multipliers", "A 32-bit Booth multiplier and 7 approximate versions. The best one saved 23% area at a 20% error rate.", ["Verilog"]),
+    ("MAC Pipeline and Systolic Array", "A dot-product schedule for a pipelined MAC, and a 4x4 output-stationary systolic array checked against signed matrix products.", ["Python", "SystemVerilog"]),
+  ]),
+  ("Computer architecture", [
+    ("Last-Level Cache Coherence Model", "A 16 MB, 16-way cache model with MESI coherence and pseudo-LRU, shared by 4 processors and checked against a Python model.", ["SystemVerilog", "MESI", "Python"]),
+    ("L2 Prefetcher Study in ChampSim", "Next-line and stride prefetchers against no prefetching on SPEC traces. Next-line gave the most IPC but used the most DRAM bandwidth.", ["ChampSim", "Python"]),
     ("Perceptron Branch Predictor", "A perceptron predictor for the SimpleScalar simulator, which had the lowest misprediction rate on most SPEC benchmarks.", ["C", "SimpleScalar"]),
     ("MIPS-Lite Pipeline Simulator", "Cycle-accurate C simulator of a 5-stage MIPS pipeline. Turning on forwarding brought CPI down to 1.01.", ["C"]),
   ]),
@@ -241,28 +302,32 @@ EXP = [
     "Raised functional coverage from 75% to 95% with SVA, covergroups and cross-coverage, and debugged regressions in VCS and Verdi."]),
   ("Design Verification Engineering Intern", "Vyorius, Delhi", "Sep 2022 to Jan 2023",
    ["Wrote the UART verification plan from the spec, then integrated the UVM sequencer, driver and monitor for transmit, receive and register-access tests.",
-    "Debugged FIFO status-flag and interface-timing failures in ModelSim and took code coverage from 95% to 98.5% with directed sequences and SVA."]),
+    "Debugged FIFO status-flag and interface-timing failures in ModelSim and closed the remaining code coverage holes with directed sequences and SVA."]),
 ]
 
 # Skills: every item is shown somewhere on this site (row links say where). Ordered by what DV postings ask for first.
 P = lambda s, t: (t, f"projects/{s}.html")
 SKILLS = [
   ("Verification", ["UVM", "SVA", "Constrained-random stimulus", "Scoreboards", "Reference models", "Covergroups and cross coverage", "Code coverage", "Verification plans"],
-   [P("pcie", "PCIe"), P("fifo", "Async FIFO"), P("router", "Router"), ("Maven Silicon", "#experience"), ("Vyorius", "#experience")]),
-  ("Formal", ["VC Formal", "Bounded model checking", "k-induction", "Cover properties", "Counterexample debug"],
+   [P("pcie", "PCIe"), P("fifo", "Async FIFO"), ("Maven Silicon", "#experience"), ("Vyorius", "#experience")]),
+  ("Formal", ["VC Formal", "Property proofs", "Cover properties", "Counterexample debug"],
    [P("fifo", "Async FIFO"), P("arbiter", "Arbiter")]),
+  ("RTL design", ["AXI4 burst logic", "FSMs", "Pipelining and hazards", "Branch prediction", "Caches and pseudo-LRU", "Clock domain crossing"],
+   [P("dma", "DMA"), P("cache", "Cache"), P("rv32", "RISC-V"), P("fifo", "Async FIFO")]),
+  ("AI hardware and layout", ["FP4 arithmetic", "Block scaling", "OpenLane", "Sky130", "DRC/LVS", "Multi-corner timing"],
+   [P("fp4", "FP4 accelerator")]),
+  ("DFT", ["Siemens Tessent", "MBIST", "IJTAG", "EDT compression", "Scan ATPG", "Wrapper chains", "Pattern retargeting"],
+   [P("dft", "Hierarchical DFT"), ("More projects", "#more")]),
   ("Emulation", ["Siemens Veloce2", "SCE-MI pipes", "DPI-C", "Transactors", "RISC-V SoC bring-up"],
    [P("emulation", "Veloce2")]),
   ("Silicon validation", ["JEDEC specs", "DDR stress testing", "memtester", "stressapptest", "PRBS and walking-ones patterns", "Jenkins regressions", "JIRA"],
    [("Tata Elxsi", "#experience")]),
   ("Protocols", ["PCIe", "AXI4", "AXI4-Lite", "AXI4-Stream", "DDR3/DDR4", "I2C", "UART", "JTAG"],
-   [P("pcie", "PCIe"), ("Tata Elxsi", "#experience"), ("More projects", "#more")]),
-  ("Design and architecture", ["RTL design", "Clock domain crossing", "Pipelining and hazards", "Branch prediction", "MESI cache coherence", "Systolic arrays"],
-   [P("fifo", "Async FIFO"), P("llc", "Cache model"), ("More projects", "#more")]),
-  ("DFT", ["Siemens Tessent", "MBIST", "IJTAG", "EDT compression", "Scan ATPG", "Wrapper chains"],
+   [P("pcie", "PCIe"), P("dma", "DMA"), ("Tata Elxsi", "#experience"), ("More projects", "#more")]),
+  ("Architecture and low power", ["MESI coherence", "Prefetching", "Perceptron predictors", "UPF power domains", "Isolation"],
    [("More projects", "#more")]),
   ("Languages", ["SystemVerilog", "Verilog", "C", "Python"], []),
-  ("Tools", ["VCS", "Verdi", "QuestaSim", "Verilator", "OpenLane", "Git", "Linux"], []),
+  ("Tools", ["VCS", "Verdi", "QuestaSim", "Verilator", "Design Compiler", "Vivado", "ChampSim", "Git", "Linux"], []),
 ]
 # Credly badges (public profile: CREDLY). Images load from Credly; each card links to its verification page.
 CREDLY = "https://www.credly.com/users/vamsidhar-reddy-eraganeni/badges"
@@ -312,7 +377,7 @@ def head(title, desc, path, root):
 
 def foot(root, project=False):
     if project:
-        msg = "<h2>Questions about this project?</h2><p>Email me and I'll walk you through the testbench.</p>"
+        msg = "<h2>Questions about this project?</h2><p>Email me and I'll walk you through it.</p>"
     else:
         msg = "<h2>Let's talk</h2><p>I'm looking for a full-time DV or silicon validation job in the US. If your team is hiring, or you know a team that is, please email me.</p>"
     return f"""<footer class="band foot" id="contact">
@@ -325,7 +390,7 @@ def foot(root, project=False):
 
 def tags(t): return '<ul class="tags">' + "".join(f"<li>{e(x)}</li>" for x in t) + "</ul>"
 
-ORDER = ["pcie", "fifo", "arbiter", "router", "emulation", "llc"]  # most relevant to DV roles first
+ORDER = ["pcie", "fifo", "arbiter", "dma", "cache", "rv32", "fp4", "dft", "emulation"]  # most relevant to DV roles first
 
 def card(p):
     b = BY[p["slug"]]
@@ -362,19 +427,19 @@ def index():
                short="A year of post-silicon validation on an SoC's DDR3/DDR4 memory subsystem.")
     blocks = json.dumps([dict(b, **({k: FBY[b['id']][k] for k in ("title", "kick", "short")} if b['id'] in FBY else DDR),
                               href=(f"projects/{b['id']}.html" if b['id'] in FBY else '#experience')) for b in BLOCKS])
-    return head("Vamsidhar Reddy Eraganeni | Design Verification", "New grad in design verification and silicon validation. M.S. ECE, Portland State, December 2026. UVM, SVA, formal and emulation projects, and a year of DDR validation on silicon at Tata Elxsi.", "", "") + f"""
+    return head("Vamsidhar Reddy Eraganeni | Design Verification", "New grad in design verification and silicon validation. M.S. ECE, Portland State, December 2026. UVM, SVA, formal, RTL design, DFT and emulation projects, and a year of DDR validation on silicon at Tata Elxsi.", "", "") + f"""
 <main>
 <section class="hero band">
 <div class="who">
 <div class="idrow"><img class="photo" src="img/headshot.jpg" alt="Photo of Vamsidhar Reddy Eraganeni" width="900" height="1350">
 <div><p class="kicker">M.S. ECE, Portland State University<br>Graduated December 2026</p><h1><span>Vamsidhar Reddy</span> <span>Eraganeni</span></h1></div></div>
-<p class="role">New grad looking for a full-time job in design verification or silicon validation</p><p class="lede">I just finished my master's at Portland State, where most of my projects were in UVM, assertions, formal and emulation. Before that I worked for a year at Tata Elxsi testing DDR memory on real silicon.</p>
+<p class="role">New Grad Seeking Full-Time Design Verification and Silicon Validation Roles</p><p class="lede">I just finished my master's at Portland State, where my projects covered UVM, assertions, formal, RTL design, DFT and emulation. Before that I worked for a year at Tata Elxsi testing DDR memory on real silicon.</p>
 <div class="lede htags"><ul class="tags"><li>SystemVerilog</li><li>UVM</li><li>SVA</li><li>Formal</li><li>PCIe</li><li>AXI4</li><li>DDR4</li></ul></div>
 <div class="links"><a class="btn dark" href="{RESUME}">Download resume</a><a class="btn line" href="mailto:{EMAIL}">Email me</a></div>
 <dl class="facts">
 <div><dt>Looking for</dt><dd>A full-time DV or silicon validation role in the US</dd></div>
 <div><dt>Based in</dt><dd>Portland, OR. Open to relocating.</dd></div>
-<div><dt>Available</dt><dd>Now</dd></div>
+<div><dt>Available</dt><dd>Immediately</dd></div>
 </dl>
 </div>
 <figure class="chip"><div class="die" id="die"></div>
@@ -384,20 +449,20 @@ def index():
 <section class="band grey about" id="about">
 <h2>About me</h2>
 <div class="prose">
-<p>My first DV job was an internship at Vyorius, where I started using UVM. I wrote the UART verification plan there and raised code coverage from 95% to 98.5%. Then I did verification training at Maven Silicon, writing UVM sequences for a CPU ALU and an AXI4 interconnect.</p>
+<p>My first DV job was an internship at Vyorius, where I started using UVM. I wrote the UART verification plan there and closed the last code coverage holes. Then I did verification training at Maven Silicon, writing UVM sequences for a CPU ALU and an AXI4 interconnect.</p>
 <p>Next I spent a year at Tata Elxsi validating DDR3/DDR4 memory on real silicon. I ran stress tests, automated the daily checks in Python and Jenkins, and tracked every failure in JIRA. Failures I could reproduce went back to the pre-silicon team as directed tests, and that made me want to work on that side.</p>
 <p>That is why I came to Portland State for my M.S. in ECE, where I took SystemVerilog for Verification, Pre-Silicon Validation, Formal Verification and Emulation. I graduated in December 2026 with a 3.72 GPA. The emulation course was my first time on real emulator hardware, and I wrote two articles about it.</p>
 </div>
 </section>
 
 <section class="band" id="projects">
-<div class="sechead"><h2>Verification projects</h2><p>My six main projects. Each page has a block diagram, how I checked the design and what I found.</p></div>
+<div class="sechead"><h2>Projects</h2><p>My nine main projects. Each page has a block diagram, how I checked the design and what came out of it.</p></div>
 <div class="cards">{cards}</div>
 </section>
 
 <section class="band" id="writing"><div class="sechead"><h2>Writing</h2><p>Two articles I wrote on LinkedIn about my emulation project.</p></div><ul class="mlist" style="max-width:44em"><li><a href="https://www.linkedin.com/pulse/from-simulation-emulation-my-first-hands-on-siemens-eraganeni-f6ypc/" style="font-weight:700">From Simulation to Emulation: My First Hands-On Experience with the Siemens Veloce2</a><span>The tool flow, three ways to drive stimulus, and the errors that taught me the most.</span></li><li><a href="https://www.linkedin.com/pulse/when-emulator-fast-testbench-bottleneck-vamsidhar-reddy-eraganeni-w9bzc/" style="font-weight:700">When the Emulator Is Fast but the Testbench Is the Bottleneck</a><span>Co-emulation with DPI calls, and how one buffer setting changed emulator efficiency.</span></li></ul></section>
 <section class="band grey" id="more">
-<div class="sechead"><h2>More projects</h2><p>Other academic projects I did along the way, in design, DFT and computer architecture.</p></div>
+<div class="sechead"><h2>More projects</h2><p>Other academic projects I did along the way, in verification, DFT, design and computer architecture.</p></div>
 <div class="groups">{more}</div>
 </section>
 
@@ -435,17 +500,20 @@ const box=document.getElementById('die'),cap=document.getElementById('cap');
 const capDefault=cap.innerHTML;
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const TOUR=['pcie','fifo','arbiter','router','emulation','llc','ddr'];
+const TOUR=['pcie','fifo','arbiter','dma','cache','rv32','fp4','emulation','dft','ddr'];
 let G=null, active=null, touched=false, booted=false, tour=null, visible=false;
 // routes run in the gaps between blocks (grid units), from the DDR block (silicon) to each project
 const R={
-  pcie:[[7,10.5],[7,9],[4,9],[4,5],[3.5,5]],
-  llc:[[7,10.5],[7,9],[8,9],[8,5],[9.5,5]],
-  fifo:[[7,10.5],[7,9],[2,9]],
-  arbiter:[[7,10.5],[7,9],[6,9]],
-  router:[[7,10.5],[7,9],[8,9],[8,7]],
-  emulation:[[7,10.5],[7,12],[3.5,12]],
-  ddr:[[9.5,12],[9.5,12.7]]
+  pcie:[[9,10],[9,8],[8,8],[8,4],[2.5,4]],
+  fifo:[[9,10],[9,8],[8,8],[8,4],[7,4]],
+  arbiter:[[9,10],[9,8],[8,8],[8,4],[10.5,4]],
+  dma:[[9,10],[9,8],[4,8],[4,6]],
+  cache:[[9,10],[9,8],[6,8]],
+  rv32:[[9,10],[9,8],[8,8],[8,6]],
+  fp4:[[9,10],[9,8],[3,8],[3,10]],
+  emulation:[[9,10],[9,12],[4.5,12]],
+  dft:[[9,10],[9,12],[7.5,12]],
+  ddr:[[10.5,12],[10.5,12.7]]
 };
 function draw(){
   const S=box.clientWidth; if(!S)return;
@@ -478,6 +546,8 @@ function draw(){
   });
   s+='<g id="sig" aria-hidden="true"></g>';
   box.innerHTML=s+'</svg>';
+  // hide a block's second label (or shrink its name) when it does not fit, e.g. on phones
+  box.querySelectorAll('.blk').forEach(k=>{const w=+k.querySelector('.bk').getAttribute('width');k.querySelectorAll('text').forEach(t=>{if(t.getComputedTextLength()>w-14){if(t.classList.contains('bsub'))t.style.display='none';else t.style.fontSize='11px';}});});
   if(!booted){booted=true; if(!calm){box.classList.add('boot'); setTimeout(()=>box.classList.remove('boot'),1400);}}
   box.querySelectorAll('.blk').forEach(a=>{
     const id=a.dataset.id;
@@ -515,6 +585,7 @@ function stopTour(){ if(tour){clearInterval(tour);tour=null;} }
 ['pointerdown','touchstart'].forEach(ev=>box.addEventListener(ev,()=>{touched=true;stopTour();},{passive:true}));
 new IntersectionObserver(es=>{visible=es[0].isIntersecting; if(visible){ if(!active)setTimeout(()=>{if(!active)show(TOUR[0]);},calm?0:1300); setTimeout(startTour,1300);} else stopTour();},{threshold:.5}).observe(box);
 new ResizeObserver(draw).observe(box);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
 }
 // cards and project pages: reveal on scroll
 {
@@ -567,6 +638,8 @@ def main():
     (OUT / "index.html").write_text(index())
     for i, s in enumerate(ORDER):
         (OUT / "projects" / f"{s}.html").write_text(project(FBY[s], FBY[ORDER[(i + 1) % len(ORDER)]]))
+    for old in ("router", "llc"):  # moved to More projects in Dec 2026; keep old links working
+        (OUT / "projects" / f"{old}.html").write_text(f'<!DOCTYPE html><meta charset="utf-8"><title>Moved</title><meta http-equiv="refresh" content="0; url=../index.html#more"><link rel="canonical" href="{URL}/index.html#more"><a href="../index.html#more">This project is now under More projects.</a>')
     shutil.copy(HERE / "style.css", OUT / "style.css")
     shutil.copy(HERE / "img" / "headshot.jpg", OUT / "img" / "headshot.jpg")
     shutil.copy(HERE / "Vamsidhar Reddy Eraganeni_ASIC_SoC_Verification.pdf", OUT / RESUME)

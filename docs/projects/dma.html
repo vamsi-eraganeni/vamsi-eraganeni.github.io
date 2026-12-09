@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AXI4 DMA Controller | Vamsidhar Reddy Eraganeni</title>
+<meta name="description" content="A memory-to-memory DMA with a 64-bit AXI4 master, designed and tested in SystemVerilog.">
+<meta property="og:title" content="AXI4 DMA Controller | Vamsidhar Reddy Eraganeni">
+<meta property="og:description" content="A memory-to-memory DMA with a 64-bit AXI4 master, designed and tested in SystemVerilog.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vamsi-eraganeni.github.io/projects/dma.html">
+<meta property="og:image" content="https://vamsi-eraganeni.github.io/img/headshot.jpg">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=c608f173">
+</head>
+<body>
+<header class="top band"><a class="me" href="../index.html"><svg class="mini" width="26" height="26" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="4.7" height="3.7" class="mon" fill="#0a5cff"/><rect x="5.15" y="0.15" width="3.7" height="3.7" class="moff"/><rect x="9.15" y="0.15" width="2.7" height="3.7" class="moff"/><rect x="0.15" y="4.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="4.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="4.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="8.15" width="2.7" height="3.7" class="moff"/><rect x="3.15" y="8.15" width="2.7" height="3.7" class="moff"/><rect x="6.15" y="8.15" width="2.7" height="3.7" class="moff"/><rect x="9.15" y="8.15" width="2.7" height="3.7" class="moff"/></svg><span>Vamsidhar Reddy Eraganeni</span></a>
+<nav><a href="../index.html#about">About</a><a href="../index.html#projects">Projects</a><a href="../index.html#experience">Experience</a><a href="../Vamsidhar_Reddy_Eraganeni_Resume.pdf">Resume</a><a href="https://www.linkedin.com/in/vamsireddysup/">LinkedIn</a><a href="https://github.com/vamsireddysup">GitHub</a><a href="#contact">Contact</a></nav></header>
+
+<main>
+<section class="phero band" style="--c:#6a3fd8;--t:#ffffff">
+<div><a class="back" href="../index.html#projects"><span aria-hidden="true">&larr;</span> All projects</a>
+<p class="kick">RTL design <span>&middot;</span> Project 4 of 9</p>
+<h1>AXI4 DMA Controller</h1><p class="lede">A memory-to-memory DMA with a 64-bit AXI4 master, designed and tested in SystemVerilog.</p><ul class="tags"><li>SystemVerilog</li><li>AXI4</li><li>VCS</li></ul></div>
+<div class="pfig"><svg class="mini" width="120" height="120" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="4.7" height="3.7" class="moff"/><rect x="5.15" y="0.15" width="3.7" height="3.7" class="moff"/><rect x="9.15" y="0.15" width="2.7" height="3.7" class="moff"/><rect x="0.15" y="4.15" width="3.7" height="3.7" class="mon" fill="#6a3fd8"/><rect x="4.15" y="4.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="4.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="8.15" width="2.7" height="3.7" class="moff"/><rect x="3.15" y="8.15" width="2.7" height="3.7" class="moff"/><rect x="6.15" y="8.15" width="2.7" height="3.7" class="moff"/><rect x="9.15" y="8.15" width="2.7" height="3.7" class="moff"/></svg></div>
+</section>
+<section class="band pmain"><div><div class="diagram dg-wide"><svg viewBox="0 0 760 330" role="img" aria-label="AXI4 DMA Controller block diagram">
+<defs><marker id="ahw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<line x1="170" y1="130" x2="260" y2="130" class="ar" marker-end="url(#ahw)"/>
+<circle r="4.5" class="pkt2" style="fill:#6a3fd8"><animateMotion dur="1.00s" begin="-0.00s" repeatCount="indefinite" path="M170 130 L260 130"/></circle>
+<text x="215.0" y="122.0" class="al">start</text>
+<line x1="260" y1="170" x2="170" y2="170" class="ar" marker-end="url(#ahw)"/>
+<circle r="4.5" class="pkt2" style="fill:#6a3fd8"><animateMotion dur="1.00s" begin="-0.35s" repeatCount="indefinite" path="M260 170 L170 170"/></circle>
+<text x="215.0" y="162.0" class="al">done, error</text>
+<line x1="480" y1="95" x2="580" y2="95" class="ar" marker-end="url(#ahw)"/>
+<circle r="4.5" class="pkt2" style="fill:#6a3fd8"><animateMotion dur="1.11s" begin="-0.70s" repeatCount="indefinite" path="M480 95 L580 95"/></circle>
+<text x="530.0" y="87.0" class="al">AR</text>
+<line x1="580" y1="135" x2="480" y2="135" class="ar" marker-end="url(#ahw)"/>
+<circle r="4.5" class="pkt2" style="fill:#6a3fd8"><animateMotion dur="1.11s" begin="-1.05s" repeatCount="indefinite" path="M580 135 L480 135"/></circle>
+<text x="530.0" y="127.0" class="al">R</text>
+<line x1="480" y1="175" x2="580" y2="175" class="ar" marker-end="url(#ahw)"/>
+<circle r="4.5" class="pkt2" style="fill:#6a3fd8"><animateMotion dur="1.11s" begin="-1.40s" repeatCount="indefinite" path="M480 175 L580 175"/></circle>
+<text x="530.0" y="167.0" class="al">AW, W</text>
+<line x1="580" y1="215" x2="480" y2="215" class="ar" marker-end="url(#ahw)"/>
+<circle r="4.5" class="pkt2" style="fill:#6a3fd8"><animateMotion dur="1.11s" begin="-1.75s" repeatCount="indefinite" path="M580 215 L480 215"/></circle>
+<text x="530.0" y="207.0" class="al">B</text>
+<line x1="660" y1="250" x2="210" y2="285" class="ar dash" marker-end="url(#ahw)"/>
+<rect x="20" y="95" width="150" height="110" rx="6" class="b tb"/>
+<text x="95.0" y="137.0" class="bt">Command</text>
+<text x="95.0" y="155.0" class="bs">source, destination</text>
+<text x="95.0" y="173.0" class="bs">length, start</text>
+<rect x="260" y="60" width="220" height="190" rx="6" class="b dut" style="fill:#6a3fd8"/>
+<text x="370.0" y="124.0" class="bt" style="fill:#ffffff">DUT</text>
+<text x="370.0" y="142.0" class="bs" style="fill:#ffffff">AXI4 DMA</text>
+<text x="370.0" y="160.0" class="bs" style="fill:#ffffff">burst planner, 4 KB limits</text>
+<text x="370.0" y="178.0" class="bs" style="fill:#ffffff">read FSM, write FSM</text>
+<text x="370.0" y="196.0" class="bs" style="fill:#ffffff">burst buffer</text>
+<rect x="580" y="60" width="160" height="190" rx="6" class="b tb"/>
+<text x="660.0" y="133.0" class="bt">AXI memory model</text>
+<text x="660.0" y="151.0" class="bs">checks every burst</text>
+<text x="660.0" y="169.0" class="bs">strobes applied</text>
+<text x="660.0" y="187.0" class="bs">stall mode</text>
+<rect x="20" y="255" width="190" height="60" rx="6" class="b seq"/>
+<text x="115.0" y="281.0" class="bt">Checker</text>
+<text x="115.0" y="299.0" class="bs">guard bytes, burst counts</text>
+</svg></div><div class="diagram dg-tall"><svg viewBox="0 0 360 640" role="img" aria-label="AXI4 DMA Controller block diagram">
+<defs><marker id="aht" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<line x1="150" y1="80" x2="150" y2="140" class="ar" marker-end="url(#aht)"/>
+<circle r="4.5" class="pkt2" style="fill:#6a3fd8"><animateMotion dur="0.90s" begin="-0.00s" repeatCount="indefinite" path="M150 80 L150 140"/></circle>
+<text x="142" y="114.0" class="al" style="text-anchor:end">start</text>
+<line x1="210" y1="140" x2="210" y2="80" class="ar" marker-end="url(#aht)"/>
+<circle r="4.5" class="pkt2" style="fill:#6a3fd8"><animateMotion dur="0.90s" begin="-0.35s" repeatCount="indefinite" path="M210 140 L210 80"/></circle>
+<text x="218" y="114.0" class="al" style="text-anchor:start">done, error</text>
+<line x1="100" y1="310" x2="100" y2="390" class="ar" marker-end="url(#aht)"/>
+<circle r="4.5" class="pkt2" style="fill:#6a3fd8"><animateMotion dur="0.90s" begin="-0.70s" repeatCount="indefinite" path="M100 310 L100 390"/></circle>
+<text x="92" y="354.0" class="al" style="text-anchor:end">read</text>
+<line x1="140" y1="390" x2="140" y2="310" class="ar" marker-end="url(#aht)"/>
+<circle r="4.5" class="pkt2" style="fill:#6a3fd8"><animateMotion dur="0.90s" begin="-1.05s" repeatCount="indefinite" path="M140 390 L140 310"/></circle>
+<line x1="220" y1="310" x2="220" y2="390" class="ar" marker-end="url(#aht)"/>
+<circle r="4.5" class="pkt2" style="fill:#6a3fd8"><animateMotion dur="0.90s" begin="-1.40s" repeatCount="indefinite" path="M220 310 L220 390"/></circle>
+<line x1="260" y1="390" x2="260" y2="310" class="ar" marker-end="url(#aht)"/>
+<circle r="4.5" class="pkt2" style="fill:#6a3fd8"><animateMotion dur="0.90s" begin="-1.75s" repeatCount="indefinite" path="M260 390 L260 310"/></circle>
+<text x="268" y="354.0" class="al" style="text-anchor:start">write</text>
+<line x1="180" y1="520" x2="180" y2="580" class="ar dash" marker-end="url(#aht)"/>
+<rect x="100" y="10" width="160" height="70" rx="6" class="b tb"/>
+<text x="180.0" y="32.0" class="bt">Command</text>
+<text x="180.0" y="50.0" class="bs">source, destination</text>
+<text x="180.0" y="68.0" class="bs">length, start</text>
+<rect x="70" y="140" width="220" height="170" rx="6" class="b dut" style="fill:#6a3fd8"/>
+<text x="180.0" y="194.0" class="bt" style="fill:#ffffff">DUT</text>
+<text x="180.0" y="212.0" class="bs" style="fill:#ffffff">AXI4 DMA</text>
+<text x="180.0" y="230.0" class="bs" style="fill:#ffffff">burst planner, 4 KB limits</text>
+<text x="180.0" y="248.0" class="bs" style="fill:#ffffff">read FSM, write FSM</text>
+<text x="180.0" y="266.0" class="bs" style="fill:#ffffff">burst buffer</text>
+<rect x="70" y="390" width="220" height="130" rx="6" class="b tb"/>
+<text x="180.0" y="433.0" class="bt">AXI memory model</text>
+<text x="180.0" y="451.0" class="bs">checks every burst</text>
+<text x="180.0" y="469.0" class="bs">strobes applied</text>
+<text x="180.0" y="487.0" class="bs">stall mode</text>
+<rect x="90" y="580" width="180" height="50" rx="6" class="b seq"/>
+<text x="180.0" y="601.0" class="bt">Checker</text>
+<text x="180.0" y="619.0" class="bs">guard bytes, burst counts</text>
+</svg></div></div>
+<aside><h2>Reading the diagram</h2><p>The read and write channels run as separate state machines. The memory model checks every burst and can stall the bus.</p></aside></section>
+<section class="band cols3"><div><h2>What I built</h2><ul><li>A planner that sizes each burst so it never crosses a 4 KB page on the source or the destination.</li><li>Read and write FSMs sharing a burst buffer, with write strobes for copies that end mid-word.</li></ul></div><div><h2>How I checked it</h2><ul><li>A byte-addressed AXI memory model that checks burst size, alignment, 4 KB crossings and the last-beat flag.</li><li>Guard bytes around each destination, and SVA that address and data hold steady while the bus is stalled.</li></ul></div><div><h2>Fault tests</h2><ul><li>Removing the destination page check made the memory model reject a burst that crossed 4 KB.</li><li>Turning on every write strobe overwrote guard bytes on a partial copy.</li></ul></div></section>
+<section class="band nextp"><a href="cache.html" style="--c:#ffb400"><svg class="mini" width="56" height="56" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="4.7" height="3.7" class="moff"/><rect x="5.15" y="0.15" width="3.7" height="3.7" class="moff"/><rect x="9.15" y="0.15" width="2.7" height="3.7" class="moff"/><rect x="0.15" y="4.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="4.15" width="3.7" height="3.7" class="mon" fill="#ffb400"/><rect x="8.15" y="4.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="8.15" width="2.7" height="3.7" class="moff"/><rect x="3.15" y="8.15" width="2.7" height="3.7" class="moff"/><rect x="6.15" y="8.15" width="2.7" height="3.7" class="moff"/><rect x="9.15" y="8.15" width="2.7" height="3.7" class="moff"/></svg><span>Next project<strong>Set-Associative Cache Controller</strong></span></a></section>
+</main>
+<footer class="band foot" id="contact">
+<div><h2>Questions about this project?</h2><p>Email me and I'll walk you through it.</p><p class="updated">Last updated December 2026</p></div>
+<div class="links"><a class="btn acc" href="mailto:vamsi.eraganeni@gmail.com">vamsi.eraganeni@gmail.com</a><a class="btn ghost" href="../Vamsidhar_Reddy_Eraganeni_Resume.pdf">Resume</a><a class="btn ghost" href="https://www.linkedin.com/in/vamsireddysup/">LinkedIn</a></div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Five-Stage Pipelined RISC-V Processor | Vamsidhar Reddy Eraganeni</title>
+<meta name="description" content="An RV32I core with forwarding, stalls and a 2-bit branch predictor, in SystemVerilog.">
+<meta property="og:title" content="Five-Stage Pipelined RISC-V Processor | Vamsidhar Reddy Eraganeni">
+<meta property="og:description" content="An RV32I core with forwarding, stalls and a 2-bit branch predictor, in SystemVerilog.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vamsi-eraganeni.github.io/projects/rv32.html">
+<meta property="og:image" content="https://vamsi-eraganeni.github.io/img/headshot.jpg">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=c608f173">
+</head>
+<body>
+<header class="top band"><a class="me" href="../index.html"><svg class="mini" width="26" height="26" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="4.7" height="3.7" class="mon" fill="#0a5cff"/><rect x="5.15" y="0.15" width="3.7" height="3.7" class="moff"/><rect x="9.15" y="0.15" width="2.7" height="3.7" class="moff"/><rect x="0.15" y="4.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="4.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="4.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="8.15" width="2.7" height="3.7" class="moff"/><rect x="3.15" y="8.15" width="2.7" height="3.7" class="moff"/><rect x="6.15" y="8.15" width="2.7" height="3.7" class="moff"/><rect x="9.15" y="8.15" width="2.7" height="3.7" class="moff"/></svg><span>Vamsidhar Reddy Eraganeni</span></a>
+<nav><a href="../index.html#about">About</a><a href="../index.html#projects">Projects</a><a href="../index.html#experience">Experience</a><a href="../Vamsidhar_Reddy_Eraganeni_Resume.pdf">Resume</a><a href="https://www.linkedin.com/in/vamsireddysup/">LinkedIn</a><a href="https://github.com/vamsireddysup">GitHub</a><a href="#contact">Contact</a></nav></header>
+
+<main>
+<section class="phero band" style="--c:#007f99;--t:#ffffff">
+<div><a class="back" href="../index.html#projects"><span aria-hidden="true">&larr;</span> All projects</a>
+<p class="kick">Processor <span>&middot;</span> Project 6 of 9</p>
+<h1>Five-Stage Pipelined RISC-V Processor</h1><p class="lede">An RV32I core with forwarding, stalls and a 2-bit branch predictor, in SystemVerilog.</p><ul class="tags"><li>SystemVerilog</li><li>RISC-V</li><li>VCS</li></ul></div>
+<div class="pfig"><svg class="mini" width="120" height="120" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="4.7" height="3.7" class="moff"/><rect x="5.15" y="0.15" width="3.7" height="3.7" class="moff"/><rect x="9.15" y="0.15" width="2.7" height="3.7" class="moff"/><rect x="0.15" y="4.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="4.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="4.15" width="3.7" height="3.7" class="mon" fill="#007f99"/><rect x="0.15" y="8.15" width="2.7" height="3.7" class="moff"/><rect x="3.15" y="8.15" width="2.7" height="3.7" class="moff"/><rect x="6.15" y="8.15" width="2.7" height="3.7" class="moff"/><rect x="9.15" y="8.15" width="2.7" height="3.7" class="moff"/></svg></div>
+</section>
+<section class="band pmain"><div><div class="diagram dg-wide"><svg viewBox="0 0 760 330" role="img" aria-label="Five-Stage Pipelined RISC-V Processor block diagram">
+<defs><marker id="ahw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<line x1="130" y1="160" x2="170" y2="160" class="ar" marker-end="url(#ahw)"/>
+<circle r="4.5" class="pkt2" style="fill:#007f99"><animateMotion dur="0.90s" begin="-0.00s" repeatCount="indefinite" path="M130 160 L170 160"/></circle>
+<line x1="280" y1="160" x2="320" y2="160" class="ar" marker-end="url(#ahw)"/>
+<circle r="4.5" class="pkt2" style="fill:#007f99"><animateMotion dur="0.90s" begin="-0.35s" repeatCount="indefinite" path="M280 160 L320 160"/></circle>
+<line x1="430" y1="160" x2="470" y2="160" class="ar" marker-end="url(#ahw)"/>
+<circle r="4.5" class="pkt2" style="fill:#007f99"><animateMotion dur="0.90s" begin="-0.70s" repeatCount="indefinite" path="M430 160 L470 160"/></circle>
+<line x1="580" y1="160" x2="620" y2="160" class="ar" marker-end="url(#ahw)"/>
+<circle r="4.5" class="pkt2" style="fill:#007f99"><animateMotion dur="0.90s" begin="-1.05s" repeatCount="indefinite" path="M580 160 L620 160"/></circle>
+<line x1="75" y1="65" x2="75" y2="120" class="ar dash" marker-end="url(#ahw)"/>
+<line x1="75" y1="255" x2="75" y2="200" class="ar" marker-end="url(#ahw)"/>
+<circle r="4.5" class="pkt2" style="fill:#007f99"><animateMotion dur="0.90s" begin="-1.40s" repeatCount="indefinite" path="M75 255 L75 200"/></circle>
+<line x1="225" y1="255" x2="225" y2="200" class="ar dash" marker-end="url(#ahw)"/>
+<line x1="375" y1="255" x2="375" y2="200" class="ar dash" marker-end="url(#ahw)"/>
+<line x1="525" y1="200" x2="525" y2="255" class="ar" marker-end="url(#ahw)" marker-start="url(#ahw)"/>
+<circle r="4.5" class="pkt2" style="fill:#007f99"><animateMotion dur="0.90s" begin="-1.75s" repeatCount="indefinite" path="M525 200 L525 255"/></circle>
+<circle r="4.5" class="pkt2" style="fill:#007f99"><animateMotion dur="0.90s" begin="-2.20s" repeatCount="indefinite" path="M525 255 L525 200"/></circle>
+<rect x="20" y="15" width="260" height="50" rx="6" class="b seq"/>
+<text x="150.0" y="36.0" class="bt">Branch predictor</text>
+<text x="150.0" y="54.0" class="bs">2-bit counters in fetch</text>
+<rect x="20" y="120" width="110" height="80" rx="6" class="b dut" style="fill:#007f99"/>
+<text x="75.0" y="165.0" class="bt" style="fill:#ffffff">IF</text>
+<rect x="170" y="120" width="110" height="80" rx="6" class="b dut" style="fill:#007f99"/>
+<text x="225.0" y="165.0" class="bt" style="fill:#ffffff">ID</text>
+<rect x="320" y="120" width="110" height="80" rx="6" class="b dut" style="fill:#007f99"/>
+<text x="375.0" y="165.0" class="bt" style="fill:#ffffff">EX</text>
+<rect x="470" y="120" width="110" height="80" rx="6" class="b dut" style="fill:#007f99"/>
+<text x="525.0" y="165.0" class="bt" style="fill:#ffffff">MEM</text>
+<rect x="620" y="120" width="110" height="80" rx="6" class="b dut" style="fill:#007f99"/>
+<text x="675.0" y="165.0" class="bt" style="fill:#ffffff">WB</text>
+<rect x="20" y="255" width="150" height="55" rx="6" class="b tb"/>
+<text x="95.0" y="278.5" class="bt">Test program</text>
+<text x="95.0" y="296.5" class="bs">instruction memory</text>
+<rect x="200" y="255" width="230" height="55" rx="6" class="b seq"/>
+<text x="315.0" y="278.5" class="bt">Hazard unit</text>
+<text x="315.0" y="296.5" class="bs">forwarding, load-use stall</text>
+<rect x="470" y="255" width="110" height="55" rx="6" class="b tb"/>
+<text x="525.0" y="278.5" class="bt">Data</text>
+<text x="525.0" y="296.5" class="bs">memory</text>
+</svg></div><div class="diagram dg-tall"><svg viewBox="0 0 360 465" role="img" aria-label="Five-Stage Pipelined RISC-V Processor block diagram">
+<defs><marker id="aht" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<line x1="180" y1="135" x2="180" y2="165" class="ar" marker-end="url(#aht)"/>
+<circle r="4.5" class="pkt2" style="fill:#007f99"><animateMotion dur="0.90s" begin="-0.00s" repeatCount="indefinite" path="M180 135 L180 165"/></circle>
+<line x1="180" y1="215" x2="180" y2="245" class="ar" marker-end="url(#aht)"/>
+<circle r="4.5" class="pkt2" style="fill:#007f99"><animateMotion dur="0.90s" begin="-0.35s" repeatCount="indefinite" path="M180 215 L180 245"/></circle>
+<line x1="180" y1="295" x2="180" y2="325" class="ar" marker-end="url(#aht)"/>
+<circle r="4.5" class="pkt2" style="fill:#007f99"><animateMotion dur="0.90s" begin="-0.70s" repeatCount="indefinite" path="M180 295 L180 325"/></circle>
+<line x1="180" y1="375" x2="180" y2="405" class="ar" marker-end="url(#aht)"/>
+<circle r="4.5" class="pkt2" style="fill:#007f99"><animateMotion dur="0.90s" begin="-1.05s" repeatCount="indefinite" path="M180 375 L180 405"/></circle>
+<line x1="180" y1="55" x2="180" y2="85" class="ar dash" marker-end="url(#aht)"/>
+<line x1="275" y1="110" x2="260" y2="110" class="ar" marker-end="url(#aht)"/>
+<circle r="4.5" class="pkt2" style="fill:#007f99"><animateMotion dur="0.90s" begin="-1.40s" repeatCount="indefinite" path="M275 110 L260 110"/></circle>
+<line x1="85" y1="190" x2="100" y2="190" class="ar dash" marker-end="url(#aht)"/>
+<line x1="85" y1="270" x2="100" y2="270" class="ar dash" marker-end="url(#aht)"/>
+<line x1="260" y1="350" x2="275" y2="350" class="ar" marker-end="url(#aht)" marker-start="url(#aht)"/>
+<circle r="4.5" class="pkt2" style="fill:#007f99"><animateMotion dur="0.90s" begin="-1.75s" repeatCount="indefinite" path="M260 350 L275 350"/></circle>
+<circle r="4.5" class="pkt2" style="fill:#007f99"><animateMotion dur="0.90s" begin="-2.20s" repeatCount="indefinite" path="M275 350 L260 350"/></circle>
+<rect x="100" y="10" width="160" height="45" rx="6" class="b seq"/>
+<text x="180.0" y="28.5" class="bt">Branch predictor</text>
+<text x="180.0" y="46.5" class="bs">2-bit counters</text>
+<rect x="100" y="85" width="160" height="50" rx="6" class="b dut" style="fill:#007f99"/>
+<text x="180.0" y="115.0" class="bt" style="fill:#ffffff">IF</text>
+<rect x="100" y="165" width="160" height="50" rx="6" class="b dut" style="fill:#007f99"/>
+<text x="180.0" y="195.0" class="bt" style="fill:#ffffff">ID</text>
+<rect x="100" y="245" width="160" height="50" rx="6" class="b dut" style="fill:#007f99"/>
+<text x="180.0" y="275.0" class="bt" style="fill:#ffffff">EX</text>
+<rect x="100" y="325" width="160" height="50" rx="6" class="b dut" style="fill:#007f99"/>
+<text x="180.0" y="355.0" class="bt" style="fill:#ffffff">MEM</text>
+<rect x="100" y="405" width="160" height="50" rx="6" class="b dut" style="fill:#007f99"/>
+<text x="180.0" y="435.0" class="bt" style="fill:#ffffff">WB</text>
+<rect x="275" y="85" width="80" height="50" rx="6" class="b tb"/>
+<text x="315.0" y="106.0" class="bt">Instr</text>
+<text x="315.0" y="124.0" class="bs">memory</text>
+<rect x="5" y="165" width="80" height="130" rx="6" class="b seq"/>
+<text x="45.0" y="226.0" class="bt">Hazard</text>
+<text x="45.0" y="244.0" class="bs">unit</text>
+<rect x="275" y="325" width="80" height="50" rx="6" class="b tb"/>
+<text x="315.0" y="346.0" class="bt">Data</text>
+<text x="315.0" y="364.0" class="bs">memory</text>
+</svg></div></div>
+<aside><h2>Reading the diagram</h2><p>Instructions flow left to right. The hazard unit forwards results and stalls on load-use. The predictor steers fetch, and execute corrects it on a miss.</p></aside></section>
+<section class="band cols3"><div><h2>What I built</h2><ul><li>Forwarding from the memory and writeback stages, and a one-cycle stall for load-use hazards.</li><li>2-bit saturating counters in fetch, with a flush of the younger stages on a wrong guess.</li></ul></div><div><h2>How I checked it</h2><ul><li>A RISC-V assembly program covering forwarding, load-use, a loop, a taken branch, a jump and writes to x0.</li><li>Checks at the end on registers, memory and branch counts, with prediction off and on.</li></ul></div><div><h2>What came out</h2><ul><li>With the predictor on, CPI dropped from 1.75 to 1.36.</li><li>Removing the stall or the flush made the test fail right away.</li></ul></div></section>
+<section class="band nextp"><a href="fp4.html" style="--c:#ff6a00"><svg class="mini" width="56" height="56" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="4.7" height="3.7" class="moff"/><rect x="5.15" y="0.15" width="3.7" height="3.7" class="moff"/><rect x="9.15" y="0.15" width="2.7" height="3.7" class="moff"/><rect x="0.15" y="4.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="4.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="4.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="8.15" width="2.7" height="3.7" class="mon" fill="#ff6a00"/><rect x="3.15" y="8.15" width="2.7" height="3.7" class="moff"/><rect x="6.15" y="8.15" width="2.7" height="3.7" class="moff"/><rect x="9.15" y="8.15" width="2.7" height="3.7" class="moff"/></svg><span>Next project<strong>FP4 Attention Accelerator on Sky130</strong></span></a></section>
+</main>
+<footer class="band foot" id="contact">
+<div><h2>Questions about this project?</h2><p>Email me and I'll walk you through it.</p><p class="updated">Last updated December 2026</p></div>
+<div class="links"><a class="btn acc" href="mailto:vamsi.eraganeni@gmail.com">vamsi.eraganeni@gmail.com</a><a class="btn ghost" href="../Vamsidhar_Reddy_Eraganeni_Resume.pdf">Resume</a><a class="btn ghost" href="https://www.linkedin.com/in/vamsireddysup/">LinkedIn</a></div>
+</footer>
+</body>
+</html>
