@@ -447,9 +447,9 @@ def index():
 <section class="band grey about" id="about">
 <h2>About me</h2>
 <div class="prose">
-<p>My first DV job was an internship at Vyorius, where I started using UVM. I wrote the UART verification plan there and closed the last code coverage holes. Then I did verification training at Maven Silicon, writing UVM sequences for a CPU ALU and an AXI4 interconnect.</p>
-<p>Next I spent a year at Tata Elxsi validating DDR3/DDR4 memory on real silicon. I ran stress tests, automated the daily checks in Python and Jenkins, and tracked every failure in JIRA. Failures I could reproduce went back to the pre-silicon team as directed tests, and that made me want to work on that side.</p>
-<p>That is why I came to Portland State for my M.S. in ECE, where I took SystemVerilog for Verification, Pre-Silicon Validation, Formal Verification and Emulation. I graduated in December 2026 with a 3.72 GPA. The emulation course was my first time on real emulator hardware, and I wrote two articles about it.</p>
+<p>M.S. in Electrical and Computer Engineering from Portland State University, December 2026. Looking for full-time roles in design verification and silicon validation in the US, and available immediately.</p>
+<p>I spent a year at Tata Elxsi on post-silicon validation of an SoC's DDR3/DDR4 memory subsystem. Before that, I worked on UVM testbenches as an ASIC verification trainee at Maven Silicon and as an intern at Vyorius.</p>
+<p>My graduate projects cover UVM and SVA verification, formal proofs in VC Formal, RTL design of a DMA, a cache and a RISC-V pipeline, an FP4 systolic array taken to a Sky130 layout, DFT with Siemens Tessent, and emulation on Veloce2.</p>
 </div>
 </section>
 
