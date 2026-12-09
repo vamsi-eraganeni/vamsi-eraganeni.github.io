@@ -21,104 +21,94 @@
 <main>
 <section class="phero band" style="--c:#0a5cff;--t:#ffffff">
 <div><a class="back" href="../index.html#projects"><span aria-hidden="true">&larr;</span> All projects</a>
-<p class="kick">Protocol <span>&middot;</span> Project 1 of 9</p>
+<p class="kick">UVM verification <span>&middot;</span> Project 1 of 9</p>
 <h1>PCIe Transaction Layer Verification with UVM</h1><p class="lede">A UVM testbench in VCS for a PCIe requester that a processor drives over AXI4 registers.</p><ul class="tags"><li>UVM</li><li>PCIe</li><li>AXI4</li><li>VCS</li></ul></div>
 <div class="pfig"><svg class="mini" width="120" height="120" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="4.7" height="3.7" class="mon" fill="#0a5cff"/><rect x="5.15" y="0.15" width="3.7" height="3.7" class="moff"/><rect x="9.15" y="0.15" width="2.7" height="3.7" class="moff"/><rect x="0.15" y="4.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="4.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="4.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="8.15" width="2.7" height="3.7" class="moff"/><rect x="3.15" y="8.15" width="2.7" height="3.7" class="moff"/><rect x="6.15" y="8.15" width="2.7" height="3.7" class="moff"/><rect x="9.15" y="8.15" width="2.7" height="3.7" class="moff"/></svg></div>
 </section>
 <section class="band pmain"><div><div class="diagram dg-wide"><svg viewBox="0 0 760 330" role="img" aria-label="PCIe Transaction Layer Verification with UVM block diagram">
 <defs><marker id="ahw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
-<line x1="180" y1="125" x2="290" y2="125" class="ar" marker-end="url(#ahw)" marker-start="url(#ahw)"/>
-<circle r="4.5" class="pkt2" style="fill:#0a5cff"><animateMotion dur="1.22s" begin="-0.00s" repeatCount="indefinite" path="M180 125 L290 125"/></circle>
-<circle r="4.5" class="pkt2" style="fill:#0a5cff"><animateMotion dur="1.22s" begin="-0.61s" repeatCount="indefinite" path="M290 125 L180 125"/></circle>
-<text x="235.0" y="117.0" class="al">AXI4</text>
-<line x1="180" y1="215" x2="290" y2="215" class="ar" marker-end="url(#ahw)" marker-start="url(#ahw)"/>
-<circle r="4.5" class="pkt2" style="fill:#0a5cff"><animateMotion dur="1.22s" begin="-0.35s" repeatCount="indefinite" path="M180 215 L290 215"/></circle>
-<circle r="4.5" class="pkt2" style="fill:#0a5cff"><animateMotion dur="1.22s" begin="-0.96s" repeatCount="indefinite" path="M290 215 L180 215"/></circle>
-<text x="235.0" y="207.0" class="al">AXI4</text>
-<line x1="470" y1="100" x2="580" y2="100" class="ar" marker-end="url(#ahw)"/>
-<circle r="4.5" class="pkt2" style="fill:#0a5cff"><animateMotion dur="1.22s" begin="-0.70s" repeatCount="indefinite" path="M470 100 L580 100"/></circle>
-<text x="525.0" y="92.0" class="al">TLPs out</text>
-<line x1="580" y1="130" x2="470" y2="130" class="ar" marker-end="url(#ahw)"/>
-<circle r="4.5" class="pkt2" style="fill:#0a5cff"><animateMotion dur="1.22s" begin="-1.05s" repeatCount="indefinite" path="M580 130 L470 130"/></circle>
-<text x="525.0" y="122.0" class="al">TLPs in</text>
-<line x1="660" y1="145" x2="660" y2="205" class="ar" marker-end="url(#ahw)" marker-start="url(#ahw)"/>
-<circle r="4.5" class="pkt2" style="fill:#0a5cff"><animateMotion dur="0.90s" begin="-1.40s" repeatCount="indefinite" path="M660 145 L660 205"/></circle>
-<circle r="4.5" class="pkt2" style="fill:#0a5cff"><animateMotion dur="0.90s" begin="-1.85s" repeatCount="indefinite" path="M660 205 L660 145"/></circle>
-<line x1="380" y1="60" x2="380" y2="90" class="ar dash" marker-end="url(#ahw)"/>
-<line x1="100" y1="245" x2="290" y2="297" class="ar dash" marker-end="url(#ahw)"/>
-<line x1="660" y1="265" x2="470" y2="297" class="ar dash" marker-end="url(#ahw)"/>
-<rect x="20" y="95" width="160" height="60" rx="6" class="b tb"/>
-<text x="100.0" y="121.0" class="bt">Processor agent</text>
-<text x="100.0" y="139.0" class="bs">AXI4 command registers</text>
-<rect x="20" y="185" width="160" height="60" rx="6" class="b tb"/>
-<text x="100.0" y="211.0" class="bt">Memory agent</text>
-<text x="100.0" y="229.0" class="bs">local AXI4 memory</text>
-<rect x="290" y="90" width="180" height="150" rx="6" class="b dut" style="fill:#0a5cff"/>
-<text x="380.0" y="143.0" class="bt" style="fill:#ffffff">DUT</text>
-<text x="380.0" y="161.0" class="bs" style="fill:#ffffff">PCIe requester</text>
-<text x="380.0" y="179.0" class="bs" style="fill:#ffffff">builds TLPs</text>
-<text x="380.0" y="197.0" class="bs" style="fill:#ffffff">checks completions</text>
-<rect x="580" y="75" width="160" height="70" rx="6" class="b tb"/>
-<text x="660.0" y="97.0" class="bt">Fabric model</text>
-<text x="660.0" y="115.0" class="bs">routes config, injects</text>
-<text x="660.0" y="133.0" class="bs">bad completions</text>
-<rect x="580" y="205" width="160" height="60" rx="6" class="b tb"/>
-<text x="660.0" y="231.0" class="bt">Endpoint</text>
-<text x="660.0" y="249.0" class="bs">config space, BAR</text>
-<rect x="290" y="10" width="180" height="50" rx="6" class="b seq"/>
-<text x="380.0" y="31.0" class="bt">Link monitor</text>
-<text x="380.0" y="49.0" class="bs">TLP type coverage</text>
-<rect x="290" y="272" width="180" height="50" rx="6" class="b seq"/>
-<text x="380.0" y="293.0" class="bt">Scoreboard</text>
-<text x="380.0" y="311.0" class="bs">byte-level compare</text>
-</svg></div><div class="diagram dg-tall"><svg viewBox="0 0 360 675" role="img" aria-label="PCIe Transaction Layer Verification with UVM block diagram">
+<line x1="220" y1="130" x2="330" y2="130" class="ar" marker-end="url(#ahw)" marker-start="url(#ahw)"/>
+<circle r="4.5" class="pkt2" style="fill:#0a5cff"><animateMotion dur="1.22s" begin="-0.00s" repeatCount="indefinite" path="M220 130 L330 130"/></circle>
+<circle r="4.5" class="pkt2" style="fill:#0a5cff"><animateMotion dur="1.22s" begin="-0.61s" repeatCount="indefinite" path="M330 130 L220 130"/></circle>
+<text x="275.0" y="122.0" class="al">AXI4 regs</text>
+<line x1="220" y1="245" x2="330" y2="245" class="ar" marker-end="url(#ahw)" marker-start="url(#ahw)"/>
+<circle r="4.5" class="pkt2" style="fill:#0a5cff"><animateMotion dur="1.22s" begin="-0.35s" repeatCount="indefinite" path="M220 245 L330 245"/></circle>
+<circle r="4.5" class="pkt2" style="fill:#0a5cff"><animateMotion dur="1.22s" begin="-0.96s" repeatCount="indefinite" path="M330 245 L220 245"/></circle>
+<text x="275.0" y="237.0" class="al">AXI4</text>
+<line x1="470" y1="225" x2="580" y2="225" class="ar" marker-end="url(#ahw)"/>
+<circle r="4.5" class="pkt2" style="fill:#0a5cff"><animateMotion dur="1.22s" begin="-0.70s" repeatCount="indefinite" path="M470 225 L580 225"/></circle>
+<text x="525.0" y="217.0" class="al">TLPs out</text>
+<line x1="580" y1="260" x2="470" y2="260" class="ar" marker-end="url(#ahw)"/>
+<circle r="4.5" class="pkt2" style="fill:#0a5cff"><animateMotion dur="1.22s" begin="-1.05s" repeatCount="indefinite" path="M580 260 L470 260"/></circle>
+<text x="525.0" y="252.0" class="al">TLPs in</text>
+<line x1="185" y1="56" x2="120" y2="90" class="ar dash" marker-end="url(#ahw)"/>
+<line x1="220" y1="105" x2="430" y2="56" class="ar dash" marker-end="url(#ahw)"/>
+<line x1="660" y1="90" x2="660" y2="56" class="ar dash" marker-end="url(#ahw)"/>
+<line x1="660" y1="170" x2="660" y2="205" class="ar dash" marker-end="url(#ahw)"/>
+<rect x="20" y="10" width="330" height="46" rx="6" class="b seq"/>
+<text x="185.0" y="29.0" class="bt">Test</text>
+<text x="185.0" y="47.0" class="bs">virtual sequence: enumerate, BAR setup, read, write</text>
+<rect x="410" y="10" width="330" height="46" rx="6" class="b seq"/>
+<text x="575.0" y="29.0" class="bt">Scoreboard</text>
+<text x="575.0" y="47.0" class="bs">byte-level compare, both directions</text>
+<rect x="20" y="90" width="200" height="80" rx="6" class="b tb"/>
+<text x="120.0" y="126.0" class="bt">Processor AXI4 agent</text>
+<text x="120.0" y="144.0" class="bs">sequencer, driver, monitor</text>
+<rect x="20" y="205" width="200" height="80" rx="6" class="b tb"/>
+<text x="120.0" y="241.0" class="bt">Memory AXI4 agent</text>
+<text x="120.0" y="259.0" class="bs">responder, monitor</text>
+<rect x="330" y="105" width="140" height="165" rx="6" class="b dut" style="fill:#0a5cff"/>
+<text x="400.0" y="165.5" class="bt" style="fill:#ffffff">DUT</text>
+<text x="400.0" y="183.5" class="bs" style="fill:#ffffff">PCIe</text>
+<text x="400.0" y="201.5" class="bs" style="fill:#ffffff">transaction</text>
+<text x="400.0" y="219.5" class="bs" style="fill:#ffffff">layer</text>
+<rect x="580" y="90" width="160" height="80" rx="6" class="b tb"/>
+<text x="660.0" y="126.0" class="bt">Link agent</text>
+<text x="660.0" y="144.0" class="bs">TLP monitor, coverage</text>
+<rect x="580" y="205" width="160" height="80" rx="6" class="b tb"/>
+<text x="660.0" y="241.0" class="bt">Fabric model</text>
+<text x="660.0" y="259.0" class="bs">endpoint, bad completions</text>
+</svg></div><div class="diagram dg-tall"><svg viewBox="0 0 360 490" role="img" aria-label="PCIe Transaction Layer Verification with UVM block diagram">
 <defs><marker id="aht" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
-<line x1="88" y1="155" x2="140" y2="215" class="ar" marker-end="url(#aht)" marker-start="url(#aht)"/>
-<circle r="4.5" class="pkt2" style="fill:#0a5cff"><animateMotion dur="0.90s" begin="-0.00s" repeatCount="indefinite" path="M88 155 L140 215"/></circle>
-<circle r="4.5" class="pkt2" style="fill:#0a5cff"><animateMotion dur="0.90s" begin="-0.45s" repeatCount="indefinite" path="M140 215 L88 155"/></circle>
-<text x="104.0" y="189.0" class="al" style="text-anchor:end">AXI4</text>
-<line x1="272" y1="155" x2="220" y2="215" class="ar" marker-end="url(#aht)" marker-start="url(#aht)"/>
-<circle r="4.5" class="pkt2" style="fill:#0a5cff"><animateMotion dur="0.90s" begin="-0.35s" repeatCount="indefinite" path="M272 155 L220 215"/></circle>
-<circle r="4.5" class="pkt2" style="fill:#0a5cff"><animateMotion dur="0.90s" begin="-0.80s" repeatCount="indefinite" path="M220 215 L272 155"/></circle>
-<text x="256.0" y="189.0" class="al" style="text-anchor:start">AXI4</text>
-<line x1="150" y1="325" x2="150" y2="385" class="ar" marker-end="url(#aht)"/>
-<circle r="4.5" class="pkt2" style="fill:#0a5cff"><animateMotion dur="0.90s" begin="-0.70s" repeatCount="indefinite" path="M150 325 L150 385"/></circle>
-<text x="142" y="359.0" class="al" style="text-anchor:end">TLPs out</text>
-<line x1="210" y1="385" x2="210" y2="325" class="ar" marker-end="url(#aht)"/>
-<circle r="4.5" class="pkt2" style="fill:#0a5cff"><animateMotion dur="0.90s" begin="-1.05s" repeatCount="indefinite" path="M210 385 L210 325"/></circle>
-<text x="218" y="359.0" class="al" style="text-anchor:start">TLPs in</text>
-<line x1="180" y1="445" x2="180" y2="505" class="ar" marker-end="url(#aht)" marker-start="url(#aht)"/>
-<circle r="4.5" class="pkt2" style="fill:#0a5cff"><animateMotion dur="0.90s" begin="-1.40s" repeatCount="indefinite" path="M180 445 L180 505"/></circle>
-<circle r="4.5" class="pkt2" style="fill:#0a5cff"><animateMotion dur="0.90s" begin="-1.85s" repeatCount="indefinite" path="M180 505 L180 445"/></circle>
-<line x1="180" y1="60" x2="180" y2="215" class="ar dash" marker-end="url(#aht)"/>
-<line x1="180" y1="555" x2="180" y2="615" class="ar dash" marker-end="url(#aht)"/>
-<line x1="330" y1="155" x2="262" y2="630" class="ar dash" marker-end="url(#aht)"/>
-<rect x="100" y="10" width="160" height="50" rx="6" class="b seq"/>
-<text x="180.0" y="31.0" class="bt">Link monitor</text>
-<text x="180.0" y="49.0" class="bs">TLP type coverage</text>
-<rect x="5" y="95" width="165" height="60" rx="6" class="b tb"/>
-<text x="87.5" y="121.0" class="bt">Processor agent</text>
-<text x="87.5" y="139.0" class="bs">AXI4 registers</text>
-<rect x="190" y="95" width="165" height="60" rx="6" class="b tb"/>
-<text x="272.5" y="121.0" class="bt">Memory agent</text>
-<text x="272.5" y="139.0" class="bs">local AXI4 memory</text>
-<rect x="100" y="215" width="160" height="110" rx="6" class="b dut" style="fill:#0a5cff"/>
-<text x="180.0" y="248.0" class="bt" style="fill:#ffffff">DUT</text>
-<text x="180.0" y="266.0" class="bs" style="fill:#ffffff">PCIe requester</text>
-<text x="180.0" y="284.0" class="bs" style="fill:#ffffff">builds TLPs</text>
-<text x="180.0" y="302.0" class="bs" style="fill:#ffffff">checks completions</text>
-<rect x="100" y="385" width="160" height="60" rx="6" class="b tb"/>
-<text x="180.0" y="411.0" class="bt">Fabric model</text>
-<text x="180.0" y="429.0" class="bs">injects bad completions</text>
-<rect x="100" y="505" width="160" height="50" rx="6" class="b tb"/>
-<text x="180.0" y="526.0" class="bt">Endpoint</text>
-<text x="180.0" y="544.0" class="bs">config space, BAR</text>
-<rect x="100" y="615" width="160" height="50" rx="6" class="b seq"/>
-<text x="180.0" y="636.0" class="bt">Scoreboard</text>
-<text x="180.0" y="654.0" class="bs">byte-level compare</text>
+<line x1="88" y1="180" x2="140" y2="240" class="ar" marker-end="url(#aht)" marker-start="url(#aht)"/>
+<circle r="4.5" class="pkt2" style="fill:#0a5cff"><animateMotion dur="0.90s" begin="-0.00s" repeatCount="indefinite" path="M88 180 L140 240"/></circle>
+<circle r="4.5" class="pkt2" style="fill:#0a5cff"><animateMotion dur="0.90s" begin="-0.45s" repeatCount="indefinite" path="M140 240 L88 180"/></circle>
+<text x="104.0" y="214.0" class="al" style="text-anchor:end">AXI4</text>
+<line x1="272" y1="180" x2="220" y2="240" class="ar" marker-end="url(#aht)" marker-start="url(#aht)"/>
+<circle r="4.5" class="pkt2" style="fill:#0a5cff"><animateMotion dur="0.90s" begin="-0.35s" repeatCount="indefinite" path="M272 180 L220 240"/></circle>
+<circle r="4.5" class="pkt2" style="fill:#0a5cff"><animateMotion dur="0.90s" begin="-0.80s" repeatCount="indefinite" path="M220 240 L272 180"/></circle>
+<text x="256.0" y="214.0" class="al" style="text-anchor:start">AXI4</text>
+<line x1="130" y1="330" x2="88" y2="400" class="ar" marker-end="url(#aht)" marker-start="url(#aht)"/>
+<circle r="4.5" class="pkt2" style="fill:#0a5cff"><animateMotion dur="0.91s" begin="-0.70s" repeatCount="indefinite" path="M130 330 L88 400"/></circle>
+<circle r="4.5" class="pkt2" style="fill:#0a5cff"><animateMotion dur="0.91s" begin="-1.15s" repeatCount="indefinite" path="M88 400 L130 330"/></circle>
+<text x="99.0" y="369.0" class="al" style="text-anchor:end">TLPs</text>
+<line x1="88" y1="70" x2="88" y2="110" class="ar dash" marker-end="url(#aht)"/>
+<line x1="170" y1="125" x2="240" y2="70" class="ar dash" marker-end="url(#aht)"/>
+<line x1="170" y1="435" x2="190" y2="435" class="ar dash" marker-end="url(#aht)"/>
+<rect x="5" y="10" width="165" height="60" rx="6" class="b seq"/>
+<text x="87.5" y="36.0" class="bt">Test</text>
+<text x="87.5" y="54.0" class="bs">virtual sequence</text>
+<rect x="190" y="10" width="165" height="60" rx="6" class="b seq"/>
+<text x="272.5" y="36.0" class="bt">Scoreboard</text>
+<text x="272.5" y="54.0" class="bs">byte-level compare</text>
+<rect x="5" y="110" width="165" height="70" rx="6" class="b tb"/>
+<text x="87.5" y="141.0" class="bt">Processor agent</text>
+<text x="87.5" y="159.0" class="bs">AXI4, driver, monitor</text>
+<rect x="190" y="110" width="165" height="70" rx="6" class="b tb"/>
+<text x="272.5" y="141.0" class="bt">Memory agent</text>
+<text x="272.5" y="159.0" class="bs">AXI4, responder</text>
+<rect x="100" y="240" width="160" height="90" rx="6" class="b dut" style="fill:#0a5cff"/>
+<text x="180.0" y="281.0" class="bt" style="fill:#ffffff">DUT</text>
+<text x="180.0" y="299.0" class="bs" style="fill:#ffffff">PCIe transaction layer</text>
+<rect x="5" y="400" width="165" height="70" rx="6" class="b tb"/>
+<text x="87.5" y="431.0" class="bt">Fabric model</text>
+<text x="87.5" y="449.0" class="bs">bad completions</text>
+<rect x="190" y="400" width="165" height="70" rx="6" class="b tb"/>
+<text x="272.5" y="431.0" class="bt">Link agent</text>
+<text x="272.5" y="449.0" class="bs">TLP monitor</text>
 </svg></div></div>
-<aside><h2>Reading the diagram</h2><p>Two-headed arrows carry traffic both ways. TLPs go out and come back on separate paths. Dashed lines are monitor paths into the coverage and the scoreboard.</p></aside></section>
-<section class="band cols3"><div><h2>What I built</h2><ul><li>Processor, memory and link agents around a PCIe requester that builds TLPs and checks completions.</li><li>A fabric model and an endpoint on the far side, so enumeration and BAR setup run end to end.</li></ul></div><div><h2>How I checked it</h2><ul><li>Constrained-random tests for device enumeration, BAR setup and memory reads and writes.</li><li>A byte-level scoreboard checks data in both directions, and coverage closed on all 7 TLP types.</li></ul></div><div><h2>Fault tests</h2><ul><li>The fabric model sends completions with a wrong requester ID or a bad byte count.</li><li>The design rejected both, and nothing wrong reached local memory.</li></ul></div></section>
+<aside><h2>Reading the diagram</h2><p>The design is a black box here. The agents drive and watch its AXI4 ports, the fabric model answers its TLPs, and dashed lines are sequence control and monitor paths into the scoreboard.</p></aside></section>
+<section class="band cols3"><div><h2>What I built</h2><ul><li>Processor and memory AXI4 agents, a link agent with TLP coverage, and a virtual sequence that runs the whole flow.</li><li>A fabric model and an endpoint on the far side, so enumeration and BAR setup run end to end.</li></ul></div><div><h2>How I checked it</h2><ul><li>Constrained-random tests for device enumeration, BAR setup and memory reads and writes.</li><li>A byte-level scoreboard checks data in both directions, and coverage closed on all 7 TLP types.</li></ul></div><div><h2>Fault tests</h2><ul><li>The fabric model sends completions with a wrong requester ID or a bad byte count.</li><li>The design rejected both, and nothing wrong reached local memory.</li></ul></div></section>
 <section class="band nextp"><a href="fifo.html" style="--c:#00a05a"><svg class="mini" width="56" height="56" viewBox="-0.6 -0.6 13.2 13.2" aria-hidden="true"><rect x="-0.6" y="-0.6" width="13.2" height="13.2" rx="0.6" class="mframe"/><rect x="0.15" y="0.15" width="4.7" height="3.7" class="moff"/><rect x="5.15" y="0.15" width="3.7" height="3.7" class="mon" fill="#00a05a"/><rect x="9.15" y="0.15" width="2.7" height="3.7" class="moff"/><rect x="0.15" y="4.15" width="3.7" height="3.7" class="moff"/><rect x="4.15" y="4.15" width="3.7" height="3.7" class="moff"/><rect x="8.15" y="4.15" width="3.7" height="3.7" class="moff"/><rect x="0.15" y="8.15" width="2.7" height="3.7" class="moff"/><rect x="3.15" y="8.15" width="2.7" height="3.7" class="moff"/><rect x="6.15" y="8.15" width="2.7" height="3.7" class="moff"/><rect x="9.15" y="8.15" width="2.7" height="3.7" class="moff"/></svg><span>Next project<strong>Asynchronous FIFO: UVM and Formal</strong></span></a></section>
 </main>
 <footer class="band foot" id="contact">
