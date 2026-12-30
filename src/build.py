@@ -291,7 +291,6 @@ TIMELINE = [
 EXP = [
   ("Silicon Validation Engineer", "Tata Elxsi, Bangalore", "Jun 2023 to Jul 2024",
    ["Validated the DDR3/DDR4 memory subsystem of an SoC, covering the memory controller and AXI traffic paths, against JEDEC specs on Linux and tracked every failure in JIRA.",
-    "Passed failing silicon scenarios to the pre-silicon DV team so they could be added as directed tests in simulation.",
     "Automated daily sanity, initialization and regression checks in Python and Jenkins, cutting manual test time by 20%.",
     "Ran walking-ones, checkerboard and PRBS patterns plus memtester and stressapptest, checking read-back data for mismatches."]),
   ("ASIC Verification Trainee", "Maven Silicon, Bangalore", "Jan 2023 to Jun 2023",
